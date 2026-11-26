@@ -1,0 +1,40 @@
+name: Release
+
+# Ein Tag wie "v1.1" baut das Datapack und legt ein GitHub-Release an.
+# Die Version im Tag muss zur Datei VERSION passen.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Version pruefen
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          DATEI="$(tr -d '[:space:]' < VERSION)"
+          if [ "$TAG" != "$DATEI" ]; then
+            echo "Tag v$TAG passt nicht zur Datei VERSION ($DATEI)"; exit 1
+          fi
+      - name: Datapack bauen
+        run: python datapack/build.py --streng
+      - name: Release-Notizen aus CHANGELOG.md holen
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '$0 ~ "^## \\[" v "\\]" {an=1; next} /^## \[/ {an=0} an' CHANGELOG.md > notizen.md
+          cat notizen.md
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp server/mods.json build/mods.json
+          gh release create "$GITHUB_REF_NAME" build/Fischteich.zip build/mods.json \
+            --title "Der Fischteich $GITHUB_REF_NAME" --notes-file notizen.md

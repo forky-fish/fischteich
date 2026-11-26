@@ -1,0 +1,87 @@
+titel: Fischteich-Handbuch
+---
+# ≈ Der Fischteich ≈
+*Spielerhandbuch {version}*
+
+Willkommen! Hier steht alles, was du wissen musst.
+
+1 Hilfe & Sprache
+2 Reisen
+3 Grundstück & Läden
+4 Tod & Gräber
+5 Farmen & Tipps
+6 Statistik
+7 Events
+---
+# 1 Hilfe & Sprache
+Alle Befehle zum Anklicken:
+[/trigger hilfe]
+
+English please:
+[/trigger language]
+
+Dieses Buch neu holen:
+[/trigger buch]
+
+Befehle hier im Buch kannst du anklicken!
+---
+# 2 Reisen
+[/spawn] zum Spawn
+[/home set <Name>|/home set Name]
+ Home setzen (max. 3)
+[/home tp <Name>|/home tp Name]
+[/tpa <Spieler>|/tpa Spieler]
+ Anfrage an Freund
+[/tpaccept] annehmen
+[/back] zurück
+
+Vor dem Teleport 3 Sek. stillstehen.
+---
+# 3 Grundstück
+Nimm eine *goldene Hacke* und klicke 2 Ecken mit Rechtsklick an. Fertig, niemand kann dort bauen.
+[/flan help]
+
+# Läden
+4 Bretter + 1 Wolle + 1 Eisen = Ladenblock. An eine Kiste setzen, Preis einstellen.
+---
+# 4 Tod & Gräber
+Stirbst du, liegen deine Items sicher in einem *Grab*.
+
+Die Koordinaten kommen im Chat.
+
+[/back] bringt dich direkt zu deinem Grab.
+
+Rechtsklick aufs Grab gibt dir alles zurück.
+---
+# 5 Farmen & Tipps
+*Rechtsklick* auf reife Pflanzen: ernten und automatisch nachpflanzen.
+
+[/workbench]
+Werkbank überall
+
+[/polydex search <Item>|/polydex search]
+Rezepte suchen
+
+Ein Spieler im Bett reicht für die Nacht.
+---
+# 6 Statistik
+Tab-Taste: deine Spielzeit.
+
+Rechts wechselt die Rangliste alle 10 Sek.
+[/trigger statistik]
+ blendet sie aus/ein
+
+Meilensteine werden allen angesagt!
+
+3 Min. nicht bewegt = [AFK]
+---
+# 7 Events
+[/trigger event]
+zum aktuellen Event
+
+[/trigger angeln]
+Stand im Angel-Wettbewerb
+
+Events werden groß im Bildschirm angekündigt.
+
+# Viel Spaß am Fischteich! ♥

@@ -1,0 +1,214 @@
+=====================================================================
+  DER FISCHTEICH  -  GESAMTANLEITUNG  (Minecraft 26.3, Fabric-Server)
+=====================================================================
+
+INHALT
+  A. Muessen die Spieler etwas installieren?
+  B. Hochladen (Update 2 + 3) - Schritt fuer Schritt
+  C. Nach dem ersten Start einmalig erledigen
+  D. Admin-Befehle
+  E. Befehle fuer alle Spieler
+  F. Wochenend-Event "Hauptplatz"
+  G. Alte Statistiken uebernehmen
+  H. Wenn etwas nicht klappt
+
+
+---------------------------------------------------------------------
+A. MUESSEN DIE SPIELER ETWAS INSTALLIEREN?
+---------------------------------------------------------------------
+NEIN. Alles laeuft nur auf dem Server. Jeder kann mit ganz normalem
+Minecraft 26.3 beitreten (auch ohne Fabric, ohne Mods).
+
+Gut zu wissen fuer die Spieler:
+  - Die Titel der Statistiken erscheinen in der Sprache, die jeder in
+    Minecraft unter Optionen > Sprache eingestellt hat.
+  - Chat-Texte (Hilfe, Begruessung, Event) sind Deutsch. Englisch mit:
+        /trigger language
+  - Die Anzeige "was schaue ich an" (Polydex) ist aus. Wer sie will:
+        /polydex hover style polydex:bossbar
+
+Deine eigenen Client-Mods (Shader, Minimap, Sphax ...) bleiben wie sie sind.
+
+
+---------------------------------------------------------------------
+B. HOCHLADEN  (am besten, wenn niemand online ist)
+---------------------------------------------------------------------
+Vorher: Backup! FileZilla -> den ganzen Server-Ordner auf den PC ziehen.
+
+ 1. Nitrado: Server STOPPEN.
+
+ 2. Aus "hochladen2":
+      mods/*                    -> Server-Ordner  mods
+      Der Fischteich/datapacks/Fischteich.zip
+                                -> Server-Ordner  Der Fischteich/datapacks
+      server-icon.png           -> Server-Hauptordner (ueberschreiben)
+
+ 3. Im Server-Ordner "Der Fischteich/datapacks" LOESCHEN:
+      Spielzeit_Stunden.zip
+      Fischteich_Statistik.zip
+    (Fischteich.zip ersetzt beide. Alle bisherigen Werte bleiben.)
+
+ 4. Aus "hochladen3":
+      mods/*                    -> Server-Ordner  mods
+      config/*                  -> Server-Ordner  config
+                                   (EssentialCommands.properties, polydex.json)
+
+ 5. server.properties (FileZilla: Rechtsklick -> Ansehen/Bearbeiten):
+      Zeile  motd=...  ersetzen durch:
+motd=§b§l≈ Der Fischteich ≈§r §7· §a26.3\n§6Survival §7· §eAngel-Wettbewerb §7· §aRechtsklick-Ernte
+      optional zusaetzlich:
+        view-distance=10
+        simulation-distance=8
+
+ 6. Nitrado: Server STARTEN.
+    Im Ordner "mods" liegen danach 18 Dateien (7 alte + 3 + 8 neue).
+
+
+---------------------------------------------------------------------
+C. NACH DEM ERSTEN START EINMALIG
+---------------------------------------------------------------------
+Als Operator im Spiel:
+
+  1. Pruefen, ob das Datapack laeuft:
+        /datapack list            -> "file/Fischteich.zip" muss dabei sein
+        /trigger hilfe            -> Hilfe-Menue erscheint
+
+  2. Spawn festlegen (an der gewuenschten Stelle stehen):
+        /spawn set
+        /function fischteich:admin/spawn_hier
+     (Nach dem Hauptplatz-Event auf dem neuen Platz wiederholen.)
+
+  3. Optional: Weltgrenze + Welt vorab erzeugen (nachts):
+        /worldborder set 8000
+        /chunky radius 4000
+        /chunky start
+
+  4. Optional: BlueMap (3D-Karte im Browser)
+        config/bluemap/core.conf  ->  accept-download: true
+        Server neu starten. Die Karte braucht einen freien Port bei Nitrado.
+
+
+---------------------------------------------------------------------
+D. ADMIN-BEFEHLE  (nur Operatoren)
+---------------------------------------------------------------------
+Spawn
+  /spawn set                                   Spawn fuer /spawn
+  /function fischteich:admin/spawn_hier        Spawn fuer /trigger spawn + Weltspawn
+
+Event
+  /function fischteich:admin/event_hier        Treffpunkt = aktuelle Position
+  /function fischteich:admin/event_hauptplatz  Hauptplatz-Event starten
+  /function fischteich:admin/event_start {titel:"Name",text:"Beschreibung"}
+                                               eigenes Event starten
+  /function fischteich:admin/event_ende        Event beenden (Danke-Titel)
+
+Angel-Wettbewerb (laeuft 7 Tage, endet automatisch)
+  /function fischteich:admin/angeln_start
+  /function fischteich:admin/angeln_ende       vorzeitig beenden + Sieger
+
+Seitenleiste
+  /function fischteich:admin/seitenleiste_stopp   aktuelle Statistik festhalten
+  /function fischteich:admin/seitenleiste_start   wieder wechseln lassen
+
+Server
+  /spark tps                  laeuft der Server fluessig? (20 = perfekt)
+  /spark profiler             was bremst? (Link zum Ergebnis kommt im Chat)
+  /chunky pause | continue    Vorgenerieren anhalten / fortsetzen
+  /flan help                  Grundstuecke verwalten (auch Admin-Grundstuecke)
+
+
+---------------------------------------------------------------------
+E. BEFEHLE FUER ALLE SPIELER
+---------------------------------------------------------------------
+  Alle eigenen Befehle gehen auf Deutsch UND Englisch:
+  /trigger hilfe      | help       Hilfe-Menue, alles anklickbar
+  /trigger buch       | book       Spieler-Handbuch als Minecraft-Buch
+  /trigger sprache    | language   Deutsch <-> Englisch
+  /trigger statistik  | stats      Seitenleiste fuer sich ein/aus
+  /trigger angeln     | fishing    Stand im Angel-Wettbewerb
+  /trigger event                   zum laufenden Event / Treffpunkt
+  Neue Spieler bekommen das Handbuch beim ersten Beitreten automatisch
+  (in ihrer gewaehlten Sprache; nach /trigger language gibt es das englische).
+  /spawn                          zum Spawn
+  /home set <Name>                Home setzen (max. 3)
+  /home tp <Name>  /home list     Home benutzen / anzeigen
+  /tpa <Spieler>   /tpaccept      Teleport-Anfrage / annehmen
+  /back                           zurueck zum letzten Ort (auch zum Grab)
+  /workbench                      Werkbank ueberall
+  /polydex search <Item>          Rezepte suchen
+
+Ohne Befehl:
+  Rechtsklick auf reife Pflanzen  ernten + automatisch nachpflanzen
+  Tod                             Items liegen im Grab, Koordinaten im Chat
+  Goldene Hacke                   Grundstueck: 2 Ecken rechtsklicken
+  Laden bauen                     4 Bretter + 1 Wolle + 1 Eisen -> an eine Kiste
+  3 Min. nicht bewegt             Name wird grau mit [AFK]
+
+Anzeigen:
+  Tab-Liste        Spielzeit mit Kommastelle (z. B. 12,3 h)
+  Unter dem Namen  Tode
+  Seitenleiste     wechselt alle 10 Sek.: Kills, Tode, Spielzeit, Abgebaut,
+                   Diamanten, Platziert, km, Elytra-km, Creeper, PvP-Kills,
+                   Handel, Spruenge, Tiere, Schaden, Antiker Schrott,
+                   Verzauberungen, Naechte geschlafen, Kuchen, Fische
+  Meilensteine     werden allen im Chat angesagt (z. B. 100 Diamanten)
+
+
+---------------------------------------------------------------------
+F. WOCHENEND-EVENT "HAUPTPLATZ"  (Fr bis So)
+---------------------------------------------------------------------
+Freitag:
+  1. Zum Treffpunkt gehen:   /function fischteich:admin/event_hier
+  2. Event starten:          /function fischteich:admin/event_hauptplatz
+     -> grosser Titel bei allen, Info im Chat, Erinnerung alle 30 Min.,
+        neue Spieler sehen es beim Beitreten, /trigger event bringt hin.
+  Tipp: Bauplatz mit der goldenen Hacke als Admin-Grundstueck sichern
+        (/flan help), damit niemand den Platz fuer sich beansprucht.
+
+Sonntag:
+  3. Event beenden:          /function fischteich:admin/event_ende
+  4. Auf dem fertigen Platz: /spawn set
+                             /function fischteich:admin/spawn_hier
+
+
+---------------------------------------------------------------------
+G. ALTE STATISTIKEN UEBERNEHMEN  (einmalig)
+---------------------------------------------------------------------
+  1. Per FileZilla vom Server auf den PC (in den Ordner minecraft-server):
+       Der Fischteich/players/stats   (ganzer Ordner)
+       usercache.json                 (Hauptordner)
+  2. python tools/statistik_import.py "<Ordner>/stats" usercache.json
+     -> baut build/Fischteich_Import.zip
+  3. Zip nach "Der Fischteich/datapacks" hochladen, im Spiel:
+       /reload
+       /function fischteich_import:los
+  4. Zip wieder loeschen, /reload.
+  Alte Meilensteine werden still nachgetragen (keine Nachrichtenflut).
+
+
+---------------------------------------------------------------------
+H. WENN ETWAS NICHT KLAPPT
+---------------------------------------------------------------------
+Server startet nicht
+  -> logs/latest.log oeffnen, die roten Zeilen im Repo als Issue melden.
+  -> Notfall: neue Mods wieder aus "mods" entfernen, Server starten.
+
+Rote Zeilen "Couldn't parse data file 'flan:...'" beim Start
+  -> harmlos (Flan-Einstellungen fuer Mods, die wir nicht haben).
+
+Hilfe-Menue / Seitenleiste fehlt
+  -> /datapack list  (Fischteich.zip aktiv?)  und  /reload
+  -> Laufen die alten Zips noch mit? Dann loeschen (siehe B.3).
+
+Polydex-Anzeige laesst sich nicht einschalten
+  -> Plan B: in config/polydex.json  "display_type": "polydex:bossbar"
+     und "display_mode": "SNEAKING"  (Anzeige nur beim Schleichen).
+
+Polydex als "sidebar" geht nicht / Kaestchen rechts nach /trigger statistik
+  -> Die Seitenleiste rechts kann nur EINE Sache zeigen - sie gehoert der
+     Statistik. Polydex daher oben als Leiste nutzen: polydex:bossbar.
+  -> Ein ganz kleines "≈"-Kaestchen bleibt beim Ausblenden immer stehen:
+     Minecraft kann die Seitenleiste fuer einzelne Spieler nicht ganz entfernen.
+
+Alles zurueck
+  -> Backup aus Schritt B wieder hochladen.

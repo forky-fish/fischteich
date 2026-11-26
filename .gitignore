@@ -1,0 +1,15 @@
+# Bau-Ergebnisse
+build/
+__pycache__/
+*.pyc
+
+# Mod-Dateien kommen nur ueber server/mods.json
+*.jar
+
+# Spieler- und Weltdaten nie ins Repo
+stats/
+usercache.json
+server.properties
+world/
+Der Fischteich/
+logs/

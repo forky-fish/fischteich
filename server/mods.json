@@ -1,0 +1,150 @@
+{
+  "minecraft": "26.3",
+  "loader": "fabric",
+  "mods": [
+    {
+      "name": "Alternate Current",
+      "slug": "alternate-current",
+      "version": "mc26.3-1.9.0",
+      "datei": "alternate-current-mc26.3-1.9.0.jar",
+      "url": "https://cdn.modrinth.com/data/r0v8vy1s/versions/nSBWPz6x/alternate-current-mc26.3-1.9.0.jar",
+      "sha512": "347fa8d0338a7e113c0cde70306d05037dbf9fc1e33c476159b4f5cf7b4fce8d3798d820ebf0e0dedd8450417802cb3a030bdcbecaf509961a83b2e43a469ad5"
+    },
+    {
+      "name": "BlueMap",
+      "slug": "bluemap",
+      "version": "5.29-fabric",
+      "datei": "bluemap-5.29-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/swbUV1cr/versions/SX74rxzP/bluemap-5.29-fabric.jar",
+      "sha512": "032a96971437e43a3722d8d6c026aeb9837117e1a56521d017a68fce8bb5630ceffd98454672b9d6c589a1008fcd2ab4cd48f4af8fadf08755313b1e326bedb1"
+    },
+    {
+      "name": "Chunky",
+      "slug": "chunky",
+      "version": "1.5.66",
+      "datei": "Chunky-Fabric-1.5.66.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/86FKD9qx/Chunky-Fabric-1.5.66.jar",
+      "sha512": "6f0323daa69d61bd3b3fbe9d8b713664d9b7c69182183f8dcff6362b43783639778a96e32215dbfd329588f06b60a5d93656dbb1d391c660db203482aa972d5e"
+    },
+    {
+      "name": "Clumps",
+      "slug": "clumps",
+      "version": "26.3.2",
+      "datei": "Clumps-fabric-26.3-26.3.2.jar",
+      "url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/J4I1wxJZ/Clumps-fabric-26.3-26.3.2.jar",
+      "sha512": "8c166ae97e1999d0f213d0a181d6ef87b99648016c92c9aa1414d2c2e24364b12549569cd7e247a3d675df703ae6a8a88fc175d3f527818c710578408508c8ab"
+    },
+    {
+      "name": "Essential Commands",
+      "slug": "essential-commands",
+      "version": "0.42.0-mc26.3",
+      "datei": "essential_commands-0.42.0-mc26.3.jar",
+      "url": "https://cdn.modrinth.com/data/6VdDUivB/versions/KANmt7ie/essential_commands-0.42.0-mc26.3.jar",
+      "sha512": "6edda40084a85446817e1c393f8ea0a386300762c553990ee2bf613a93623f883be752824635f3d7f1d2a89c7b247cc246afd18a1e0d293ff022433b301e180e"
+    },
+    {
+      "name": "Fabric API",
+      "slug": "fabric-api",
+      "version": "0.166.2+26.3",
+      "datei": "fabric-api-0.166.2+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/Zns5SSRA/fabric-api-0.166.2%2B26.3.jar",
+      "sha512": "fb686a9fa923248328107a12498229d6951e316257f18b7d0e4cbd6885ba447ed50a44076a8a5ba47cfe2043b329db3587ab000aeab1face26b2587a5d4ba6b5"
+    },
+    {
+      "name": "FerriteCore",
+      "slug": "ferrite-core",
+      "version": "9.0.0-fabric",
+      "datei": "ferritecore-9.0.0-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+      "sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584"
+    },
+    {
+      "name": "Flan",
+      "slug": "flan",
+      "version": "26.3-1.12.9-fabric",
+      "datei": "flan-26.3-1.12.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/Si383TIH/versions/8PVcH9Li/flan-26.3-1.12.9-fabric.jar",
+      "sha512": "e3c28d585fa518f645670e4b920272eb0af582737b816213a6b42f82c06d8f42ada82b747a7fb1d62f7fe2c7207f327b555ba3828a0691c3d957d508c7d0df36"
+    },
+    {
+      "name": "JamLib",
+      "slug": "jamlib",
+      "version": "2.3.3+26.3.x",
+      "datei": "jamlib-fabric-2.3.3-26.3.x.jar",
+      "url": "https://cdn.modrinth.com/data/IYY9Siz8/versions/nlVdNwtg/jamlib-fabric-2.3.3-26.3.x.jar",
+      "sha512": "c61d181a2c8c3b7851fd4f7efe58c5f2eae156354c6c3c67864213415eae025f93fbc6d6274578f414e786d86273d0d8c2f947f5df100207b6663ddacb13144d"
+    },
+    {
+      "name": "Krypton",
+      "slug": "krypton",
+      "version": "0.3.2",
+      "datei": "krypton-0.3.2.jar",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar",
+      "sha512": "d1d57ebd41395b75b01f130cd9503eb8d208212424a399ff9f367f50be8fbc1c6472442b33c686e777c3148f6a609520e8fb732c755157c358cb207fd4d1123a"
+    },
+    {
+      "name": "Lithium",
+      "slug": "lithium",
+      "version": "mc26.3-0.26.4-fabric",
+      "datei": "lithium-fabric-0.26.4+mc26.3.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Lal8mJGR/lithium-fabric-0.26.4%2Bmc26.3.jar",
+      "sha512": "033f85813b0bcafe848a55dd741b9b1a30685dcdf774a922507bf63716b16bfd0fc12856ffc4ca3c76a36f6dc73310a7dfdc4b6dc9e35c21a4482627b1d30b85"
+    },
+    {
+      "name": "Polydex",
+      "slug": "polydex",
+      "version": "1.11.0+26.3-rc-1",
+      "datei": "polydex-1.11.0+26.3-rc-1.jar",
+      "url": "https://cdn.modrinth.com/data/m5NB7FJE/versions/hUejnkI9/polydex-1.11.0%2B26.3-rc-1.jar",
+      "sha512": "696097fa78ecb8365ca7eaf02d25d41b6697f843b505b7815589bac43fc5b6cedba53a88a62fc0a36b8b284862b3fe46faaf8cd70363059e94f5ce300cb067fc"
+    },
+    {
+      "name": "Polymer",
+      "slug": "polymer",
+      "version": "0.18.7+26.3",
+      "datei": "polymer-bundled-0.18.7+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/xGdtZczs/versions/pA7tHJZE/polymer-bundled-0.18.7%2B26.3.jar",
+      "sha512": "1bff541c65337a913cd9adf340edeb9711ea98f8410511e0a1cf71da9470edc1062e4262e0a1d51c8baef34cf1a5646b46924476e1c8abe85b488b2caa000097"
+    },
+    {
+      "name": "RightClickHarvest",
+      "slug": "rightclickharvest",
+      "version": "4.7.2+26.3.x",
+      "datei": "rightclickharvest-fabric-4.7.2-26.3.x.jar",
+      "url": "https://cdn.modrinth.com/data/Cnejf5xM/versions/UDkHxLtI/rightclickharvest-fabric-4.7.2-26.3.x.jar",
+      "sha512": "1e835494b4ca6911283b8b64406be8d0bea61450d2f5d50f683c671fe6698247ab6fee8fdf746eceaef0b2de2f5d5cdab49a29be433eeb6021c8be7282bac2dd"
+    },
+    {
+      "name": "spark",
+      "slug": "spark",
+      "version": "1.10.187-fabric",
+      "datei": "spark-1.10.187-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/e3hsPc1o/spark-1.10.187-fabric.jar",
+      "sha512": "c74bf5d5a16b2445ec6ea717eac756412b272a8015e91f91a7bf5a27e6f2f99c4a11878d434510f941f37b0344b3a7d1ba0dd6c34e80642762c48fb6e9a93894"
+    },
+    {
+      "name": "Styled Player List",
+      "slug": "styledplayerlist",
+      "version": "3.13.0+26.3",
+      "datei": "styledplayerlist-3.13.0+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/DQIfKUHf/versions/fVZtsR9U/styledplayerlist-3.13.0%2B26.3.jar",
+      "sha512": "5e0c2f21804414b17b33c1366ae521b427da4bdfbaa2193612b236f55a27bbdac6bcdcd4db8e6f5bee5c09e729ab799cb298ff5a25a3e1448daf7821ed61dc21"
+    },
+    {
+      "name": "Universal Graves",
+      "slug": "universal-graves",
+      "version": "3.13.0+26.3",
+      "datei": "graves-3.13.0+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/yn9u3ypm/versions/r9hY06vQ/graves-3.13.0%2B26.3.jar",
+      "sha512": "0a1e8bf88d66f0ba5cfdf3d7544b73d373f283c0b75ddb627fb8841825e58af7925f6eb3e8aa437f3739771396e4b32207192500062761bcdac7efcc3ff5cc03"
+    },
+    {
+      "name": "Universal Shops",
+      "slug": "universal-shops",
+      "version": "1.16.0+26.3",
+      "datei": "universal_shops-1.16.0+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/cnIatHrN/versions/nQOUyX9T/universal_shops-1.16.0%2B26.3.jar",
+      "sha512": "5617c900118ab3fdc9bcc63efc1da54d6c1481b5d3393ee0112b61c2256d8d7f03c7b28bbb995dae7bf37de25efb38ecec2963def6c3bd64e6376234741d165f"
+    }
+  ]
+}

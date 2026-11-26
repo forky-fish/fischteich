@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Fischteich – Gesamtanleitung</title>
+<style>
+  :root {
+    --bg: #f4f7f8; --card: #ffffff; --text: #1d2a33; --muted: #5d6f7a; --line: #dbe4e8;
+    --accent: #0f7c8c; --accent-soft: #e2f3f5; --gold: #b7791f; --gold-soft: #fbf1df;
+    --red: #b83a3a; --red-soft: #fbe9e9; --green: #2f7d4a; --green-soft: #e6f4ea;
+    --code-bg: #0f2530; --code-text: #d7f2f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1a20; --card: #16252d; --text: #e3edf1; --muted: #9bb0ba; --line: #24363f;
+      --accent: #3cc3d4; --accent-soft: #143a42; --gold: #e6b450; --gold-soft: #3a2f17;
+      --red: #ef7b7b; --red-soft: #3b1f22; --green: #6fcf8f; --green-soft: #173323;
+      --code-bg: #08141a; --code-text: #c9eef3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  header { background: linear-gradient(135deg, #0b4f5c, #137f8f 60%, #2aa5a0); color: #fff; padding: 40px 16px 32px; }
+  header .wrap { display: flex; gap: 20px; align-items: center; }
+  header h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+  header p { margin: 6px 0 0; opacity: .9; }
+  .fisch { font-size: 3rem; line-height: 1; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; padding: 28px 0 60px; }
+  main { min-width: 0; }
+  td code, li code, p code { overflow-wrap: anywhere; }
+  header h1, header p { overflow-wrap: anywhere; }
+  nav { position: sticky; top: 16px; align-self: start; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px; }
+  nav strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  nav a { display: block; color: var(--text); text-decoration: none; padding: 4px 0; font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+  nav a span { display: inline-block; width: 22px; color: var(--accent); font-weight: 700; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 22px; scroll-margin-top: 16px; }
+  h2 { margin: 0 0 12px; font-size: 1.35rem; display: flex; gap: 10px; align-items: center; }
+  h2 .nr { background: var(--accent); color: #fff; border-radius: 8px; width: 32px; height: 32px; display: inline-grid; place-items: center; font-size: 1rem; flex: none; }
+  h3 { margin: 22px 0 8px; font-size: 1.05rem; color: var(--accent); }
+  p { margin: 8px 0; }
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: var(--accent-soft); color: var(--text); padding: 1px 6px; border-radius: 5px; }
+  .cmd { display: flex; align-items: stretch; margin: 8px 0; border-radius: 9px; overflow: hidden; background: var(--code-bg); }
+  .cmd pre { margin: 0; padding: 10px 14px; color: var(--code-text); font: 14px/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-all; flex: 1; }
+  .cmd button { border: 0; background: #1b3d4b; color: #bfe9ef; padding: 0 14px; cursor: pointer; font: 600 13px "Segoe UI", sans-serif; flex: none; }
+  .cmd button:hover { background: #23596b; }
+  .cmd button.ok { background: #2f7d4a; color: #fff; }
+  .box { border-radius: 10px; padding: 12px 16px; margin: 12px 0; border-left: 4px solid; }
+  .box.info { background: var(--accent-soft); border-color: var(--accent); }
+  .box.tipp { background: var(--gold-soft); border-color: var(--gold); }
+  .box.warn { background: var(--red-soft); border-color: var(--red); }
+  .box.ok { background: var(--green-soft); border-color: var(--green); }
+  .box strong:first-child { display: block; margin-bottom: 2px; }
+  .big-answer { font-size: 1.25rem; font-weight: 700; color: var(--green); }
+  .tag { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); margin-left: 6px; vertical-align: middle; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 40px; margin: 14px 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+  .day { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 10px; font-weight: 700; font-size: .85rem; margin-right: 6px; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 40px; }
+  @media (max-width: 780px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    nav { position: static; }
+    .fisch { display: none; }
+    section { padding: 18px 16px; }
+    header h1 { font-size: 1.6rem; }
+    th:nth-child(3), td:nth-child(3) { display: none; }
+  }
+  @media print {
+    nav, .cmd button { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    body { background: #fff; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="fisch">🐟</div>
+    <div>
+      <h1>Der Fischteich – Gesamtanleitung</h1>
+      <p>Minecraft 26.3 · Fabric-Server bei Nitrado · Stand: Update 3</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav>
+    <strong>Inhalt</strong>
+    <a href="#a"><span>A</span>Brauchen Spieler etwas?</a>
+    <a href="#b"><span>B</span>Hochladen</a>
+    <a href="#c"><span>C</span>Nach dem ersten Start</a>
+    <a href="#d"><span>D</span>Admin-Befehle</a>
+    <a href="#e"><span>E</span>Befehle für Spieler</a>
+    <a href="#f"><span>F</span>Hauptplatz-Event</a>
+    <a href="#g"><span>G</span>Alte Statistiken</a>
+    <a href="#h"><span>H</span>Wenn etwas hakt</a>
+  </nav>
+
+  <main>
+
+    <section id="a">
+      <h2><span class="nr">A</span>Müssen die Spieler etwas installieren?</h2>
+      <p class="big-answer">Nein. ✔</p>
+      <p>Alles läuft nur auf dem Server. Jeder kann mit <strong>ganz normalem Minecraft 26.3</strong> beitreten – ohne Fabric, ohne Mods. Deine eigenen Client-Mods (Shader, Minimap, Sphax …) bleiben, wie sie sind.</p>
+      <h3>Gut zu wissen für die Spieler</h3>
+      <ul>
+        <li>Die <strong>Titel der Statistiken</strong> erscheinen automatisch in der Sprache, die jeder unter <em>Optionen → Sprache</em> eingestellt hat.</li>
+        <li><strong>Chat-Texte</strong> (Hilfe, Begrüßung, Event) sind Deutsch. Auf Englisch umstellen mit <code>/trigger language</code>.</li>
+        <li>Die Anzeige <strong>„Was schaue ich an?“</strong> (Polydex) ist aus. Wer sie möchte, schaltet sie selbst ein:</li>
+      </ul>
+      <div class="cmd"><pre>/polydex hover style polydex:bossbar</pre><button>Kopieren</button></div>
+    </section>
+
+    <section id="b">
+      <h2><span class="nr">B</span>Hochladen <span class="tag">wenn niemand online ist</span></h2>
+      <div class="box warn"><strong>Vorher: Backup!</strong>In FileZilla den ganzen Server-Ordner auf den PC ziehen.</div>
+      <ol class="steps">
+        <li><strong>Nitrado:</strong> Server <strong>stoppen</strong>.</li>
+        <li><strong>Aus <code>hochladen2</code>:</strong>
+          <table>
+            <tr><th>Datei / Ordner</th><th>Wohin auf dem Server</th></tr>
+            <tr><td><code>mods/*</code></td><td><code>mods</code></td></tr>
+            <tr><td><code>Der Fischteich/datapacks/Fischteich.zip</code></td><td><code>Der Fischteich/datapacks</code></td></tr>
+            <tr><td><code>server-icon.png</code></td><td>Hauptordner (überschreiben)</td></tr>
+          </table>
+        </li>
+        <li><strong>Löschen</strong> in <code>Der Fischteich/datapacks</code>:
+          <ul><li><code>Spielzeit_Stunden.zip</code></li><li><code>Fischteich_Statistik.zip</code></li></ul>
+          <div class="box info"><strong>Keine Sorge</strong>Fischteich.zip ersetzt beide. Alle bisherigen Werte bleiben erhalten.</div>
+        </li>
+        <li><strong>Aus <code>hochladen3</code>:</strong>
+          <table>
+            <tr><th>Datei / Ordner</th><th>Wohin auf dem Server</th></tr>
+            <tr><td><code>mods/*</code></td><td><code>mods</code></td></tr>
+            <tr><td><code>config/EssentialCommands.properties</code><br><code>config/polydex.json</code></td><td><code>config</code> (anlegen, falls nicht vorhanden)</td></tr>
+          </table>
+        </li>
+        <li><strong><code>server.properties</code></strong> (FileZilla: Rechtsklick → Ansehen/Bearbeiten): die Zeile <code>motd=…</code> ersetzen durch:
+          <div class="cmd"><pre>motd=§b§l≈ Der Fischteich ≈§r §7· §a26.3\n§6Survival §7· §eAngel-Wettbewerb §7· §aRechtsklick-Ernte</pre><button>Kopieren</button></div>
+          Optional zusätzlich (flüssigerer Server):
+          <div class="cmd"><pre>view-distance=10
+simulation-distance=8</pre><button>Kopieren</button></div>
+        </li>
+        <li><strong>Nitrado:</strong> Server <strong>starten</strong>. Im Ordner <code>mods</code> liegen danach <strong>18 Dateien</strong> (7 alte + 3 + 8 neue).</li>
+      </ol>
+    </section>
+
+    <section id="c">
+      <h2><span class="nr">C</span>Nach dem ersten Start – einmalig</h2>
+      <p>Als <strong>Operator</strong> im Spiel:</p>
+      <h3>1. Prüfen, ob das Datapack läuft</h3>
+      <div class="cmd"><pre>/datapack list</pre><button>Kopieren</button></div>
+      <p>→ <code>file/Fischteich.zip</code> muss dabei sein. Dann:</p>
+      <div class="cmd"><pre>/trigger hilfe</pre><button>Kopieren</button></div>
+      <p>→ Das Hilfe-Menü erscheint.</p>
+      <h3>2. Spawn festlegen</h3>
+      <p>An der gewünschten Stelle stehen und beide Befehle eingeben:</p>
+      <div class="cmd"><pre>/spawn set</pre><button>Kopieren</button></div>
+      <div class="cmd"><pre>/function fischteich:admin/spawn_hier</pre><button>Kopieren</button></div>
+      <p>Nach dem Hauptplatz-Event auf dem neuen Platz wiederholen.</p>
+      <h3>3. Optional: Weltgrenze + Welt vorab erzeugen <span class="tag">nachts</span></h3>
+      <div class="cmd"><pre>/worldborder set 8000</pre><button>Kopieren</button></div>
+      <div class="cmd"><pre>/chunky radius 4000</pre><button>Kopieren</button></div>
+      <div class="cmd"><pre>/chunky start</pre><button>Kopieren</button></div>
+      <h3>4. Optional: BlueMap (3D-Karte im Browser)</h3>
+      <p>In <code>config/bluemap/core.conf</code> den Wert <code>accept-download: true</code> setzen und den Server neu starten. Die Karte braucht einen freien Port bei Nitrado.</p>
+    </section>
+
+    <section id="d">
+      <h2><span class="nr">D</span>Admin-Befehle <span class="tag">nur Operatoren</span></h2>
+      <h3>Spawn</h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/spawn set</code></td><td>Spawn für <code>/spawn</code></td></tr>
+        <tr><td><code>/function fischteich:admin/spawn_hier</code></td><td>Spawn für <code>/trigger spawn</code> + Weltspawn</td></tr>
+      </table>
+      <h3>Event</h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/function fischteich:admin/event_hier</code></td><td>Treffpunkt = deine aktuelle Position</td></tr>
+        <tr><td><code>/function fischteich:admin/event_hauptplatz</code></td><td>Hauptplatz-Event starten</td></tr>
+        <tr><td><code>/function fischteich:admin/event_start {titel:"Name",text:"Beschreibung"}</code></td><td>Eigenes Event starten</td></tr>
+        <tr><td><code>/function fischteich:admin/event_ende</code></td><td>Event beenden (Danke-Titel für alle)</td></tr>
+      </table>
+      <h3>Angel-Wettbewerb <span class="tag">7 Tage, endet automatisch</span></h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/function fischteich:admin/angeln_start</code></td><td>Wettbewerb starten</td></tr>
+        <tr><td><code>/function fischteich:admin/angeln_ende</code></td><td>Vorzeitig beenden + Sieger küren</td></tr>
+      </table>
+      <h3>Seitenleiste</h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/function fischteich:admin/seitenleiste_stopp</code></td><td>Aktuelle Statistik festhalten</td></tr>
+        <tr><td><code>/function fischteich:admin/seitenleiste_start</code></td><td>Wieder wechseln lassen</td></tr>
+      </table>
+      <h3>Server</h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/spark tps</code></td><td>Läuft der Server flüssig? (20 = perfekt)</td></tr>
+        <tr><td><code>/spark profiler</code></td><td>Was bremst? (Link zum Ergebnis kommt im Chat)</td></tr>
+        <tr><td><code>/chunky pause</code> · <code>/chunky continue</code></td><td>Vorgenerieren anhalten / fortsetzen</td></tr>
+        <tr><td><code>/flan help</code></td><td>Grundstücke verwalten (auch Admin-Grundstücke)</td></tr>
+      </table>
+    </section>
+
+    <section id="e">
+      <h2><span class="nr">E</span>Befehle für alle Spieler</h2>
+      <div class="box info"><strong>Deutsch &amp; Englisch</strong>Alle eigenen Befehle funktionieren in beiden Sprachen. Neue Spieler bekommen beim ersten Beitreten automatisch das <strong>Handbuch als Minecraft-Buch</strong> – nach <code>/trigger language</code> gibt es mit <code>/trigger book</code> die englische Ausgabe.</div>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/trigger hilfe</code> · <code>help</code></td><td>Hilfe-Menü, alles anklickbar</td></tr>
+        <tr><td><code>/trigger buch</code> · <code>book</code></td><td>Spieler-Handbuch als Minecraft-Buch</td></tr>
+        <tr><td><code>/trigger sprache</code> · <code>language</code></td><td>Deutsch ↔ Englisch</td></tr>
+        <tr><td><code>/trigger statistik</code> · <code>stats</code></td><td>Seitenleiste für sich ein/aus</td></tr>
+        <tr><td><code>/trigger angeln</code> · <code>fishing</code></td><td>Stand im Angel-Wettbewerb</td></tr>
+        <tr><td><code>/trigger event</code></td><td>Zum laufenden Event / Treffpunkt</td></tr>
+        <tr><td><code>/spawn</code></td><td>Zum Spawn</td></tr>
+        <tr><td><code>/home set &lt;Name&gt;</code></td><td>Home setzen (max. 3)</td></tr>
+        <tr><td><code>/home tp &lt;Name&gt;</code> · <code>/home list</code></td><td>Home benutzen / anzeigen</td></tr>
+        <tr><td><code>/tpa &lt;Spieler&gt;</code> · <code>/tpaccept</code></td><td>Teleport-Anfrage / annehmen</td></tr>
+        <tr><td><code>/back</code></td><td>Zurück zum letzten Ort (auch zum Grab)</td></tr>
+        <tr><td><code>/workbench</code></td><td>Werkbank überall</td></tr>
+        <tr><td><code>/polydex search &lt;Item&gt;</code></td><td>Rezepte suchen</td></tr>
+      </table>
+      <h3>Ohne Befehl</h3>
+      <table>
+        <tr><th>Aktion</th><th>Was passiert</th></tr>
+        <tr><td>Rechtsklick auf reife Pflanzen</td><td>Ernten + automatisch nachpflanzen</td></tr>
+        <tr><td>Tod</td><td>Items liegen im Grab, Koordinaten kommen im Chat</td></tr>
+        <tr><td>Goldene Hacke</td><td>Grundstück: 2 Ecken rechtsklicken</td></tr>
+        <tr><td>Laden bauen</td><td>4 Bretter + 1 Wolle + 1 Eisen → an eine Kiste setzen</td></tr>
+        <tr><td>3 Min. nicht bewegt</td><td>Name wird grau mit [AFK]</td></tr>
+      </table>
+      <h3>Anzeigen</h3>
+      <table>
+        <tr><th>Wo</th><th>Was</th></tr>
+        <tr><td>Tab-Liste</td><td>Spielzeit mit Kommastelle (z. B. 12,3 h)</td></tr>
+        <tr><td>Unter dem Namen</td><td>Tode</td></tr>
+        <tr><td>Seitenleiste</td><td>Wechselt alle 10 Sek.: Kills, Tode, Spielzeit, Abgebaut, Diamanten, Platziert, km, Elytra-km, Creeper, PvP-Kills, Handel, Sprünge, Tiere, Schaden, Antiker Schrott, Verzauberungen, Nächte geschlafen, Kuchen, Fische</td></tr>
+        <tr><td>Chat</td><td>Meilensteine werden allen angesagt (z. B. „100 Diamanten abgebaut!“)</td></tr>
+      </table>
+    </section>
+
+    <section id="f">
+      <h2><span class="nr">F</span>Wochenend-Event „Hauptplatz“</h2>
+      <p>Freitag bis Sonntag bauen alle gemeinsam den Hauptplatz. Der fertige Platz wird der neue Weltspawn.</p>
+      <h3><span class="day">Freitag</span>Event starten</h3>
+      <ol class="steps">
+        <li>Zum Treffpunkt gehen und eingeben:
+          <div class="cmd"><pre>/function fischteich:admin/event_hier</pre><button>Kopieren</button></div></li>
+        <li>Event starten:
+          <div class="cmd"><pre>/function fischteich:admin/event_hauptplatz</pre><button>Kopieren</button></div>
+          → Großer Titel bei allen, Info im Chat, Erinnerung alle 30 Minuten. Neue Spieler sehen das Event beim Beitreten. <code>/trigger event</code> bringt jeden hin.</li>
+      </ol>
+      <div class="box tipp"><strong>Tipp</strong>Sichere den Bauplatz vorher mit der goldenen Hacke als Admin-Grundstück (<code>/flan help</code>), damit ihn niemand für sich beansprucht.</div>
+      <h3><span class="day">Sonntag</span>Event beenden</h3>
+      <ol class="steps">
+        <li>Event beenden (alle bekommen einen „Danke!“-Titel):
+          <div class="cmd"><pre>/function fischteich:admin/event_ende</pre><button>Kopieren</button></div></li>
+        <li>Auf dem fertigen Platz den neuen Spawn setzen:
+          <div class="cmd"><pre>/spawn set</pre><button>Kopieren</button></div>
+          <div class="cmd"><pre>/function fischteich:admin/spawn_hier</pre><button>Kopieren</button></div></li>
+      </ol>
+    </section>
+
+    <section id="g">
+      <h2><span class="nr">G</span>Alte Statistiken übernehmen <span class="tag">einmalig</span></h2>
+      <ol class="steps">
+        <li>Per FileZilla vom Server auf den PC laden (in den Ordner <code>minecraft-server</code>):
+          <ul><li><code>Der Fischteich/players/stats</code> (ganzer Ordner)</li><li><code>usercache.json</code> (Hauptordner)</li></ul></li>
+        <li><code>python tools/statistik_import.py "&lt;Ordner&gt;/stats" usercache.json</code> ausführen → baut <code>build/Fischteich_Import.zip</code>.</li>
+        <li>Zip nach <code>Der Fischteich/datapacks</code> hochladen, im Spiel:
+          <div class="cmd"><pre>/reload</pre><button>Kopieren</button></div>
+          <div class="cmd"><pre>/function fischteich_import:los</pre><button>Kopieren</button></div></li>
+        <li>Zip wieder löschen und <code>/reload</code>.</li>
+      </ol>
+      <div class="box ok"><strong>Keine Nachrichtenflut</strong>Alte Meilensteine werden still nachgetragen.</div>
+    </section>
+
+    <section id="h">
+      <h2><span class="nr">H</span>Wenn etwas nicht klappt</h2>
+      <table>
+        <tr><th>Problem</th><th>Lösung</th></tr>
+        <tr><td><strong>Server startet nicht</strong></td><td><code>logs/latest.log</code> öffnen, die roten Zeilen im Repo als Issue melden. Notfall: die neuen Mods wieder aus <code>mods</code> entfernen und starten.</td></tr>
+        <tr><td>Rote Zeilen <code>Couldn't parse data file 'flan:…'</code></td><td>Harmlos – Flan-Einstellungen für Mods, die wir nicht haben.</td></tr>
+        <tr><td>Hilfe-Menü / Seitenleiste fehlt</td><td><code>/datapack list</code> (ist Fischteich.zip aktiv?) und <code>/reload</code>. Laufen die alten Zips noch? Dann löschen (siehe B, Schritt 3).</td></tr>
+        <tr><td>Polydex-Anzeige lässt sich nicht einschalten</td><td>Plan B: in <code>config/polydex.json</code> <code>"display_type": "polydex:bossbar"</code> und <code>"display_mode": "SNEAKING"</code> setzen – Anzeige nur beim Schleichen.</td></tr>
+        <tr><td>Polydex als „sidebar“ geht nicht · kleines Kästchen rechts nach <code>/trigger statistik</code></td><td>Die Seitenleiste rechts kann nur <strong>eine</strong> Sache zeigen – sie gehört der Statistik. Polydex daher oben als Leiste nutzen: <code>polydex:bossbar</code>. Ein ganz kleines „≈“-Kästchen bleibt beim Ausblenden immer stehen, weil Minecraft die Seitenleiste für einzelne Spieler nicht ganz entfernen kann.</td></tr>
+        <tr><td>Alles zurück</td><td>Backup aus Teil B wieder hochladen.</td></tr>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<footer>Der Fischteich · Minecraft 26.3 · Getestet auf einem lokalen 26.3-Testserver mit allen 18 Server-Mods</footer>
+
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.previousElementSibling.textContent;
+      var done = function () {
+        b.textContent = '✔ Kopiert'; b.classList.add('ok');
+        setTimeout(function () { b.textContent = 'Kopieren'; b.classList.remove('ok'); }, 1500);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+      function fallback() {
+        var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+        t.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(t);
+      }
+    });
+  });
+</script>
+</body>
+</html>

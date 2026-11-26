@@ -1,0 +1,28 @@
+name: Bauen
+
+# Baut das Datapack bei jedem Push und jedem Pull Request.
+# Bricht ab, wenn eine Handbuch-Seite zu lang ist.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Datapack bauen
+        run: python datapack/build.py --streng
+      - name: Mod-Liste pruefen
+        run: python -c "import json; d=json.load(open('server/mods.json', encoding='utf-8')); print(len(d['mods']), 'Mods fuer', d['minecraft'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fischteich-Datapack
+          path: build/Fischteich.zip

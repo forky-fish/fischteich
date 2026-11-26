@@ -1,0 +1,88 @@
+titel: Fishpond Handbook
+---
+# ≈ The Fishpond ≈
+*Player handbook {version}*
+
+Welcome! Here is everything you need to know.
+
+1 Help & language
+2 Travel
+3 Land & shops
+4 Death & graves
+5 Farming & tips
+6 Statistics
+7 Events
+---
+# 1 Help & language
+
+All commands, clickable:
+[/trigger help]
+
+Auf Deutsch:
+[/trigger sprache]
+
+Get this book again:
+[/trigger book]
+
+You can click the commands in this book!
+---
+# 2 Travel
+[/spawn] to spawn
+[/home set <name>|/home set name]
+ set a home (max. 3)
+[/home tp <name>|/home tp name]
+[/tpa <player>|/tpa player]
+ request to a friend
+[/tpaccept] accept
+[/back] go back
+
+Stand still for 3 sec. before teleporting.
+---
+# 3 Land
+Take a *golden hoe* and right-click 2 corners. Done, nobody else can build there.
+[/flan help]
+
+# Shops
+4 planks + 1 wool + 1 iron = shop block. Place it on a chest, set a price.
+---
+# 4 Death & graves
+When you die, your items stay safe in a *grave*.
+
+Coordinates appear in chat.
+
+[/back] takes you to your grave.
+
+Right-click it to get everything back.
+---
+# 5 Farming & tips
+*Right-click* ripe crops to harvest and replant.
+
+[/workbench]
+crafting table anywhere
+
+[/polydex search <item>|/polydex search]
+look up recipes
+
+One player in bed is enough.
+---
+# 6 Statistics
+Tab key: play time.
+
+The ranking on the right changes every 10 sec.
+[/trigger stats]
+ hides/shows it
+
+Milestones are announced to all!
+
+3 min. no moving = [AFK]
+---
+# 7 Events
+[/trigger event]
+join the current event
+
+[/trigger fishing]
+fishing contest
+
+Events appear big on screen.
+
+# Have fun! ♥
