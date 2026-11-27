@@ -60,6 +60,9 @@ def main(stats_dir, usercache):
             continue
         s = json.load(open(os.path.join(stats_dir, datei), encoding="utf-8")).get("stats", {})
         w = {obj: int(s.get(kat, {}).get(key, 0)) for obj, (kat, key) in DIREKT.items()}
+        if w["spielzeit"] < 1200:   # unter 1 Minute: nur kurz reingeschaut
+            print("unter 1 Minute Spielzeit, uebersprungen:", name)
+            continue
         # berechnete Werte direkt mitsetzen (auch fuer Spieler, die gerade offline sind)
         w["stunden"] = w["spielzeit"] // 72000
         w["st_diamanten"] = w["st_h_dia1"] + w["st_h_dia2"]
