@@ -20,6 +20,7 @@ public class Schutz implements ModInitializer {
 		ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((nachricht, spieler, art) ->
 				Waechter.erlaubeChat(spieler, nachricht.signedContent()));
 
+		CommandRegistrationCallback.EVENT.register((d, r, u) -> Durchsage.registrieren(d));
 		if (Selbsttest.an()) CommandRegistrationCallback.EVENT.register((d, r, u) -> Selbsttest.registrieren(d));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registry, umgebung) -> dispatcher.register(
 				Commands.literal("schutz")

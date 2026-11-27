@@ -24,7 +24,8 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - Ledger: protokolliert, wer welchen Block abgebaut, gesetzt oder aus Kisten genommen hat;
   Admins können Schäden zurückdrehen (`/lg inspect`, `/lg search`, `/lg rollback`). Einträge werden nach 90 Tagen gelöscht.
 - Erste eigene Mod: **Fischteich Creeper-Heilung** (`mods/creeper-heilung`, Befehl `/heilung`), liegt jedem Release bei
-- Eigene Mods **Fischteich-Schutz** (`/schutz`) und **Fischteich-Statistik** (`/stats`, `/top`)
+- **`/durchsage <Text>`** (auch `/ansage`, nur Admins): Server-Nachricht an alle mit Glocke, `/durchsage titel <Text>` zusätzlich groß auf dem Bildschirm, Farben mit `&`-Codes
+- Eigene Mods **Fischteich-Schutz** (`/schutz`, `/durchsage`) und **Fischteich-Statistik** (`/stats`, `/top`)
 - RecipeCooldown gegen Lag durch Rezeptbuch-Spam
 - 30 Server-Mods (12 neu: 9 von Modrinth inkl. Bibliotheken, 3 eigene)
 

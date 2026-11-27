@@ -102,6 +102,11 @@ Event
                                                eigenes Event starten
   /function fischteich:admin/event_ende        Event beenden (Danke-Titel)
 
+Durchsage (nur Admins)
+  /durchsage <Text>                            Server-Nachricht an alle, mit Glocke
+  /durchsage titel <Text>                      zusaetzlich gross auf dem Bildschirm
+  Farben: &a gruen, &6 gold, &c rot, &b hellblau, &l fett, &r normal
+
 Server-Projekte (Nummer 1-8, alle Befehle: admin/projekte_hilfe)
   projekt_ecke1 / projekt_ecke2                Ecken der Bauflaeche
   projekt_neu {nr:1,name:"Name"}               anlegen, Standort = Treffpunkt
