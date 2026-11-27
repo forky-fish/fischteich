@@ -35,11 +35,15 @@ import java.util.Optional;
 public class Statistik implements ModInitializer {
 
 	/** Kurzname fuer /top, Objective im Datapack, Art der Anzeige. */
-	private record Stat(String id, String objective, boolean stunden) {}
+	private record Stat(String id, String objective, boolean stunden, boolean wenigerBesser) {
+		Stat(String id, String objective, boolean stunden) {
+			this(id, objective, stunden, false);
+		}
+	}
 
 	private static final List<Stat> STATS = List.of(
 			new Stat("spielzeit", "spielzeit", true),
-			new Stat("tode", "tode", false),
+			new Stat("tode", "tode", false, true),   // weniger Tode = besser
 			new Stat("kills", "kills", false),
 			new Stat("abgebaut", "st_abgebaut", false),
 			new Stat("platziert", "st_platziert", false),
@@ -118,8 +122,9 @@ public class Statistik implements ModInitializer {
 			MutableComponent teil = Component.empty()
 					.append(Component.literal(" ▸ ").withStyle(ChatFormatting.DARK_AQUA))
 					.append(o.getDisplayName().copy())
-					.append(Component.literal(" " + format(s, wert)).withStyle(ChatFormatting.WHITE))
-					.append(Component.literal(wert > 0 ? "  #" + platz : "").withStyle(platzFarbe(platz)))
+					.append(Component.literal(" " + format(s, wert)).withStyle(st -> st.withColor(farbe(liste, wert, s.wenigerBesser()))
+							.withHoverEvent(new HoverEvent.ShowText(Component.literal(genau(s, wert))))))
+					.append(Component.literal(wert > 0 ? "  #" + platz : "").withStyle(farbe(liste, wert, s.wenigerBesser())))
 					.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/top " + s.id()))
 							.withHoverEvent(new HoverEvent.ShowText(Component.literal(en ? "Ranking: /top " + s.id() : "Rangliste: /top " + s.id()))));
 			if (zeile == null) {
@@ -198,9 +203,10 @@ public class Statistik implements ModInitializer {
 			boolean selbst = e.owner().equals(ich);
 			ichDabei |= selbst;
 			q.sendSystemMessage(Component.empty()
-					.append(Component.literal(String.format(" %2d. ", platz)).withStyle(platzFarbe(platz)))
+					.append(Component.literal(String.format(" %2d. ", platz)).withStyle(farbe(liste, e.value(), s.wenigerBesser())))
 					.append(Component.literal(e.owner()).withStyle(selbst ? ChatFormatting.YELLOW : ChatFormatting.WHITE))
-					.append(Component.literal("  " + format(s, e.value())).withStyle(ChatFormatting.GRAY)));
+					.append(Component.literal("  " + format(s, e.value())).withStyle(st -> st.withColor(farbe(liste, e.value(), s.wenigerBesser()))
+							.withHoverEvent(new HoverEvent.ShowText(Component.literal(genau(s, e.value())))))));
 		}
 		if (liste.isEmpty()) {
 			q.sendSystemMessage(Component.literal(en ? " Nobody yet." : " Noch niemand.").withStyle(ChatFormatting.GRAY));
@@ -254,21 +260,50 @@ public class Statistik implements ModInitializer {
 		return besser + 1;
 	}
 
+	/** Kurz: 950 · 8,22 K · 1,25 M · 2,00 G (Spielzeit in Stunden, z. B. 164,8 h oder 1,25 K h). */
 	private static String format(Stat s, int wert) {
 		if (s.stunden()) {
-			int zehntel = wert / 7200;   // 72000 Ticks = 1 Stunde
-			return (zehntel / 10) + "," + (zehntel % 10) + " h";
+			double h = wert / 72000.0;   // 72000 Ticks = 1 Stunde
+			return h >= 1000 ? kurz(h) + " h" : String.format(Locale.GERMANY, "%.1f h", Math.floor(h * 10) / 10);
 		}
+		return kurz(wert);
+	}
+
+	private static String kurz(double wert) {
+		String[] einheit = {"", " K", " M", " G", " T"};
+		int stufe = 0;
+		while (Math.abs(wert) >= 1000 && stufe < einheit.length - 1) {
+			wert /= 1000;
+			stufe++;
+		}
+		if (stufe == 0) return String.format(Locale.GERMANY, "%,d", (long) wert);
+		return String.format(Locale.GERMANY, "%.2f", Math.floor(wert * 100) / 100) + einheit[stufe];
+	}
+
+	/** Genaue Zahl fuer den Hover-Text. */
+	private static String genau(Stat s, int wert) {
+		if (s.stunden()) return String.format(Locale.GERMANY, "%,.2f h", wert / 72000.0);
 		return String.format(Locale.GERMANY, "%,d", wert);
 	}
 
-	private static ChatFormatting platzFarbe(int platz) {
-		return switch (platz) {
-			case 1 -> ChatFormatting.GOLD;
-			case 2 -> ChatFormatting.GRAY;
-			case 3 -> ChatFormatting.RED;
-			default -> ChatFormatting.DARK_GRAY;
-		};
+	/**
+	 * Bester dunkelgruen, Zweitbester hellgruen, Schlechtester rot, Zweitschlechtester orange, Rest weiss.
+	 * Gleiche Werte bekommen dieselbe Farbe. Bei Toden ist weniger besser.
+	 */
+	private static ChatFormatting farbe(List<PlayerScoreEntry> sortiert, int wert, boolean wenigerBesser) {
+		List<Integer> stufen = new ArrayList<>();
+		for (PlayerScoreEntry e : sortiert) if (stufen.isEmpty() || stufen.get(stufen.size() - 1) != e.value()) stufen.add(e.value());
+		int idx = stufen.indexOf(wert);
+		if (idx < 0) return wenigerBesser ? ChatFormatting.DARK_GREEN : ChatFormatting.GRAY;   // 0 = nicht in der Liste
+		int vonOben = idx;
+		int vonUnten = stufen.size() - 1 - idx;
+		int gut = wenigerBesser ? vonUnten : vonOben;
+		int schlecht = wenigerBesser ? vonOben : vonUnten;
+		if (gut == 0) return ChatFormatting.DARK_GREEN;
+		if (gut == 1) return ChatFormatting.GREEN;
+		if (schlecht == 0) return ChatFormatting.RED;
+		if (schlecht == 1) return ChatFormatting.GOLD;
+		return ChatFormatting.WHITE;
 	}
 
 	private static MutableComponent knopf(String text, String befehl) {

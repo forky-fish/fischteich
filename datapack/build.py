@@ -251,8 +251,8 @@ def build_functions():
          f"execute as @a[tag=!ft_da] run function {NS}:begruessung",
          f"execute as @a[scores={{ft_join=1..}}] run function {NS}:begruessung",
          f"execute as @a[scores={{ft_tod=1..}}] run function {NS}:tod",
+         f"execute as @a[scores={{help=1..}}] run scoreboard players operation @s hilfe = @s help",
          f"execute as @a[scores={{hilfe=1..}}] run function {NS}:hilfe",
-         f"execute as @a[scores={{help=1..}}] run function {NS}:hilfe",
          f"execute as @a[scores={{spawn=1..}}] run function {NS}:spawn",
          f"execute as @a[scores={{statistik=1..}}] run function {NS}:statistik_umschalten",
          f"execute as @a[scores={{sprache=1..}}] run function {NS}:sprache",
@@ -375,6 +375,10 @@ def build_functions():
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
+    ]
+    tipps = [
+        zeile("Hinsetzen", "mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich",
+              "right-click stairs, slabs or carpet with an empty hand", False, befehl_en="Sit"),
         zeile("Leiter", "nach oben schauen = hochsteigen, ducken = anhalten", "look up = climb, sneak = stop", False,
               befehl_en="Ladder"),
         zeile("Rechtsklick", "auf reife Pflanzen: ernten & nachpflanzen", "on ripe crops: harvest & replant", False,
@@ -386,6 +390,10 @@ def build_functions():
         zeile("Laden", "4 Bretter + 1 Wolle + 1 Eisen → an eine Kiste setzen", "4 planks + 1 wool + 1 iron → place on a chest", False,
               befehl_en="Shop"),
         zeile("AFK", "nach 3 Min. ohne Bewegung wird dein Name grau", "after 3 min without moving your name turns gray", False),
+        zeile("Creeper", "Löcher wachsen nach 1 Minute von selbst wieder zu", "holes grow back by themselves after 1 minute", False),
+        zeile("Chat", "**fett** · nicht spammen: max. 5 Nachrichten in 10 s", "**bold** · no spam: max. 5 messages in 10 s", False),
+        zeile("Team", "[Owner] [Admin] [Mod] helfen dir · Team-Befehle: /teamhilfe",
+              "[Owner] [Admin] [Mod] can help you · team commands: /teamhilfe", False),
         zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, projects, language",
               "All commands also work in German: hilfe, statistik, angeln, buch, projekte, sprache", False),
     ]
@@ -393,11 +401,21 @@ def build_functions():
              {"text": " ━━━━━", "color": "dark_aqua"}],
             ["", {"text": "━━━━━ ", "color": "dark_aqua"}, {"text": f"The Fishpond · Help · {VERSION}", "color": "aqua", "bold": True},
              {"text": " ━━━━━", "color": "dark_aqua"}])
+    kopf = z
+    z = kopf + ["execute if score @s hilfe matches 2.. run return run function fischteich:hilfe_tipps"]
     for de, en in eintraege:
         z += say(de, en)
-    z += say({"text": "(Befehle anklicken zum Ausführen)", "color": "dark_gray", "italic": True},
-             {"text": "(click a command to run it)", "color": "dark_gray", "italic": True})
+    z += say(["", {"text": "(Befehle anklicken) ", "color": "dark_gray", "italic": True},
+              cmd("[Seite 2: Tipps ▶]", "/trigger hilfe set 2", "green")],
+             ["", {"text": "(click a command) ", "color": "dark_gray", "italic": True},
+              cmd("[Page 2: tips ▶]", "/trigger help set 2", "green")])
     fn("hilfe", z)
+    z = []
+    for de, en in tipps:
+        z += say(de, en)
+    z += say(["", cmd("[◀ Seite 1: Befehle]", "/trigger hilfe", "green")],
+             ["", cmd("[◀ Page 1: commands]", "/trigger help", "green")])
+    fn("hilfe_tipps", z)
 
     # ---------------- Sprache
     z = ["execute if score @s ft_lang matches 1 run tag @s add ft_war_en",

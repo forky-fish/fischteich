@@ -18,7 +18,7 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	// Rechte-Knoten (LuckPerms usw.); ohne Rechte-Mod gilt die Operator-Stufe
-	compileOnly "maven.modrinth:fabric-permissions-api:0.7.2"
+	compileOnly "maven.modrinth:fabric-permissions-api:0.7.0"   // dieselbe Version, die LuckPerms mitbringt
 }
 
 processResources {

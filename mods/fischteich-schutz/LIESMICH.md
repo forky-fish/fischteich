@@ -11,6 +11,11 @@ Vanilla wirft nur bei extremem Spam raus. Diese Mod bremst schon vorher:
 
 Befehle (Operatoren): `/schutz` (Stand), `/schutz frei <Spieler>`, `/schutz neu_laden`.
 
+## Team-Hilfe
+`/teamhilfe` (auch `/modhilfe`, `/adminhilfe`) zeigt nur die Befehle, die man mit seiner Rolle wirklich benutzen darf – zum Anklicken. Sichtbar ab Recht `fischteich.schutz` (Moderator).
+
+Hinweis: Gegen die Permissions-API **0.7.0** bauen – das ist die Version in LuckPerms 5.5.85. Neuere Methoden fehlen dort zur Laufzeit.
+
 ## Durchsage
 `/durchsage <Text>` (oder `/ansage`) schickt eine Server-Nachricht an alle, mit Glocke.
 `/durchsage titel <Text>` zeigt sie zusätzlich groß auf dem Bildschirm.

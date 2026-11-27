@@ -10,6 +10,9 @@ auch von Spielern, die gerade offline sind.
 | `/top` · `/rangliste` | alle Ranglisten zum Anklicken |
 | `/top <Statistik>` | Top 10, dein eigener Platz, ◀ ▶ zum Durchblättern |
 
+Zahlen werden gekürzt (950 · 8,21 K · 1,25 M · 2,00 G), die genaue Zahl steht im Hover-Text.
+Farben: Bester dunkelgrün, Zweitbester hellgrün, Schlechtester rot, Zweitschlechtester orange (bei Toden ist weniger besser).
+
 Statistiken: spielzeit, tode, kills, abgebaut, platziert, diamanten, km, elytra, fische, creeper, pvp, handel,
 spruenge, tiere, schaden, schrott, verzaubert, schlafen, kuchen. Texte auf Englisch, wenn jemand `/trigger language` gewählt hat.
 

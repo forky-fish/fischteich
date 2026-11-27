@@ -9,6 +9,9 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   schwebendes Schild, `/trigger projekte` / `projects` (Stand, eigene Blöcke, hinbringen), Bauliste in der Seitenleiste,
   Einweihung mit Countdown, Feuerwerk und Dank an alle Mitbauer
 - Handbuch 1.1 mit Seiten „Neu in 1.1“
+- Hilfe-Menü mit 2 Seiten (Befehle / Tipps), neue Tipps: Sitzen, Creeper-Heilung, Chat, Team
+- `/stats` und `/top`: Zahlen gekürzt (8,21 K · 1,25 M · 2,00 G), Platzfarben (Bester dunkelgrün, Zweitbester hellgrün, Schlechtester rot, Zweitschlechtester orange), genaue Zahl beim Draufzeigen
+- **`/teamhilfe`** (auch `/modhilfe`, `/adminhilfe`): zeigt dem Team nur die Befehle, die es mit seiner Rolle darf
 - **`/stats`**: die ganze eigene Statistik mit Platz in jeder Kategorie (auch `/stats <Spieler>`), **`/top`**: Ranglisten (Top 10) mit ◀ ▶ zum Durchblättern
 - **Spam-Schutz**: höchstens 5 Nachrichten / 10 Befehle in 10 Sekunden, keine Wiederholungen, `/tpa` alle 20 s, bei Dauer-Spam 60 s stumm
 - **Creeper-Löcher heilen sich**: nach 1 Minute wächst alles Block für Block wieder zu, Kisten mit Inhalt (eigene Mod)
