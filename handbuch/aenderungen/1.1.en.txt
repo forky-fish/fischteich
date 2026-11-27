@@ -11,6 +11,8 @@ Every block on the build site counts for the *builder list*. The opening has fir
 [/top] rankings to flip through
 
 Click a value = ranking.
+[/trigger belowname|Below your name]
+choose yourself
 ---
 # More news
 *Sit down:* right-click stairs, slabs or carpet with an empty hand.

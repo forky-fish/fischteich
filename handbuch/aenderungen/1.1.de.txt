@@ -11,6 +11,8 @@ Jeder Block auf der Baufläche zählt für die *Bauliste*. Zur Einweihung: Feuer
 [/top] Ranglisten zum Durchblättern
 
 Wert anklicken = Rangliste.
+[/trigger unterm_namen|Unter deinem Namen]
+selbst aussuchen
 ---
 # Mehr Neues
 *Hinsetzen:* mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich.

@@ -127,7 +127,8 @@ SEITEN = ["kills", "tode", "zeit", "st_abgebaut", "st_diamanten", "EVENT", "PROJ
 BLOECKE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bloecke_26.3.json")))["bloecke"]
 
 TRIGGER = ["hilfe", "help", "spawn", "statistik", "stats", "sprache", "language", "angeln", "fishing",
-           "event", "buch", "book", "buchversion", "bookversion", "projekte", "projects"]
+           "event", "buch", "book", "buchversion", "bookversion", "projekte", "projects",
+           "unterm_namen", "belowname"]
 EVENT_ERINNERUNG_TICKS = 36000  # alle 30 Minuten an das laufende Event erinnern
 
 # Fertiges Event: Hauptplatz-Bau am Wochenende
@@ -143,7 +144,7 @@ HAUPTPLATZ = {
 }
 
 DUMMIES = ["ft_lang", "ft_konst", "ft_cd", "ft_afk", "ft_msv", "ft_buchv",
-           "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz", "ft_rev"]
+           "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz", "ft_rev", "ft_unter", "ft_unterwahl"]
 
 # Server-Projekte (Hauptplatz, Bruecke ...): feste Plaetze 1..8
 PROJEKTE = range(1, 9)
@@ -213,6 +214,7 @@ def build_functions():
         "scoreboard players set #herz ft_konst 20",
         "scoreboard players set #stunde ft_konst 72000",
         "scoreboard players set #3600 ft_konst 3600",
+        "scoreboard players set #100 ft_konst 100",
         "execute unless score #msv ft_konst matches 1.. run scoreboard players set #msv ft_konst 1",
         "execute unless score #angeln ft_konst matches 0.. run scoreboard players set #angeln ft_konst 0",
         "execute unless score #event ft_konst matches 0.. run scoreboard players set #event ft_konst 0",
@@ -221,7 +223,9 @@ def build_functions():
         "scoreboard players set #7200 ft_konst 7200",
         "scoreboard players set #10 ft_konst 10",
         "scoreboard objectives setdisplay list zeit",
-        "scoreboard objectives setdisplay below_name tode",
+        "# Unter dem Namen: jeder sucht sich selbst aus, was dort steht (/trigger unterm_namen)",
+        'scoreboard objectives modify ft_unter displayname ""',
+        "scoreboard objectives setdisplay below_name ft_unter",
         "# Team fuer ausgeblendete Seitenleiste",
         "team add st_aus",
         "team modify st_aus color white",
@@ -267,7 +271,9 @@ def build_functions():
          f"execute as @a[scores={{bookversion=1..}}] run function {NS}:buch_alt_en",
          f"execute as @a[scores={{projects=1..}}] run scoreboard players operation @s projekte = @s projects",
          f"execute as @a[scores={{projekte=1..}}] run function {NS}:projekte_trigger",
-         f"function {NS}:projekte_takt"]
+         f"function {NS}:projekte_takt",
+         f"execute as @a[scores={{belowname=1..}}] run scoreboard players operation @s unterm_namen = @s belowname",
+         f"execute as @a[scores={{unterm_namen=1..}}] run function {NS}:unter_wahl"]
     for t in TRIGGER:
         z.append(f"scoreboard players set @a {t} 0")
         z.append(f"scoreboard players enable @a {t}")
@@ -301,6 +307,7 @@ def build_functions():
           f"execute if score #angeln ft_konst matches 1 run function {NS}:angeln_uhr",
           "# Server-Projekte: Schilder aktualisieren, Mitbauern danken",
           f"function {NS}:projekte_update",
+          f"execute as @a run function {NS}:unter_setzen",
           f"schedule function {NS}:update 100t replace"]
     fn("update", z)
 
@@ -372,6 +379,8 @@ def build_functions():
               "show what you are looking at (off: polydex:disabled)"),
         zeile("/stats", "deine ganze Statistik mit Platz · /stats <Spieler>", "all your stats with rank · /stats <player>"),
         zeile("/top", "Ranglisten, mit ◀ ▶ durchblättern", "rankings, flip through with ◀ ▶"),
+        zeile("/trigger unterm_namen", "aussuchen, was unter deinem Namen steht", "choose what is shown below your name",
+              befehl_en="/trigger belowname"),
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
@@ -707,6 +716,7 @@ def build_functions():
     fn("admin/event_ende", z)
 
     projekte_bauen()
+    unter_bauen()
 
     # ---------------- Leiter: nach oben schauen = hochsteigen (jeden Tick)
     sneak = '{type:"minecraft:entity_properties",entity:"this",predicate:{flags:{is_sneaking:true}}}'
@@ -770,6 +780,96 @@ P_STATUS = {1: ("Geplant", "Planned", "aqua", "blue"),
 def makro(zeilen):
     """Zeilen mit $(...) werden zu Makro-Zeilen."""
     return [("$" + z) if "$(" in z and not z.startswith("$") else z for z in zeilen]
+
+
+# ------------------------------------------------------------------ Wert unter dem Namen (pro Spieler waehlbar)
+# Nummer fuer /trigger unterm_namen set N -> (Objective, Beschriftung als Text-Komponente, Farbe)
+UNTER = {
+    11: ("tode", {"translate": "stat.minecraft.deaths"}, "red"),
+    12: ("kills", {"translate": "stat.minecraft.mob_kills"}, "gold"),
+    13: ("zeit", {"translate": "stat.minecraft.play_time"}, "yellow"),
+    14: ("st_abgebaut", {"translate": "stat_type.minecraft.mined"}, "gold"),
+    15: ("st_platziert", {"translate": "subtitles.block.generic.place"}, "gold"),
+    16: ("st_diamanten", {"translate": "item.minecraft.diamond"}, "aqua"),
+    17: ("st_km", {"text": "km"}, "green"),
+    18: ("st_fische", {"translate": "stat.minecraft.fish_caught"}, "aqua"),
+    19: ("st_spielerkills", {"translate": "stat.minecraft.player_kills"}, "dark_purple"),
+    20: (None, None, None),
+}
+
+
+def unter_bauen():
+    t = f"{NS}:unter"
+    # Auswahl-Menue (/trigger unterm_namen) und Wahl (/trigger unterm_namen set 11..20)
+    z = [f"execute if score @s unterm_namen matches {n} run scoreboard players set @s ft_unterwahl {n}" for n in UNTER]
+    z += [f"execute if score @s unterm_namen matches 11.. run {l}" for l in say(
+        {"text": "✔ Unter deinem Namen steht jetzt deine Auswahl (alle sehen es).", "color": "green"},
+        {"text": "✔ Your choice is now shown below your name (everyone sees it).", "color": "green"})]
+    z += [f"execute if score @s unterm_namen matches 11.. run function {NS}:unter_setzen",
+          "execute if score @s unterm_namen matches 11.. run return 0"]
+    z += say(["", {"text": "━━━ Was steht unter deinem Namen? ━━━", "color": "aqua", "bold": True}],
+             ["", {"text": "━━━ What is shown below your name? ━━━", "color": "aqua", "bold": True}])
+    knoepfe_de, knoepfe_en = [""], [""]
+    for n, (obj, label, farbe) in UNTER.items():
+        for liste, txt, befehl in [(knoepfe_de, label or {"text": "nichts"}, f"/trigger unterm_namen set {n}"),
+                                   (knoepfe_en, label or {"text": "nothing"}, f"/trigger belowname set {n}")]:
+            liste.append({"text": "", "color": farbe or "gray",
+                          "click_event": {"action": "run_command", "command": befehl},
+                          "hover_event": {"action": "show_text", "value": befehl},
+                          "extra": ["[", txt, "]"]})
+            liste.append(" ")
+    z += say(knoepfe_de, knoepfe_en)
+    fn("unter_wahl", z)
+
+    # alle 5 s: Wert ausrechnen und als feste Anzeige an die eigene Zeile haengen
+    z = ["scoreboard players set @s ft_unter 0",
+         "execute unless score @s ft_unterwahl matches 11.. run scoreboard players set @s ft_unterwahl 11",
+         f'data modify storage {t} sep set value ""', f'data modify storage {t} n set value ""',
+         f'data modify storage {t} b set value ""', f'data modify storage {t} suf set value ""']
+    for n, (obj, label, farbe) in UNTER.items():
+        wenn = f"execute if score @s ft_unterwahl matches {n} run "
+        if obj is None:
+            z.append(wenn + 'return run scoreboard players display numberformat @s ft_unter fixed ""')
+            continue
+        z += [wenn + f"scoreboard players operation #v ft_konst = @s {obj}",
+              wenn + f'data modify storage {t} farbe set value "{farbe}"',
+              wenn + f"data modify storage {t} label set value {json.dumps(json.dumps(label))}"]
+        if obj == "zeit":
+            z.append(wenn + f"return run function {NS}:unter_stunden")
+    z.append(f"function {NS}:unter_zahl")
+    fn("unter_setzen", z)
+
+    # Zeit in Zehntelstunden -> "12,3 h"
+    fn("unter_stunden", ["scoreboard players operation #a ft_konst = #v ft_konst",
+                         "scoreboard players operation #a ft_konst /= #10 ft_konst",
+                         "scoreboard players operation #b ft_konst = #v ft_konst",
+                         "scoreboard players operation #b ft_konst %= #10 ft_konst",
+                         f'data modify storage {t} sep set value ","', f'data modify storage {t} suf set value " h"',
+                         f"execute store result storage {t} a int 1 run scoreboard players get #a ft_konst",
+                         f"execute store result storage {t} b int 1 run scoreboard players get #b ft_konst",
+                         f"function {NS}:unter_anzeige with storage {t}"])
+    # Zahl -> 950 · 8,21 K · 1,25 M
+    fn("unter_zahl", [
+        f"execute store result storage {t} a int 1 run scoreboard players get #v ft_konst",
+        f"execute if score #v ft_konst matches ..999 run return run function {NS}:unter_anzeige with storage {t}",
+        "execute if score #v ft_konst matches 1000000.. run scoreboard players set #teiler ft_konst 1000000",
+        "execute if score #v ft_konst matches ..999999 run scoreboard players set #teiler ft_konst 1000",
+        "scoreboard players operation #a ft_konst = #v ft_konst",
+        "scoreboard players operation #a ft_konst /= #teiler ft_konst",
+        "scoreboard players operation #b ft_konst = #v ft_konst",
+        "scoreboard players operation #b ft_konst %= #teiler ft_konst",
+        "scoreboard players operation #teiler ft_konst /= #100 ft_konst",
+        "scoreboard players operation #b ft_konst /= #teiler ft_konst",
+        f'data modify storage {t} sep set value ","',
+        f'execute if score #v ft_konst matches 1000000.. run data modify storage {t} suf set value " M"',
+        f'execute if score #v ft_konst matches ..999999 run data modify storage {t} suf set value " K"',
+        f'execute if score #b ft_konst matches ..9 run data modify storage {t} n set value "0"',
+        f"execute store result storage {t} a int 1 run scoreboard players get #a ft_konst",
+        f"execute store result storage {t} b int 1 run scoreboard players get #b ft_konst",
+        f"function {NS}:unter_anzeige with storage {t}"])
+    F["unter_anzeige"] = ('$scoreboard players display numberformat @s ft_unter fixed '
+                          '["",{"text":"$(a)$(sep)$(n)$(b)$(suf) ","color":"$(farbe)"},'
+                          '{"text":"","color":"gray","extra":[$(label)]}]\n')
 
 
 def projekte_bauen():

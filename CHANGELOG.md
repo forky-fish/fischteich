@@ -9,6 +9,8 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   schwebendes Schild, `/trigger projekte` / `projects` (Stand, eigene Blöcke, hinbringen), Bauliste in der Seitenleiste,
   Einweihung mit Countdown, Feuerwerk und Dank an alle Mitbauer
 - Handbuch 1.1 mit Seiten „Neu in 1.1“
+- **Unter dem Namen** sucht sich jeder selbst aus, was steht (Tode, Kills, Spielzeit, Abgebaut, Diamanten, km …): `/trigger unterm_namen` / `belowname`
+- Todesnachrichten zeigen den Kopf des Spielers und einen ☠ davor
 - Hilfe-Menü mit 2 Seiten (Befehle / Tipps), neue Tipps: Sitzen, Creeper-Heilung, Chat, Team
 - `/stats` und `/top`: Zahlen gekürzt (8,21 K · 1,25 M · 2,00 G), Platzfarben (Bester dunkelgrün, Zweitbester hellgrün, Schlechtester rot, Zweitschlechtester orange), genaue Zahl beim Draufzeigen
 - **`/teamhilfe`** (auch `/modhilfe`, `/adminhilfe`): zeigt dem Team nur die Befehle, die es mit seiner Rolle darf

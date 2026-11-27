@@ -21,7 +21,7 @@
       "joined_after_name_change": "<yellow><lang:multiplayer.player.joined.renamed:'${player}':'${old_name}'></yellow>",
       "joined_for_first_time": "<yellow><lang:multiplayer.player.joined:'${player}'></yellow>",
       "left_game": "<yellow><lang:multiplayer.player.left:'${player}'></yellow>",
-      "base_death": "${default_message}",
+      "base_death": "%player:head% <dark_red>☠</dark_red> ${default_message}",
       "advancement_task": "<lang:chat.type.advancement.task:'${player}':'${advancement}'>",
       "advancement_challenge": "<lang:chat.type.advancement.challenge:'${player}':'${advancement}'>",
       "advancement_goal": "<lang:chat.type.advancement.goal:'${player}':'${advancement}'>",
@@ -82,23 +82,35 @@
     {
       "require": {
         "type": "permission",
-        "permission": "group.owner"
+        "permission": "minecraft:group.owner"
       },
-      "display_name": "<gold>[Owner]</gold> ${default}"
+      "display_name": "<gold>[Owner]</gold> ${default}",
+      "message_formats": {},
+      "formatting": {},
+      "emoticons": {},
+      "custom_message_types": {}
     },
     {
       "require": {
         "type": "permission",
-        "permission": "group.admin"
+        "permission": "minecraft:group.admin"
       },
-      "display_name": "<red>[Admin]</red> ${default}"
+      "display_name": "<red>[Admin]</red> ${default}",
+      "message_formats": {},
+      "formatting": {},
+      "emoticons": {},
+      "custom_message_types": {}
     },
     {
       "require": {
         "type": "permission",
-        "permission": "group.moderator"
+        "permission": "minecraft:group.moderator"
       },
-      "display_name": "<green>[Mod]</green> ${default}"
+      "display_name": "<green>[Mod]</green> ${default}",
+      "message_formats": {},
+      "formatting": {},
+      "emoticons": {},
+      "custom_message_types": {}
     }
   ]
 }
