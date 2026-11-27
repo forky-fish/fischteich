@@ -4,6 +4,16 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 
 ## Unveröffentlicht
 
+### Für Spieler
+- Hinsetzen: mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich (Sit!)
+- Laub fällt nach dem Baumfällen schnell ab (Leaves Be Gone)
+- Chat-Formatierung, z. B. `**fett**` (Styled Chat)
+
+### Server
+- Ledger: protokolliert, wer welchen Block abgebaut, gesetzt oder aus Kisten genommen hat;
+  Admins können Schäden zurückdrehen (`/lg inspect`, `/lg search`, `/lg rollback`). Einträge werden nach 90 Tagen gelöscht.
+- 26 Server-Mods (8 neu, inkl. benötigter Bibliotheken)
+
 ## [1.0] – 2026-11-27
 
 Der erste Stand des Fischteich-Servers.

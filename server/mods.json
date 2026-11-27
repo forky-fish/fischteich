@@ -51,6 +51,14 @@
       "sha512": "fb686a9fa923248328107a12498229d6951e316257f18b7d0e4cbd6885ba447ed50a44076a8a5ba47cfe2043b329db3587ab000aeab1face26b2587a5d4ba6b5"
     },
     {
+      "name": "Fabric Language Kotlin",
+      "slug": "fabric-language-kotlin",
+      "version": "1.14.2+kotlin.2.4.21",
+      "datei": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+      "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
+      "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d"
+    },
+    {
       "name": "FerriteCore",
       "slug": "ferrite-core",
       "version": "9.0.0-fabric",
@@ -65,6 +73,14 @@
       "datei": "flan-26.3-1.12.9-fabric.jar",
       "url": "https://cdn.modrinth.com/data/Si383TIH/versions/8PVcH9Li/flan-26.3-1.12.9-fabric.jar",
       "sha512": "e3c28d585fa518f645670e4b920272eb0af582737b816213a6b42f82c06d8f42ada82b747a7fb1d62f7fe2c7207f327b555ba3828a0691c3d957d508c7d0df36"
+    },
+    {
+      "name": "Forge Config API Port",
+      "slug": "forge-config-api-port",
+      "version": "26.3.1",
+      "datei": "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+      "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/JpKvrr9J/ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+      "sha512": "b9339c21e14beec2eae0ca215317284bcaacef72e1d1dee8b3dfbe2de0eefaa758a172446df85419b6534557c479abe972d7d21f4ec194f2d436f9ed4329cb9f"
     },
     {
       "name": "JamLib",
@@ -83,12 +99,36 @@
       "sha512": "d1d57ebd41395b75b01f130cd9503eb8d208212424a399ff9f367f50be8fbc1c6472442b33c686e777c3148f6a609520e8fb732c755157c358cb207fd4d1123a"
     },
     {
+      "name": "Leaves Be Gone",
+      "slug": "leaves-be-gone",
+      "version": "26.3.0",
+      "datei": "leavesbegone-v26.3.0-mc26.3.x+fabric.jar",
+      "url": "https://cdn.modrinth.com/data/AVq17PqV/versions/Ttuy044k/leavesbegone-v26.3.0-mc26.3.x%2Bfabric.jar",
+      "sha512": "8b9ac3bd8fb28cf4c1c06ec3d1f4c33b86993461e298fc4517e017518d22b0588fb4ac8a1daa8d6f8f6a74406bc69dcdbc8f39714d7b303d03bdd17e4336ccc2"
+    },
+    {
+      "name": "Ledger",
+      "slug": "ledger",
+      "version": "1.3.25",
+      "datei": "ledger-1.3.25.jar",
+      "url": "https://cdn.modrinth.com/data/LVN9ygNV/versions/pxv5cN0d/ledger-1.3.25.jar",
+      "sha512": "f32e44728da225ddadf899f26a0892aa13555b56dbbb44278e1c40a8856d9b40d5cb7dd4af81447631d25de3ad532f95c8a5b98e388d2fa141ad2da7ec8c2d49"
+    },
+    {
       "name": "Lithium",
       "slug": "lithium",
       "version": "mc26.3-0.26.4-fabric",
       "datei": "lithium-fabric-0.26.4+mc26.3.jar",
       "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Lal8mJGR/lithium-fabric-0.26.4%2Bmc26.3.jar",
       "sha512": "033f85813b0bcafe848a55dd741b9b1a30685dcdf774a922507bf63716b16bfd0fc12856ffc4ca3c76a36f6dc73310a7dfdc4b6dc9e35c21a4482627b1d30b85"
+    },
+    {
+      "name": "OtterLib",
+      "slug": "otterlib",
+      "version": "0.4.0.2+26.3",
+      "datei": "otterlib-0.4.0.2+26.3-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/zVVpzurY/versions/EZmdLF7S/otterlib-0.4.0.2%2B26.3-fabric.jar",
+      "sha512": "854daeddea696399fdf7630a1f9ff860d9dca260948dd7fb6f28b39b99b60e40965b731837fd8e3e87ff4e200ec9b209c6db396da83df4bf63cb73f945d4250c"
     },
     {
       "name": "Polydex",
@@ -107,6 +147,14 @@
       "sha512": "1bff541c65337a913cd9adf340edeb9711ea98f8410511e0a1cf71da9470edc1062e4262e0a1d51c8baef34cf1a5646b46924476e1c8abe85b488b2caa000097"
     },
     {
+      "name": "Puzzles Lib",
+      "slug": "puzzles-lib",
+      "version": "26.3.19",
+      "datei": "puzzleslib-v26.3.19-mc26.3.x+fabric.jar",
+      "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/DD11hxwX/puzzleslib-v26.3.19-mc26.3.x%2Bfabric.jar",
+      "sha512": "fe974d66f6ab0390de5f1893e13abcfb5566430c7d188f3a38f034b8d3ffc8d004ea8335b472085a4b19313085474f7d4aa471d628774122feb6c1546bd940f9"
+    },
+    {
       "name": "RightClickHarvest",
       "slug": "rightclickharvest",
       "version": "4.7.2+26.3.x",
@@ -115,12 +163,28 @@
       "sha512": "1e835494b4ca6911283b8b64406be8d0bea61450d2f5d50f683c671fe6698247ab6fee8fdf746eceaef0b2de2f5d5cdab49a29be433eeb6021c8be7282bac2dd"
     },
     {
+      "name": "Sit!",
+      "slug": "sit",
+      "version": "1.2.6.4+26.3",
+      "datei": "sit!-1.2.6.4+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/EsYqsGV4/versions/9zKJaj9v/sit%21-1.2.6.4%2B26.3.jar",
+      "sha512": "4e6ffa81816571fcd69336406015d7f3daaf36709b8abaa5a72934db7138d1409e32ea2b9c4e324559041f7cdfaaee5cd3fdd7291b4e34e9e944ba2d4e0db683"
+    },
+    {
       "name": "spark",
       "slug": "spark",
       "version": "1.10.187-fabric",
       "datei": "spark-1.10.187-fabric.jar",
       "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/e3hsPc1o/spark-1.10.187-fabric.jar",
       "sha512": "c74bf5d5a16b2445ec6ea717eac756412b272a8015e91f91a7bf5a27e6f2f99c4a11878d434510f941f37b0344b3a7d1ba0dd6c34e80642762c48fb6e9a93894"
+    },
+    {
+      "name": "Styled Chat",
+      "slug": "styled-chat",
+      "version": "2.14.0+26.3",
+      "datei": "styled-chat-2.14.0+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/doqSKB0e/versions/HQ91YnMY/styled-chat-2.14.0%2B26.3.jar",
+      "sha512": "c373aa2688e21bf51489b8f2934216630aa981fc0816ad480772549705cbab28d7e97c4eebee553826c10d846bcd5076e98e475a54d2f28a98da2b5c2c14271f"
     },
     {
       "name": "Styled Player List",
