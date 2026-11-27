@@ -1,0 +1,51 @@
+package de.fischteich.schutz;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** Einstieg: Chat-Pruefung, Befehl /schutz (Stand, neu laden, Spieler freigeben). */
+public class Schutz implements ModInitializer {
+	public static final Logger LOG = LoggerFactory.getLogger("Fischteich-Schutz");
+
+	@Override
+	public void onInitialize() {
+		Waechter.einstellungen = Einstellungen.laden();
+		ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((nachricht, spieler, art) ->
+				Waechter.erlaubeChat(spieler, nachricht.signedContent()));
+
+		if (Selbsttest.an()) CommandRegistrationCallback.EVENT.register((d, r, u) -> Selbsttest.registrieren(d));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registry, umgebung) -> dispatcher.register(
+				Commands.literal("schutz")
+						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+						.executes(ctx -> {
+							ctx.getSource().sendSuccess(() -> Component.literal(stand()), false);
+							return 1;
+						})
+						.then(Commands.literal("neu_laden").executes(ctx -> {
+							Waechter.einstellungen = Einstellungen.laden();
+							ctx.getSource().sendSuccess(() -> Component.literal("Einstellungen neu geladen. " + stand()), true);
+							return 1;
+						}))
+						.then(Commands.literal("frei").then(Commands.argument("spieler", EntityArgument.player()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							Waechter.freigeben(p.getUUID());
+							ctx.getSource().sendSuccess(() -> Component.literal(p.getName().getString() + " ist nicht mehr stumm."), true);
+							return 1;
+						})))));
+		LOG.info("Fischteich-Schutz geladen");
+	}
+
+	private static String stand() {
+		Einstellungen e = Waechter.einstellungen;
+		return "Fischteich-Schutz " + (e.aktiv ? "an" : "aus") + " · Chat " + e.chatMax + "/" + e.chatSekunden + " s · Befehle "
+				+ e.befehleMax + "/" + e.befehleSekunden + " s · stumm nach " + e.verstoesseBisStumm + " Verstößen für "
+				+ e.stummSekunden + " s" + (e.opsAusgenommen ? " · Ops ausgenommen" : "");
+	}
+}

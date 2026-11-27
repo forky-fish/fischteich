@@ -6,6 +6,12 @@ Status, your blocks and teleport.
 
 Every block on the build site counts for the *builder list*. The opening has fireworks!
 ---
+# Statistics
+[/stats] all of yours, with rank
+[/top] rankings to flip through
+
+Click a value = ranking.
+---
 # More news
 *Sit down:* right-click stairs, slabs or carpet with an empty hand.
 

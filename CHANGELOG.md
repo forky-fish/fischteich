@@ -9,6 +9,8 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   schwebendes Schild, `/trigger projekte` / `projects` (Stand, eigene Blöcke, hinbringen), Bauliste in der Seitenleiste,
   Einweihung mit Countdown, Feuerwerk und Dank an alle Mitbauer
 - Handbuch 1.1 mit Seiten „Neu in 1.1“
+- **`/stats`**: die ganze eigene Statistik mit Platz in jeder Kategorie (auch `/stats <Spieler>`), **`/top`**: Ranglisten (Top 10) mit ◀ ▶ zum Durchblättern
+- **Spam-Schutz**: höchstens 5 Nachrichten / 10 Befehle in 10 Sekunden, keine Wiederholungen, `/tpa` alle 20 s, bei Dauer-Spam 60 s stumm
 - **Creeper-Löcher heilen sich**: nach 1 Minute wächst alles Block für Block wieder zu, Kisten mit Inhalt (eigene Mod)
 - Leitern und Ranken: nach oben schauen = von allein hochsteigen (ducken = anhalten), ohne Client-Mod
 - Hinsetzen: mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich (Sit!)
@@ -22,7 +24,9 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - Ledger: protokolliert, wer welchen Block abgebaut, gesetzt oder aus Kisten genommen hat;
   Admins können Schäden zurückdrehen (`/lg inspect`, `/lg search`, `/lg rollback`). Einträge werden nach 90 Tagen gelöscht.
 - Erste eigene Mod: **Fischteich Creeper-Heilung** (`mods/creeper-heilung`, Befehl `/heilung`), liegt jedem Release bei
-- 27 Server-Mods (9 neu, inkl. benötigter Bibliotheken und unserer eigenen)
+- Eigene Mods **Fischteich-Schutz** (`/schutz`) und **Fischteich-Statistik** (`/stats`, `/top`)
+- RecipeCooldown gegen Lag durch Rezeptbuch-Spam
+- 30 Server-Mods (12 neu: 9 von Modrinth inkl. Bibliotheken, 3 eigene)
 
 ## [1.0] – 2026-11-27
 

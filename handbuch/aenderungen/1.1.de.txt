@@ -6,6 +6,12 @@ Stand, deine Blöcke, hinbringen.
 
 Jeder Block auf der Baufläche zählt für die *Bauliste*. Zur Einweihung: Feuerwerk!
 ---
+# Statistik
+[/stats] alles von dir, mit Platz
+[/top] Ranglisten zum Durchblättern
+
+Wert anklicken = Rangliste.
+---
 # Mehr Neues
 *Hinsetzen:* mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich.
 

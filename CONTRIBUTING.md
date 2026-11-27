@@ -51,9 +51,9 @@ in [`CHANGELOG.md`](CHANGELOG.md) unter **„Unveröffentlicht“**.
 1. `VERSION` anpassen (z. B. `1.1`).
 2. In `CHANGELOG.md` „Unveröffentlicht“ in `[1.1] – Datum` umbenennen.
 3. Ggf. Änderungsseiten in `handbuch/aenderungen/` anlegen.
-4. Lokal bauen: `python datapack/build.py --streng` und in `mods/creeper-heilung` `./gradlew build`.
+4. Lokal bauen: `python datapack/build.py --streng` und in jedem Ordner unter `mods/` `./gradlew build`.
 5. Commit, Tag setzen (`git tag v1.1`, `git push --tags`) und das Release von Hand anlegen:
-   `gh release create v1.1 build/Fischteich.zip server/mods.json mods/creeper-heilung/build/libs/fischteich-heilung-1.0.0.jar`
+   `gh release create v1.1 build/Fischteich.zip server/mods.json mods/*/build/libs/*.jar`
 
 ## Bitte nicht ins Repo
 

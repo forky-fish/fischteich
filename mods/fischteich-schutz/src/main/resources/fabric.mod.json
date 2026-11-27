@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "fischteich_schutz",
+	"version": "${version}",
+	"name": "Fischteich-Schutz",
+	"description": "Bremst Chat- und Befehls-Spam: Grenzen pro Spieler, keine Wiederholungen, kurze Stummschaltung bei Dauer-Spam. Nur auf dem Server nötig.",
+	"authors": ["forky-fish"],
+	"contact": {
+		"sources": "https://github.com/forky-fish/fischteich"
+	},
+	"license": "MIT",
+	"environment": "server",
+	"entrypoints": {
+		"main": ["de.fischteich.schutz.Schutz"]
+	},
+	"mixins": ["fischteich_schutz.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

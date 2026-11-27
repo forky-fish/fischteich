@@ -370,6 +370,8 @@ def build_functions():
         zeile("/polydex search <Item>", "Rezepte suchen", "look up recipes", befehl_en="/polydex search <item>"),
         zeile("/polydex hover style polydex:bossbar", "Anzeige einschalten, was du anschaust (aus: polydex:disabled)",
               "show what you are looking at (off: polydex:disabled)"),
+        zeile("/stats", "deine ganze Statistik mit Platz · /stats <Spieler>", "all your stats with rank · /stats <player>"),
+        zeile("/top", "Ranglisten, mit ◀ ▶ durchblättern", "rankings, flip through with ◀ ▶"),
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),

@@ -1,0 +1,23 @@
+{
+  "aktiv": true,
+  "opsAusgenommen": true,
+  "chatMax": 5,
+  "chatSekunden": 10,
+  "gleicheNachrichtSekunden": 30,
+  "befehleMax": 10,
+  "befehleSekunden": 10,
+  "langsameBefehle": {
+    "tpa": 20,
+    "tpahere": 20,
+    "tpask": 20,
+    "tpaskhere": 20
+  },
+  "freieBefehle": [
+    "top",
+    "rangliste",
+    "stats",
+    "statistik"
+  ],
+  "verstoesseBisStumm": 5,
+  "stummSekunden": 60
+}

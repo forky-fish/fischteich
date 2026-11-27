@@ -140,6 +140,8 @@ E. BEFEHLE FUER ALLE SPIELER
   /trigger angeln     | fishing    Stand im Angel-Wettbewerb
   /trigger event                   zum laufenden Event / Treffpunkt
   /trigger projekte (projects)     Server-Projekte, eigene Bloecke, hinbringen
+  /stats  /stats <Spieler>         ganze Statistik mit Platz
+  /top  /top <Statistik>           Ranglisten, mit Pfeilen durchblaettern
   Neue Spieler bekommen das Handbuch beim ersten Beitreten automatisch
   (in ihrer gewaehlten Sprache; nach /trigger language gibt es das englische).
   /spawn                          zum Spawn

@@ -155,6 +155,14 @@
       "sha512": "fe974d66f6ab0390de5f1893e13abcfb5566430c7d188f3a38f034b8d3ffc8d004ea8335b472085a4b19313085474f7d4aa471d628774122feb6c1546bd940f9"
     },
     {
+      "name": "RecipeCooldown",
+      "slug": "recipecooldown",
+      "version": "1.1.0+26.2",
+      "datei": "RecipeCooldown-1.1.0+26.2.jar",
+      "url": "https://cdn.modrinth.com/data/7LEWYKTV/versions/v7KRefAi/RecipeCooldown-1.1.0%2B26.2.jar",
+      "sha512": "fc43d4ae1310cb526bb0c31c26b328f7f8030347f03afca078643b2b758568834a90cf3b978e54c607bb5bb648947cf4090a928dfc5f067d6881b2d4a3848e42"
+    },
+    {
       "name": "RightClickHarvest",
       "slug": "rightclickharvest",
       "version": "4.7.2+26.3.x",
