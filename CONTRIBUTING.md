@@ -15,8 +15,8 @@ Schön, dass du helfen willst! Du brauchst nur einen GitHub-Account.
 1. Oben rechts auf **Fork** klicken – du bekommst deine eigene Kopie.
 2. Datei ändern. Für kleine Text-Änderungen geht das direkt im Browser (Stift-Symbol).
 3. **Pull Request** stellen und kurz beschreiben, was du geändert hast und warum.
-4. GitHub baut das Datapack automatisch und prüft, ob alle Handbuch-Seiten ins Buch passen.
-   Ein rotes ✗ heißt: bitte die Meldung anschauen (meist ist eine Seite zu lang).
+4. Der Admin baut und prüft das Datapack vor dem Übernehmen auf seinem PC
+   (`python datapack/build.py --streng` meldet zu lange Handbuch-Seiten).
 
 ### Am einfachsten: das Handbuch
 
@@ -51,8 +51,9 @@ in [`CHANGELOG.md`](CHANGELOG.md) unter **„Unveröffentlicht“**.
 1. `VERSION` anpassen (z. B. `1.1`).
 2. In `CHANGELOG.md` „Unveröffentlicht“ in `[1.1] – Datum` umbenennen.
 3. Ggf. Änderungsseiten in `handbuch/aenderungen/` anlegen.
-4. Commit, dann Tag setzen: `git tag v1.1` und `git push --tags`.
-   GitHub baut daraus automatisch ein Release mit `Fischteich.zip`.
+4. Lokal bauen: `python datapack/build.py --streng` und in `mods/creeper-heilung` `./gradlew build`.
+5. Commit, Tag setzen (`git tag v1.1`, `git push --tags`) und das Release von Hand anlegen:
+   `gh release create v1.1 build/Fischteich.zip server/mods.json mods/creeper-heilung/build/libs/fischteich-heilung-1.0.0.jar`
 
 ## Bitte nicht ins Repo
 

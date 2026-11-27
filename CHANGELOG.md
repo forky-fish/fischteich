@@ -16,11 +16,12 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - Chat-Formatierung, z. B. `**fett**` (Styled Chat)
 
 ### Server
+- Keine automatischen GitHub-Builds mehr, gebaut wird lokal
 - Admin-Befehle für Projekte: `/function fischteich:admin/projekte_hilfe` (alles zum Anklicken)
 - Behoben: Event-Titel wurden in Anführungszeichen angezeigt
 - Ledger: protokolliert, wer welchen Block abgebaut, gesetzt oder aus Kisten genommen hat;
   Admins können Schäden zurückdrehen (`/lg inspect`, `/lg search`, `/lg rollback`). Einträge werden nach 90 Tagen gelöscht.
-- Erste eigene Mod: **Fischteich Creeper-Heilung** (`mods/creeper-heilung`, Befehl `/heilung`), wird bei jedem Release mitgebaut
+- Erste eigene Mod: **Fischteich Creeper-Heilung** (`mods/creeper-heilung`, Befehl `/heilung`), liegt jedem Release bei
 - 27 Server-Mods (9 neu, inkl. benötigter Bibliotheken und unserer eigenen)
 
 ## [1.0] – 2026-11-27
