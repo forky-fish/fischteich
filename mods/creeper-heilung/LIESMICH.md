@@ -16,7 +16,7 @@ Eigene Fabric-Mod für den Fischteich (Minecraft 26.3). **Nur auf dem Server nö
 ## Befehle (Operatoren)
 | Befehl | |
 |---|---|
-| `/heilung` | Stand: wie viele Löcher und Blöcke warten |
+| `/heilung` · `/creeperheal` | Stand: wie viele Löcher und Blöcke warten |
 | `/heilung jetzt` | alle offenen Löcher sofort heilen |
 | `/heilung neu_laden` | Einstellungen neu einlesen |
 

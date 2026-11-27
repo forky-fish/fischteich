@@ -26,10 +26,10 @@ final class Durchsage {
 	private Durchsage() {}
 
 	static void registrieren(CommandDispatcher<CommandSourceStack> d) {
-		for (String wort : new String[]{"durchsage", "ansage"}) {
+		for (String wort : new String[]{"durchsage", "ansage", "broadcast", "announce"}) {
 			d.register(Commands.literal(wort)
 					.requires(Permissions.require("fischteich.durchsage", 2))
-					.then(Commands.literal("titel").then(Commands.argument("text", StringArgumentType.greedyString())
+					.then(Commands.literal(wort.equals("durchsage") || wort.equals("ansage") ? "titel" : "title").then(Commands.argument("text", StringArgumentType.greedyString())
 							.executes(ctx -> senden(ctx, true))))
 					.then(Commands.argument("text", StringArgumentType.greedyString())
 							.executes(ctx -> senden(ctx, false))));
@@ -48,7 +48,7 @@ final class Durchsage {
 			if (titel) {
 				p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 80, 20));
 				p.connection.send(new ClientboundSetSubtitleTextPacket(inhalt));
-				p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("Durchsage").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
+				p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(Sprache.t(p, "Durchsage", "Announcement")).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
 			}
 			p.connection.send(new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_BELL, SoundSource.MASTER,
 					p.getX(), p.getY(), p.getZ(), 0.8f, 1.2f, p.getRandom().nextLong()));

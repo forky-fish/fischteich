@@ -49,11 +49,11 @@ public final class Waechter {
 		String norm = text.trim().toLowerCase(Locale.ROOT);
 		if (einstellungen.gleicheNachrichtSekunden > 0 && norm.equals(k.letzteNachricht)
 				&& jetzt - k.letzteNachrichtZeit < einstellungen.gleicheNachrichtSekunden * 1000L) {
-			bremsen(p, k, jetzt, "Bitte nicht dieselbe Nachricht mehrfach schicken. · Please don't repeat the same message.");
+			bremsen(p, k, jetzt, Sprache.t(p, "Bitte nicht dieselbe Nachricht mehrfach schicken.", "Please don't repeat the same message."));
 			return false;
 		}
 		if (!imRahmen(k.chat, jetzt, einstellungen.chatMax, einstellungen.chatSekunden)) {
-			bremsen(p, k, jetzt, "Langsamer bitte – zu viele Nachrichten. · Slow down – too many messages.");
+			bremsen(p, k, jetzt, Sprache.t(p, "Langsamer bitte – zu viele Nachrichten.", "Slow down – too many messages."));
 			return false;
 		}
 		k.letzteNachricht = norm;
@@ -80,12 +80,12 @@ public final class Waechter {
 			Long zuletzt = k.langsam.get(name);
 			if (zuletzt != null && jetzt - zuletzt < warte * 1000L) {
 				long rest = (warte * 1000L - (jetzt - zuletzt) + 999) / 1000;
-				bremsen(p, k, jetzt, "/" + name + " geht erst in " + rest + " s wieder. · /" + name + " available again in " + rest + " s.");
+				bremsen(p, k, jetzt, Sprache.t(p, "/" + name + " geht erst in " + rest + " s wieder.", "/" + name + " available again in " + rest + " s."));
 				return false;
 			}
 		}
 		if (!imRahmen(k.befehle, jetzt, einstellungen.befehleMax, einstellungen.befehleSekunden)) {
-			bremsen(p, k, jetzt, "Langsamer bitte – zu viele Befehle. · Slow down – too many commands.");
+			bremsen(p, k, jetzt, Sprache.t(p, "Langsamer bitte – zu viele Befehle.", "Slow down – too many commands."));
 			return false;
 		}
 		if (warte != null) k.langsam.put(name, jetzt);
@@ -104,7 +104,7 @@ public final class Waechter {
 	private static boolean stumm(ServerPlayer p, Konto k, long jetzt) {
 		if (jetzt >= k.stummBis) return false;
 		long rest = (k.stummBis - jetzt + 999) / 1000;
-		p.sendSystemMessage(Component.literal("Du bist wegen Spam noch " + rest + " s stumm. · Muted for spam: " + rest + " s left.")
+		p.sendSystemMessage(Component.literal(Sprache.t(p, "Du bist wegen Spam noch " + rest + " s stumm.", "Muted for spam: " + rest + " s left."))
 				.withStyle(ChatFormatting.RED));
 		return true;
 	}
@@ -116,16 +116,16 @@ public final class Waechter {
 		if (einstellungen.verstoesseBisStumm > 0 && k.verstoesse.size() >= einstellungen.verstoesseBisStumm) {
 			k.verstoesse.clear();
 			k.stummBis = jetzt + einstellungen.stummSekunden * 1000L;
-			p.sendSystemMessage(Component.literal("Wegen Spam für " + einstellungen.stummSekunden + " s stumm geschaltet. · Muted for "
-					+ einstellungen.stummSekunden + " s because of spam.").withStyle(ChatFormatting.RED));
+			p.sendSystemMessage(Component.literal(Sprache.t(p, "Wegen Spam für " + einstellungen.stummSekunden + " s stumm geschaltet.",
+					"Muted for " + einstellungen.stummSekunden + " s because of spam.")).withStyle(ChatFormatting.RED));
 			String name = p.getName().getString();
 			Schutz.LOG.warn("{} wegen Spam für {} s stumm geschaltet", name, einstellungen.stummSekunden);
 			MinecraftServer server = p.level().getServer();
 			if (server != null) {
 				for (ServerPlayer op : server.getPlayerList().getPlayers()) {
 					if (op != p && Permissions.check(op, "fischteich.schutz", 2)) {
-						op.sendSystemMessage(Component.literal("[Schutz] " + name + " wegen Spam " + einstellungen.stummSekunden
-								+ " s stumm.").withStyle(ChatFormatting.GRAY));
+						op.sendSystemMessage(Component.literal(Sprache.t(op, "[Schutz] " + name + " wegen Spam " + einstellungen.stummSekunden + " s stumm.",
+								"[Protection] " + name + " muted for " + einstellungen.stummSekunden + " s (spam).")).withStyle(ChatFormatting.GRAY));
 					}
 				}
 			}
@@ -135,7 +135,7 @@ public final class Waechter {
 	/** Fuer /schutz stumm <Spieler> <Sekunden>. */
 	public static void stummSchalten(ServerPlayer p, int sekunden) {
 		konto(p).stummBis = System.currentTimeMillis() + sekunden * 1000L;
-		p.sendSystemMessage(Component.literal("Du wurdest für " + sekunden + " s stumm geschaltet. · You were muted for " + sekunden + " s.")
+		p.sendSystemMessage(Component.literal(Sprache.t(p, "Du wurdest für " + sekunden + " s stumm geschaltet.", "You were muted for " + sekunden + " s."))
 				.withStyle(ChatFormatting.RED));
 	}
 

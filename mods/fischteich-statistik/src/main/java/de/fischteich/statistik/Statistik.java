@@ -80,7 +80,7 @@ public class Statistik implements ModInitializer {
 					.then(Commands.argument("spieler", StringArgumentType.word()).suggests(namen)
 							.executes(ctx -> zeigeStats(ctx, StringArgumentType.getString(ctx, "spieler")))));
 		}
-		for (String wort : List.of("top", "rangliste")) {
+		for (String wort : List.of("top", "rangliste", "ranking")) {
 			d.register(Commands.literal(wort)
 					.executes(Statistik::zeigeUebersicht)
 					.then(Commands.argument("statistik", StringArgumentType.word()).suggests(stats)
@@ -125,8 +125,8 @@ public class Statistik implements ModInitializer {
 					.append(Component.literal(" " + format(s, wert)).withStyle(st -> st.withColor(farbe(liste, wert, s.wenigerBesser()))
 							.withHoverEvent(new HoverEvent.ShowText(Component.literal(genau(s, wert))))))
 					.append(Component.literal(wert > 0 ? "  #" + platz : "").withStyle(farbe(liste, wert, s.wenigerBesser())))
-					.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/top " + s.id()))
-							.withHoverEvent(new HoverEvent.ShowText(Component.literal(en ? "Ranking: /top " + s.id() : "Rangliste: /top " + s.id()))));
+					.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/rangliste " + s.id()))
+							.withHoverEvent(new HoverEvent.ShowText(Component.literal(en ? "Ranking: /rangliste " + s.id() : "Rangliste: /rangliste " + s.id()))));
 			if (zeile == null) {
 				zeile = teil;
 			} else {
@@ -138,7 +138,7 @@ public class Statistik implements ModInitializer {
 			n++;
 		}
 		if (zeile != null) q.sendSystemMessage(zeile);
-		q.sendSystemMessage(Component.literal(en ? "Click a value for its ranking · all rankings: /top" : "Wert anklicken = Rangliste · alle Ranglisten: /top")
+		q.sendSystemMessage(Component.literal(en ? "Click a value for its ranking · all rankings: /rangliste" : "Wert anklicken = Rangliste · alle Ranglisten: /rangliste")
 				.withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
 		return n;
 	}
@@ -156,8 +156,8 @@ public class Statistik implements ModInitializer {
 			Objective o = sb.getObjective(s.objective());
 			if (o == null) continue;
 			zeile.append(Component.empty().append(Component.literal("[")).append(o.getDisplayName().copy()).append(Component.literal("]"))
-					.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/top " + s.id()))
-							.withHoverEvent(new HoverEvent.ShowText(Component.literal("/top " + s.id())))));
+					.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/rangliste " + s.id()))
+							.withHoverEvent(new HoverEvent.ShowText(Component.literal("/rangliste " + s.id())))));
 			zeile.append(Component.literal(" "));
 			if (++i % 3 == 0) {
 				q.sendSystemMessage(zeile);
@@ -177,7 +177,7 @@ public class Statistik implements ModInitializer {
 		int idx = -1;
 		for (int i = 0; i < STATS.size(); i++) if (STATS.get(i).id().equals(id.toLowerCase(Locale.ROOT))) idx = i;
 		if (idx < 0) {
-			q.sendFailure(Component.literal((en ? "Unknown statistic. " : "Unbekannte Statistik. ") + "/top"));
+			q.sendFailure(Component.literal((en ? "Unknown statistic. " : "Unbekannte Statistik. ") + "/rangliste"));
 			return 0;
 		}
 		Stat s = STATS.get(idx);
@@ -189,11 +189,11 @@ public class Statistik implements ModInitializer {
 		Stat vor = STATS.get((idx + STATS.size() - 1) % STATS.size());
 		Stat nach = STATS.get((idx + 1) % STATS.size());
 		q.sendSystemMessage(Component.empty()
-				.append(knopf(" ◀ ", "/top " + vor.id()))
+				.append(knopf(" ◀ ", "/rangliste " + vor.id()))
 				.append(Component.literal("━━ ").withStyle(ChatFormatting.DARK_AQUA))
 				.append(o.getDisplayName().copy())
 				.append(Component.literal(" ━━").withStyle(ChatFormatting.DARK_AQUA))
-				.append(knopf(" ▶ ", "/top " + nach.id())));
+				.append(knopf(" ▶ ", "/rangliste " + nach.id())));
 		List<PlayerScoreEntry> liste = sortiert(sb, o);
 		String ich = q.getEntity() instanceof ServerPlayer p ? p.getScoreboardName() : null;
 		boolean ichDabei = false;
@@ -217,13 +217,13 @@ public class Statistik implements ModInitializer {
 					+ (wert > 0 ? (en ? " · place " : " · Platz ") + platz(liste, wert) + "/" + liste.size() : "")).withStyle(ChatFormatting.YELLOW));
 		}
 		q.sendSystemMessage(Component.empty()
-				.append(knopf("[◀ " + (en ? "back" : "zurück") + "]", "/top " + vor.id()))
+				.append(knopf("[◀ " + (en ? "back" : "zurück") + "]", "/rangliste " + vor.id()))
 				.append(Component.literal("  "))
-				.append(knopf("[" + (en ? "all" : "alle") + "]", "/top"))
+				.append(knopf("[" + (en ? "all" : "alle") + "]", "/rangliste"))
 				.append(Component.literal("  "))
 				.append(knopf("[" + (en ? "my stats" : "meine Statistik") + "]", "/stats"))
 				.append(Component.literal("  "))
-				.append(knopf("[" + (en ? "next" : "weiter") + " ▶]", "/top " + nach.id())));
+				.append(knopf("[" + (en ? "next" : "weiter") + " ▶]", "/rangliste " + nach.id())));
 		return liste.size();
 	}
 

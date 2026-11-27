@@ -9,6 +9,9 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   schwebendes Schild, `/trigger projekte` / `projects` (Stand, eigene Blöcke, hinbringen), Bauliste in der Seitenleiste,
   Einweihung mit Countdown, Feuerwerk und Dank an alle Mitbauer
 - Handbuch 1.1 mit Seiten „Neu in 1.1“
+- Alle Meldungen der eigenen Mods auf Deutsch oder Englisch (folgt `/trigger language`), englische Befehlsnamen: `/broadcast`, `/announce`, `/antispam mute|unmute`, `/creeperheal now`, `/ranking`, `/teamhelp`
+- Behoben: `/top` ging für normale Spieler nicht (Konflikt mit dem `/top` von Essential Commands, das jetzt abgeschaltet ist)
+- Behoben: Rang-Titel in der Tab-Liste (Styled Player List)
 - **Unter dem Namen** sucht sich jeder selbst aus, was steht (Tode, Kills, Spielzeit, Abgebaut, Diamanten, km …): `/trigger unterm_namen` / `belowname`
 - Todesnachrichten zeigen den Kopf des Spielers und einen ☠ davor
 - Hilfe-Menü mit 2 Seiten (Befehle / Tipps), neue Tipps: Sitzen, Creeper-Heilung, Chat, Team

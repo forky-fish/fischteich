@@ -171,8 +171,10 @@ public final class Heiler {
 		return LOECHER.size();
 	}
 
-	public static String status() {
+	public static String status(boolean en) {
 		int bloecke = LOECHER.stream().mapToInt(l -> l.rest.size()).sum();
+		if (en) return "Creeper healing " + (einstellungen.aktiv ? "on" : "off") + " · " + LOECHER.size() + " holes, " + bloecke
+				+ " blocks waiting · delay " + einstellungen.verzoegerungSekunden + " s · sources " + einstellungen.quellen;
 		return "Creeper-Heilung " + (einstellungen.aktiv ? "an" : "aus") + " · " + LOECHER.size() + " Löcher, "
 				+ bloecke + " Blöcke warten · Wartezeit " + einstellungen.verzoegerungSekunden + " s · Quellen "
 				+ einstellungen.quellen;

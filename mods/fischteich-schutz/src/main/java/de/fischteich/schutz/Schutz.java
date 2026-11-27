@@ -25,27 +25,27 @@ public class Schutz implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> Durchsage.registrieren(d));
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> Teamhilfe.registrieren(d));
 		if (Selbsttest.an()) CommandRegistrationCallback.EVENT.register((d, r, u) -> Selbsttest.registrieren(d));
-		CommandRegistrationCallback.EVENT.register((dispatcher, registry, umgebung) -> dispatcher.register(
-				Commands.literal("schutz")
+		for (String wort : new String[]{"schutz", "antispam"}) CommandRegistrationCallback.EVENT.register((dispatcher, registry, umgebung) -> dispatcher.register(
+				Commands.literal(wort)
 						.requires(Permissions.require("fischteich.schutz", 2))
 						.executes(ctx -> {
 							ctx.getSource().sendSuccess(() -> Component.literal(stand()), false);
 							return 1;
 						})
-						.then(Commands.literal("neu_laden").executes(ctx -> {
+						.then(Commands.literal(wort.equals("schutz") ? "neu_laden" : "reload").executes(ctx -> {
 							Waechter.einstellungen = Einstellungen.laden();
 							ctx.getSource().sendSuccess(() -> Component.literal("Einstellungen neu geladen. " + stand()), true);
 							return 1;
 						}))
-						.then(Commands.literal("stumm").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.literal(wort.equals("schutz") ? "stumm" : "mute").then(Commands.argument("spieler", EntityArgument.player())
 								.executes(ctx -> stumm(ctx.getSource(), EntityArgument.getPlayer(ctx, "spieler"), 300))
 								.then(Commands.argument("sekunden", IntegerArgumentType.integer(10, 86400))
 										.executes(ctx -> stumm(ctx.getSource(), EntityArgument.getPlayer(ctx, "spieler"),
 												IntegerArgumentType.getInteger(ctx, "sekunden"))))))
-						.then(Commands.literal("frei").then(Commands.argument("spieler", EntityArgument.player()).executes(ctx -> {
+						.then(Commands.literal(wort.equals("schutz") ? "frei" : "unmute").then(Commands.argument("spieler", EntityArgument.player()).executes(ctx -> {
 							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
 							Waechter.freigeben(p.getUUID());
-							ctx.getSource().sendSuccess(() -> Component.literal(p.getName().getString() + " ist nicht mehr stumm."), true);
+							ctx.getSource().sendSuccess(() -> Component.literal(Sprache.t(ctx.getSource(), p.getName().getString() + " ist nicht mehr stumm.", p.getName().getString() + " is no longer muted.")), true);
 							return 1;
 						})))));
 		LOG.info("Fischteich-Schutz geladen");
@@ -53,7 +53,7 @@ public class Schutz implements ModInitializer {
 
 	private static int stumm(net.minecraft.commands.CommandSourceStack q, ServerPlayer p, int sekunden) {
 		Waechter.stummSchalten(p, sekunden);
-		q.sendSuccess(() -> Component.literal(p.getName().getString() + " ist für " + sekunden + " s stumm."), true);
+		q.sendSuccess(() -> Component.literal(Sprache.t(q, p.getName().getString() + " ist für " + sekunden + " s stumm.", p.getName().getString() + " is muted for " + sekunden + " s.")), true);
 		LOG.info("{} hat {} für {} s stumm geschaltet", q.getTextName(), p.getName().getString(), sekunden);
 		return 1;
 	}

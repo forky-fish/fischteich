@@ -21,23 +21,27 @@ public class Heilung implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPING.register(Heiler::speichern);
 		ServerTickEvents.END_SERVER_TICK.register(Heiler::takt);
 
-		CommandRegistrationCallback.EVENT.register((dispatcher, registry, umgebung) -> dispatcher.register(
-				Commands.literal("heilung")
-						.requires(Permissions.require("fischteich.heilung", 2))
-						.executes(ctx -> {
-							ctx.getSource().sendSuccess(() -> Component.literal(Heiler.status()), false);
-							return 1;
-						})
-						.then(Commands.literal("jetzt").executes(ctx -> {
-							int n = Heiler.jetztHeilen();
-							ctx.getSource().sendSuccess(() -> Component.literal(n + " Löcher werden jetzt geheilt."), true);
-							return n;
-						}))
-						.then(Commands.literal("neu_laden").executes(ctx -> {
-							Heiler.einstellungen = Einstellungen.laden();
-							ctx.getSource().sendSuccess(() -> Component.literal("Einstellungen neu geladen. " + Heiler.status()), true);
-							return 1;
-						}))));
+		// Deutsch: /heilung jetzt | neu_laden  ·  Englisch: /creeperheal now | reload  (/heal gehoert Essential Commands)
+		for (String[] w : new String[][]{{"heilung", "jetzt", "neu_laden"}, {"creeperheal", "now", "reload"}}) {
+			boolean en = w[0].equals("creeperheal");
+			CommandRegistrationCallback.EVENT.register((dispatcher, registry, umgebung) -> dispatcher.register(
+					Commands.literal(w[0])
+							.requires(Permissions.require("fischteich.heilung", 2))
+							.executes(ctx -> {
+								ctx.getSource().sendSuccess(() -> Component.literal(Heiler.status(en)), false);
+								return 1;
+							})
+							.then(Commands.literal(w[1]).executes(ctx -> {
+								int n = Heiler.jetztHeilen();
+								ctx.getSource().sendSuccess(() -> Component.literal(en ? n + " holes are being healed now." : n + " Löcher werden jetzt geheilt."), true);
+								return n;
+							}))
+							.then(Commands.literal(w[2]).executes(ctx -> {
+								Heiler.einstellungen = Einstellungen.laden();
+								ctx.getSource().sendSuccess(() -> Component.literal((en ? "Settings reloaded. " : "Einstellungen neu geladen. ") + Heiler.status(en)), true);
+								return 1;
+							}))));
+		}
 		LOG.info("Fischteich Creeper-Heilung geladen");
 	}
 }

@@ -7,7 +7,7 @@ auch von Spielern, die gerade offline sind.
 |---|---|
 | `/stats` · `/statistik` | deine ganze Statistik, mit Platz in jeder Kategorie (Wert anklicken = Rangliste) |
 | `/stats <Spieler>` | die Statistik von jemand anderem |
-| `/top` · `/rangliste` | alle Ranglisten zum Anklicken |
+| `/top` · `/rangliste` · `/ranking` | alle Ranglisten zum Anklicken |
 | `/top <Statistik>` | Top 10, dein eigener Platz, ◀ ▶ zum Durchblättern |
 
 Zahlen werden gekürzt (950 · 8,21 K · 1,25 M · 2,00 G), die genaue Zahl steht im Hover-Text.

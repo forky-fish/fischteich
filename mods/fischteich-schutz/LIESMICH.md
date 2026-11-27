@@ -9,6 +9,8 @@ Vanilla wirft nur bei extremem Spam raus. Diese Mod bremst schon vorher:
 - **5 gebremste Versuche in 1 Minute → 60 s stumm** (Chat und Befehle); Operatoren bekommen eine Meldung
 - **Operatoren** werden nie gebremst
 
+Englisch: `/antispam`, `/antispam mute|unmute|reload`, `/broadcast`, `/announce`, `/teamhelp`. Alle Meldungen folgen der Sprache aus `/trigger language`.
+
 Befehle (Operatoren): `/schutz` (Stand), `/schutz frei <Spieler>`, `/schutz neu_laden`.
 
 ## Team-Hilfe
