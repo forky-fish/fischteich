@@ -1,5 +1,6 @@
 package de.fischteich.schutz;
 
+import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -32,8 +33,8 @@ public final class Waechter {
 
 	private static boolean ausgenommen(ServerPlayer p) {
 		if (!einstellungen.aktiv) return true;
-		MinecraftServer server = p.level().getServer();
-		return einstellungen.opsAusgenommen && server != null && server.getPlayerList().isOp(p.nameAndId());
+		// Recht fischteich.schutz.ausgenommen (z. B. fuer Moderatoren); ohne Rechte-Mod: Operatoren
+		return einstellungen.opsAusgenommen && Permissions.check(p, "fischteich.schutz.ausgenommen", 2);
 	}
 
 	private static Konto konto(ServerPlayer p) {
@@ -122,13 +123,20 @@ public final class Waechter {
 			MinecraftServer server = p.level().getServer();
 			if (server != null) {
 				for (ServerPlayer op : server.getPlayerList().getPlayers()) {
-					if (op != p && server.getPlayerList().isOp(op.nameAndId())) {
+					if (op != p && Permissions.check(op, "fischteich.schutz", 2)) {
 						op.sendSystemMessage(Component.literal("[Schutz] " + name + " wegen Spam " + einstellungen.stummSekunden
 								+ " s stumm.").withStyle(ChatFormatting.GRAY));
 					}
 				}
 			}
 		}
+	}
+
+	/** Fuer /schutz stumm <Spieler> <Sekunden>. */
+	public static void stummSchalten(ServerPlayer p, int sekunden) {
+		konto(p).stummBis = System.currentTimeMillis() + sekunden * 1000L;
+		p.sendSystemMessage(Component.literal("Du wurdest für " + sekunden + " s stumm geschaltet. · You were muted for " + sekunden + " s.")
+				.withStyle(ChatFormatting.RED));
 	}
 
 	/** Fuer /schutz frei <Spieler>. */

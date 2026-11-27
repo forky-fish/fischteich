@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -19,7 +20,7 @@ import net.minecraft.sounds.SoundSource;
 /**
  * /durchsage <Text>        Server-Nachricht an alle im Chat (mit Glocke)
  * /durchsage titel <Text>  zusaetzlich gross auf dem Bildschirm
- * Farben mit &-Codes, z. B. "&aGrün &lfett &rnormal". Nur fuer Admins (Operator-Stufe 2+).
+ * Farben mit &-Codes, z. B. "&aGrün &lfett &rnormal". Recht: fischteich.durchsage (ohne Rechte-Mod: Operator-Stufe 2+).
  */
 final class Durchsage {
 	private Durchsage() {}
@@ -27,7 +28,7 @@ final class Durchsage {
 	static void registrieren(CommandDispatcher<CommandSourceStack> d) {
 		for (String wort : new String[]{"durchsage", "ansage"}) {
 			d.register(Commands.literal(wort)
-					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+					.requires(Permissions.require("fischteich.durchsage", 2))
 					.then(Commands.literal("titel").then(Commands.argument("text", StringArgumentType.greedyString())
 							.executes(ctx -> senden(ctx, true))))
 					.then(Commands.argument("text", StringArgumentType.greedyString())

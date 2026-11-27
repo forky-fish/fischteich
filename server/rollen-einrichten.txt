@@ -1,0 +1,46 @@
+# Rollen einmalig anlegen: jede Zeile in die Nitrado-Konsole (ohne "/") oder im Spiel mit "/" davor.
+# Kein Neustart noetig. Danach Spieler zuordnen:
+#   lp user NAME parent add moderator   (oder admin / owner)
+#   lp user NAME parent remove moderator
+# Titel in Chat und Tab-Liste kommen automatisch (Styled Chat / Styled Player List).
+lp creategroup moderator
+lp creategroup admin
+lp creategroup owner
+lp group moderator setweight 10
+lp group admin setweight 50
+lp group owner setweight 100
+lp group admin parent add moderator
+lp group owner parent add admin
+lp group moderator permission set minecraft.command.kick true
+lp group moderator permission set minecraft.command.teleport true
+lp group moderator permission set minecraft.command.tp true
+lp group moderator permission set minecraft.command.function true
+lp group moderator permission set minecraft.command.list true
+lp group moderator permission set ledger.commands.inspect true
+lp group moderator permission set ledger.commands.search true
+lp group moderator permission set ledger.commands.status true
+lp group moderator permission set fischteich.schutz true
+lp group moderator permission set fischteich.schutz.ausgenommen true
+lp group moderator permission set fischteich.heilung true
+lp group admin permission set fischteich.durchsage true
+lp group admin permission set minecraft.command.ban true
+lp group admin permission set minecraft.command.ban-ip true
+lp group admin permission set minecraft.command.pardon true
+lp group admin permission set minecraft.command.pardon-ip true
+lp group admin permission set minecraft.command.banlist true
+lp group admin permission set minecraft.command.gamemode true
+lp group admin permission set minecraft.command.give true
+lp group admin permission set minecraft.command.effect true
+lp group admin permission set minecraft.command.time true
+lp group admin permission set minecraft.command.weather true
+lp group admin permission set minecraft.command.whitelist true
+lp group admin permission set minecraft.command.clear true
+lp group admin permission set minecraft.command.kill true
+lp group admin permission set minecraft.command.setworldspawn true
+lp group admin permission set minecraft.command.spawnpoint true
+lp group admin permission set minecraft.command.say true
+lp group admin permission set ledger.commands.* true
+lp group admin permission set flan.* true
+lp group admin permission set chunky.* true
+lp group admin permission set spark true
+lp group owner permission set * true

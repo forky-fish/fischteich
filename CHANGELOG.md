@@ -25,9 +25,11 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   Admins können Schäden zurückdrehen (`/lg inspect`, `/lg search`, `/lg rollback`). Einträge werden nach 90 Tagen gelöscht.
 - Erste eigene Mod: **Fischteich Creeper-Heilung** (`mods/creeper-heilung`, Befehl `/heilung`), liegt jedem Release bei
 - **`/durchsage <Text>`** (auch `/ansage`, nur Admins): Server-Nachricht an alle mit Glocke, `/durchsage titel <Text>` zusätzlich groß auf dem Bildschirm, Farben mit `&`-Codes
+- **Rollen** mit LuckPerms + Vanilla Permissions: Owner, Admin, Moderator (Titel in Chat und Tab-Liste), Einrichtung per `server/rollen-einrichten.txt`; eigene Mods nutzen Rechte-Knoten (`fischteich.durchsage`, `fischteich.schutz`, `fischteich.schutz.ausgenommen`, `fischteich.heilung`)
+- `/schutz stumm <Spieler> [Sekunden]` für Moderatoren
 - Eigene Mods **Fischteich-Schutz** (`/schutz`, `/durchsage`) und **Fischteich-Statistik** (`/stats`, `/top`)
 - RecipeCooldown gegen Lag durch Rezeptbuch-Spam
-- 30 Server-Mods (12 neu: 9 von Modrinth inkl. Bibliotheken, 3 eigene)
+- 32 Server-Mods (14 neu: 11 von Modrinth inkl. Bibliotheken, 3 eigene)
 
 ## [1.0] – 2026-11-27
 

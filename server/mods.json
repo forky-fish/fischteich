@@ -123,6 +123,14 @@
       "sha512": "033f85813b0bcafe848a55dd741b9b1a30685dcdf774a922507bf63716b16bfd0fc12856ffc4ca3c76a36f6dc73310a7dfdc4b6dc9e35c21a4482627b1d30b85"
     },
     {
+      "name": "LuckPerms",
+      "slug": "luckperms",
+      "version": "v5.5.85-fabric",
+      "datei": "LuckPerms-Fabric-5.5.85.jar",
+      "url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/DzQPkkXY/LuckPerms-Fabric-5.5.85.jar",
+      "sha512": "37de9e16272b6bbf82f422ddf012fa810d32c617c5621919157b662b4edfe956a870c5bc3ca4b05f32c90d7135f0ac2580ea16cd7c481c26a04778f639c3f89c"
+    },
+    {
       "name": "OtterLib",
       "slug": "otterlib",
       "version": "0.4.0.2+26.3",
@@ -217,6 +225,14 @@
       "datei": "universal_shops-1.16.0+26.3.jar",
       "url": "https://cdn.modrinth.com/data/cnIatHrN/versions/nQOUyX9T/universal_shops-1.16.0%2B26.3.jar",
       "sha512": "5617c900118ab3fdc9bcc63efc1da54d6c1481b5d3393ee0112b61c2256d8d7f03c7b28bbb995dae7bf37de25efb38ecec2963def6c3bd64e6376234741d165f"
+    },
+    {
+      "name": "Vanilla Permissions",
+      "slug": "vanilla-permissions",
+      "version": "0.3.6+26.1.2",
+      "datei": "vanilla-permissions-0.3.6+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/fdZkP5Bb/versions/bpq3ZDRl/vanilla-permissions-0.3.6%2B26.1.2.jar",
+      "sha512": "f541fcb459e6b315c87b8de446a1c6bbb3ddf7b06317c5fe1e64a8bd26460dd7e206545beaeb565c5036fb321398c986462cd5913305068bdd9190ead367ce93"
     }
   ]
 }
