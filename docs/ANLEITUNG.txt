@@ -102,6 +102,18 @@ Event
                                                eigenes Event starten
   /function fischteich:admin/event_ende        Event beenden (Danke-Titel)
 
+Server-Projekte (Nummer 1-8, alle Befehle: admin/projekte_hilfe)
+  projekt_ecke1 / projekt_ecke2                Ecken der Bauflaeche
+  projekt_neu {nr:1,name:"Name"}               anlegen, Standort = Treffpunkt
+  projekt_schild {nr:1}                        schwebendes Schild hier
+  projekt_fortschritt {nr:1,prozent:50}        Fortschritt (wird angesagt)
+  projekt_geplant / projekt_bau {nr:1}         Status
+  projekt_einweihung {nr:1}                    Countdown, Feuerwerk, fertig
+  projekt_fertig {nr:1}                        sofort fertig
+  projekt_rangliste {nr:1}                     Bauliste rechts zeigen (0 = aus)
+  projekt_treffpunkt / projekt_flaeche {nr:1}  verlegen / Flaeche neu
+  projekt_loeschen {nr:1}                      entfernen
+
 Angel-Wettbewerb (laeuft 7 Tage, endet automatisch)
   /function fischteich:admin/angeln_start
   /function fischteich:admin/angeln_ende       vorzeitig beenden + Sieger
@@ -127,6 +139,7 @@ E. BEFEHLE FUER ALLE SPIELER
   /trigger statistik  | stats      Seitenleiste fuer sich ein/aus
   /trigger angeln     | fishing    Stand im Angel-Wettbewerb
   /trigger event                   zum laufenden Event / Treffpunkt
+  /trigger projekte (projects)     Server-Projekte, eigene Bloecke, hinbringen
   Neue Spieler bekommen das Handbuch beim ersten Beitreten automatisch
   (in ihrer gewaehlten Sprache; nach /trigger language gibt es das englische).
   /spawn                          zum Spawn
@@ -138,6 +151,7 @@ E. BEFEHLE FUER ALLE SPIELER
   /polydex search <Item>          Rezepte suchen
 
 Ohne Befehl:
+  Auf Leiter nach oben schauen    steigt von allein hoch, ducken = anhalten
   Rechtsklick auf reife Pflanzen  ernten + automatisch nachpflanzen
   Tod                             Items liegen im Grab, Koordinaten im Chat
   Goldene Hacke                   Grundstueck: 2 Ecken rechtsklicken
@@ -157,15 +171,25 @@ Anzeigen:
 ---------------------------------------------------------------------
 F. WOCHENEND-EVENT "HAUPTPLATZ"  (Fr bis So)
 ---------------------------------------------------------------------
-Freitag:
+Freitag - Bauplatz als Server-Projekt anlegen:
+  a. An eine Ecke stellen:    /function fischteich:admin/projekt_ecke1
+  b. Gegenueberliegende Ecke: /function fischteich:admin/projekt_ecke2
+  c. In die Mitte stellen:    /function fischteich:admin/projekt_neu {nr:1,name:"Der Hauptplatz"}
+                              /function fischteich:admin/projekt_schild {nr:1}
+     -> Leiste oben auf dem Platz, Bauliste rechts, /trigger projekte bringt hin.
+  Zwischendurch:              /function fischteich:admin/projekt_fortschritt {nr:1,prozent:50}
+  Alle Projekt-Befehle:       /function fischteich:admin/projekte_hilfe
+
+Freitag - Event:
   1. Zum Treffpunkt gehen:   /function fischteich:admin/event_hier
   2. Event starten:          /function fischteich:admin/event_hauptplatz
      -> grosser Titel bei allen, Info im Chat, Erinnerung alle 30 Min.,
         neue Spieler sehen es beim Beitreten, /trigger event bringt hin.
-  Tipp: Bauplatz mit der goldenen Hacke als Admin-Grundstueck sichern
-        (/flan help), damit niemand den Platz fuer sich beansprucht.
+  Tipp: Kaputtgemacht? /lg inspect zeigt wer, /lg rollback macht es rueckgaengig.
 
 Sonntag:
+  Einweihung:                /function fischteich:admin/projekt_einweihung {nr:1}
+     -> 1 Min. Countdown, Feuerwerk, Titel, alle Mitbauer im Chat, Bauliste rechts.
   3. Event beenden:          /function fischteich:admin/event_ende
   4. Auf dem fertigen Platz: /spawn set
                              /function fischteich:admin/spawn_hier

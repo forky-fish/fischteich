@@ -56,7 +56,7 @@ in [`CHANGELOG.md`](CHANGELOG.md) unter **„Unveröffentlicht“**.
 
 ## Bitte nicht ins Repo
 
-- Mod-Dateien (`.jar`) – die stehen nur in `server/mods.json`
+- Mod-Dateien (`.jar`) – die stehen nur in `server/mods.json` (eigene Mods als Quellcode in `mods/`)
 - Spielerdaten (`stats/`, `usercache.json`), Weltdaten, Passwörter, `server.properties`
 
 ## Umgang

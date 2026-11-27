@@ -5,6 +5,9 @@ __pycache__/
 
 # Mod-Dateien kommen nur ueber server/mods.json
 *.jar
+# ausser dem Gradle-Starter unserer eigenen Mods
+!mods/*/gradle/wrapper/gradle-wrapper.jar
+.gradle/
 
 # Spieler- und Weltdaten nie ins Repo
 stats/

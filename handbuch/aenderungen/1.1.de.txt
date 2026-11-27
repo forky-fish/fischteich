@@ -1,0 +1,19 @@
+# Server-Projekte
+Große Bauten bauen wir zusammen, z. B. den *Hauptplatz*.
+
+[/trigger projekte]
+Stand, deine Blöcke, hinbringen.
+
+Jeder Block auf der Baufläche zählt für die *Bauliste*. Zur Einweihung: Feuerwerk!
+---
+# Mehr Neues
+*Hinsetzen:* mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich.
+
+*Leiter:* nach oben schauen, schon geht's hoch. Ducken = anhalten.
+---
+# Noch mehr
+*Creeper-Löcher* wachsen nach 1 Minute von selbst wieder zu.
+
+*Bäume:* Laub fällt nach dem Fällen schnell ab.
+
+*Chat:* Zwei Sternchen vor und hinter einem Wort machen es fett.

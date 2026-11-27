@@ -1,0 +1,19 @@
+# Server projects
+We build big things together, e.g. the *main square*.
+
+[/trigger projects]
+Status, your blocks and teleport.
+
+Every block on the build site counts for the *builder list*. The opening has fireworks!
+---
+# More news
+*Sit down:* right-click stairs, slabs or carpet with an empty hand.
+
+*Ladders:* look up and you climb. Sneak to stop.
+---
+# Even more
+*Creeper holes* grow back by themselves after 1 minute.
+
+*Trees:* leaves fall quickly after chopping.
+
+*Chat:* double stars around a word make it bold.

@@ -26,6 +26,13 @@ jobs:
           fi
       - name: Datapack bauen
         run: python datapack/build.py --streng
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Creeper-Heilung bauen
+        working-directory: mods/creeper-heilung
+        run: chmod +x gradlew && ./gradlew build --no-daemon && cp build/libs/fischteich-heilung-*.jar ../../build/
       - name: Release-Notizen aus CHANGELOG.md holen
         run: |
           V="${GITHUB_REF_NAME#v}"
@@ -36,5 +43,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp server/mods.json build/mods.json
-          gh release create "$GITHUB_REF_NAME" build/Fischteich.zip build/mods.json \
+          gh release create "$GITHUB_REF_NAME" build/Fischteich.zip build/mods.json build/fischteich-heilung-*.jar \
             --title "Der Fischteich $GITHUB_REF_NAME" --notes-file notizen.md

@@ -119,7 +119,7 @@ BERECHNET = [
 ]
 
 # Seitenleiste: "EVENT" zeigt waehrend eines Angel-Wettbewerbs dessen Rangliste, sonst die Fische
-SEITEN = ["kills", "tode", "zeit", "st_abgebaut", "st_diamanten", "EVENT", "st_platziert", "st_km",
+SEITEN = ["kills", "tode", "zeit", "st_abgebaut", "st_diamanten", "EVENT", "PROJEKT", "st_km",
           "st_flugkm", "st_creeper", "st_spielerkills", "st_handel", "st_spruenge", "st_zuechten",
           "st_schaden", "st_debris", "EVENT", "st_verzaubert", "st_schlafen", "st_kuchen"]
 
@@ -127,7 +127,7 @@ SEITEN = ["kills", "tode", "zeit", "st_abgebaut", "st_diamanten", "EVENT", "st_p
 BLOECKE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bloecke_26.3.json")))["bloecke"]
 
 TRIGGER = ["hilfe", "help", "spawn", "statistik", "stats", "sprache", "language", "angeln", "fishing",
-           "event", "buch", "book", "buchversion", "bookversion"]
+           "event", "buch", "book", "buchversion", "bookversion", "projekte", "projects"]
 EVENT_ERINNERUNG_TICKS = 36000  # alle 30 Minuten an das laufende Event erinnern
 
 # Fertiges Event: Hauptplatz-Bau am Wochenende
@@ -143,7 +143,16 @@ HAUPTPLATZ = {
 }
 
 DUMMIES = ["ft_lang", "ft_konst", "ft_cd", "ft_afk", "ft_msv", "ft_buchv",
-           "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz"]
+           "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz", "ft_rev"]
+
+# Server-Projekte (Hauptplatz, Bruecke ...): feste Plaetze 1..8
+PROJEKTE = range(1, 9)
+MITBAUER_MIN = 10            # ab so vielen gesetzten Bloecken zaehlt man als Mitbauer
+EINWEIHUNG_SEKUNDEN = 60     # Countdown bis zur Einweihung
+
+# Leiter: nach oben schauen = hochsteigen (Schwebe-Effekt, funktioniert ohne Client-Mod)
+LEITER_BLICK = -45           # ab diesem Blickwinkel nach oben (-90 = senkrecht hoch)
+LEITER_STAERKE = 4           # Schwebe-Stufe 4 = ca. 5 Bloecke pro Sekunde (normal klettern: 4)
 
 # ------------------------------------------------------------------ Meilensteine
 # (Objective, Schwellen, DE vor/nach Zahl, EN vor/nach Zahl)
@@ -222,6 +231,14 @@ def build_functions():
         "team modify ft_afk color gray",
         'team modify ft_afk suffix {"text":" [AFK]","color":"gray"}',
         "scoreboard objectives setdisplay sidebar.team.gray st_leer",
+        "execute unless score #pj_seite ft_konst matches 0.. run scoreboard players set #pj_seite ft_konst 0",
+    ]
+    for n in PROJEKTE:
+        z += [f"scoreboard objectives add pj{n} dummy", f"scoreboard objectives add pjd{n} dummy",
+              f'bossbar add {NS}:p{n} ""', f"bossbar set {NS}:p{n} max 100",
+              f"execute unless score #p{n} ft_konst matches 0.. run scoreboard players set #p{n} ft_konst 0",
+              f"data modify storage {NS}:konst slots.n{n} set value 1b"]
+    z += [
         f"function {NS}:takt",
         f"function {NS}:update",
         f"function {NS}:wechsel",
@@ -247,7 +264,10 @@ def build_functions():
          f"execute as @a[scores={{buch=1..}}] run function {NS}:buch_geben",
          f"execute as @a[scores={{book=1..}}] run function {NS}:buch_geben",
          f"execute as @a[scores={{buchversion=1..}}] run function {NS}:buch_alt",
-         f"execute as @a[scores={{bookversion=1..}}] run function {NS}:buch_alt_en"]
+         f"execute as @a[scores={{bookversion=1..}}] run function {NS}:buch_alt_en",
+         f"execute as @a[scores={{projects=1..}}] run scoreboard players operation @s projekte = @s projects",
+         f"execute as @a[scores={{projekte=1..}}] run function {NS}:projekte_trigger",
+         f"function {NS}:projekte_takt"]
     for t in TRIGGER:
         z.append(f"scoreboard players set @a {t} 0")
         z.append(f"scoreboard players enable @a {t}")
@@ -279,6 +299,8 @@ def build_functions():
           f"function {NS}:ms_pruefen",
           "# Angel-Wettbewerb",
           f"execute if score #angeln ft_konst matches 1 run function {NS}:angeln_uhr",
+          "# Server-Projekte: Schilder aktualisieren, Mitbauern danken",
+          f"function {NS}:projekte_update",
           f"schedule function {NS}:update 100t replace"]
     fn("update", z)
 
@@ -287,7 +309,10 @@ def build_functions():
     z = ["scoreboard players add #seite ft_konst 1",
          f"execute if score #seite ft_konst matches {n}.. run scoreboard players set #seite ft_konst 0"]
     for i, obj in enumerate(SEITEN):
-        if obj == "EVENT":
+        if obj == "PROJEKT":
+            z.append(f"execute if score #seite ft_konst matches {i} if score #pj_seite ft_konst matches 1.. run function {NS}:p_seite")
+            z.append(f"execute if score #seite ft_konst matches {i} unless score #pj_seite ft_konst matches 1.. run scoreboard objectives setdisplay sidebar st_platziert")
+        elif obj == "EVENT":
             z.append(f"execute if score #seite ft_konst matches {i} if score #angeln ft_konst matches 1 run scoreboard objectives setdisplay sidebar ft_event")
             z.append(f"execute if score #seite ft_konst matches {i} unless score #angeln ft_konst matches 1 run scoreboard objectives setdisplay sidebar st_fische")
         else:
@@ -340,12 +365,16 @@ def build_functions():
         zeile("/trigger buchversion set <Nr>", "älteres Handbuch, z. B. set 1", "older handbook, e.g. set 1",
               befehl_en="/trigger bookversion set <no>"),
         zeile("/trigger event", "zum aktuellen Event / Treffpunkt", "go to the current event / meeting point"),
+        zeile("/trigger projekte", "Server-Projekte & Bauplätze (hinbringen, Bauliste)",
+              "server projects & build sites (teleport, builder list)", befehl_en="/trigger projects"),
         zeile("/polydex search <Item>", "Rezepte suchen", "look up recipes", befehl_en="/polydex search <item>"),
         zeile("/polydex hover style polydex:bossbar", "Anzeige einschalten, was du anschaust (aus: polydex:disabled)",
               "show what you are looking at (off: polydex:disabled)"),
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
+        zeile("Leiter", "nach oben schauen = hochsteigen, ducken = anhalten", "look up = climb, sneak = stop", False,
+              befehl_en="Ladder"),
         zeile("Rechtsklick", "auf reife Pflanzen: ernten & nachpflanzen", "on ripe crops: harvest & replant", False,
               befehl_en="Right-click"),
         zeile("Tod", "Items liegen im Grab, Koordinaten kommen im Chat", "items stay in a grave, coordinates in chat", False,
@@ -355,8 +384,8 @@ def build_functions():
         zeile("Laden", "4 Bretter + 1 Wolle + 1 Eisen → an eine Kiste setzen", "4 planks + 1 wool + 1 iron → place on a chest", False,
               befehl_en="Shop"),
         zeile("AFK", "nach 3 Min. ohne Bewegung wird dein Name grau", "after 3 min without moving your name turns gray", False),
-        zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, language",
-              "All commands also work in German: hilfe, statistik, angeln, buch, sprache", False),
+        zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, projects, language",
+              "All commands also work in German: hilfe, statistik, angeln, buch, projekte, sprache", False),
     ]
     z = say(["", {"text": "━━━━━ ", "color": "dark_aqua"}, {"text": f"Der Fischteich · Hilfe · {VERSION}", "color": "aqua", "bold": True},
              {"text": " ━━━━━", "color": "dark_aqua"}],
@@ -569,7 +598,7 @@ def build_functions():
     pos = f"{NS}:event_pos"
 
     def evtext(feld, **stil):
-        return dict({"storage": ev, "nbt": feld}, **stil)
+        return dict({"storage": ev, "nbt": feld, "interpret": True}, **stil)
 
     # fertiges Hauptplatz-Event
     fn("admin/event_hauptplatz", [f"data modify storage {ev} {k} set value {j(v)}" for k, v in HAUPTPLATZ.items()]
@@ -657,6 +686,26 @@ def build_functions():
                {"text": " is over. Thanks to everyone who joined in! ♥", "color": "gold"}])
     fn("admin/event_ende", z)
 
+    projekte_bauen()
+
+    # ---------------- Leiter: nach oben schauen = hochsteigen (jeden Tick)
+    sneak = '{type:"minecraft:entity_properties",entity:"this",predicate:{flags:{is_sneaking:true}}}'
+    # wer schon schwebt (z. B. Shulker), bekommt nichts und verliert nichts
+    schwebt = '{type:"minecraft:entity_properties",entity:"this",predicate:{effects:{"minecraft:levitation":{}}}}'
+    # Effekt nur 1 Sekunde und jeden Tick erneuert: bleibt nie haengen, auch wenn etwas schiefgeht
+    bed = f"x_rotation=-90..{LEITER_BLICK},gamemode=!spectator"
+    fn("leiter", [
+        f"execute as @a[tag=ft_leiter] at @s run function {NS}:leiter_pruefen",
+        f"execute as @a[tag=!ft_leiter,{bed}] at @s if block ~ ~ ~ #{NS}:leiter "
+        f"unless predicate {sneak} unless predicate {schwebt} run function {NS}:leiter_an"])
+    fn("leiter_an", ["tag @s add ft_leiter",
+                     f"effect give @s minecraft:levitation 1 {LEITER_STAERKE - 1} true"])
+    fn("leiter_pruefen", [
+        f"execute if entity @s[{bed}] if block ~ ~ ~ #{NS}:leiter unless predicate {sneak} "
+        f"run return run effect give @s minecraft:levitation 1 {LEITER_STAERKE - 1} true",
+        "effect clear @s minecraft:levitation",
+        "tag @s remove ft_leiter"])
+
     # ---------------- Spielzeit mit Kommastelle (Tab-Liste und Seitenleiste)
     fn("zeit", ["scoreboard players operation @s zeit = @s spielzeit",
                 "scoreboard players operation @s zeit /= #7200 ft_konst",
@@ -677,12 +726,343 @@ def build_functions():
        [f"scoreboard players operation @s st_abgebaut += @s bm.{b}" for b in BLOECKE])
 
     # ---------------- Bloecke platziert: Fortschritt "placed_block" zaehlt jeden Block
-    fn("platziert", ["scoreboard players add @s st_platziert 1",
-                     f"advancement revoke @s only {NS}:platziert"])
+    fn("platziert", ["scoreboard players add @s st_platziert 1"] +
+       [f"execute if entity @s[tag=ft_p{n}] if score #p{n} ft_konst matches 1..2 run scoreboard players add @s pj{n} 1"
+        for n in PROJEKTE] +
+       [f"advancement revoke @s only {NS}:platziert"])
 
     # ---------------- Admin: Seitenleiste anhalten/starten
     fn("admin/seitenleiste_stopp", [f"schedule clear {NS}:wechsel", 'tellraw @s {"text":"Seitenleiste angehalten.","color":"gray"}'])
     fn("admin/seitenleiste_start", [f"function {NS}:wechsel", 'tellraw @s {"text":"Seitenleiste wechselt wieder.","color":"green"}'])
+
+
+# ------------------------------------------------------------------ Server-Projekte
+# Gemeinsame Bauplaetze (Hauptplatz, Bruecke ...). 8 feste Plaetze, Daten in storage fischteich:projekt p1..p8,
+# Status in #p<n> ft_konst: 0 = frei, 1 = geplant, 2 = im Bau, 3 = fertig. Fortschritt in #p<n>_proz (0-100).
+
+PS = f"{NS}:projekt"
+# Status -> (Deutsch, Englisch, Textfarbe, Bossbar-Farbe)
+P_STATUS = {1: ("Geplant", "Planned", "aqua", "blue"),
+            2: ("Im Bau", "Under construction", "yellow", "yellow"),
+            3: ("Fertig ✔", "Finished ✔", "green", "green")}
+
+
+def makro(zeilen):
+    """Zeilen mit $(...) werden zu Makro-Zeilen."""
+    return [("$" + z) if "$(" in z and not z.startswith("$") else z for z in zeilen]
+
+
+def projekte_bauen():
+    pname = lambda feld, **stil: dict({"storage": PS, "nbt": feld, "interpret": True}, **stil)  # noqa: E731
+    rot = lambda de: {"text": de, "color": "red"}  # noqa: E731
+    chk = [f'$execute unless data storage {NS}:konst slots.n$(nr) run return run tellraw @s '
+           + j(rot("Projekt-Nummer muss 1 bis 8 sein, z. B. {nr:1}"))]
+    gibts = [f'$execute unless score #p$(nr) ft_konst matches 1.. run return run tellraw @s '
+             + j(rot("Auf diesem Platz gibt es kein Projekt. Übersicht: /trigger projekte"))]
+    ecken = [f"execute unless score #e1x ft_konst matches -2147483648.. run return run tellraw @s "
+             + j(rot("Erst Ecke 1 setzen: /function fischteich:admin/projekt_ecke1")),
+             f"execute unless score #e2x ft_konst matches -2147483648.. run return run tellraw @s "
+             + j(rot("Erst Ecke 2 setzen: /function fischteich:admin/projekt_ecke2"))]
+
+    # ---- Ecken der Baufläche
+    for e in (1, 2):
+        weiter = ("Jetzt zur gegenüberliegenden Ecke gehen: ", "/function fischteich:admin/projekt_ecke2") if e == 1 else \
+                 ("Jetzt Projekt anlegen: ", '/function fischteich:admin/projekt_neu {nr:1,name:"Der Hauptplatz"}')
+        fn(f"admin/projekt_ecke{e}", [
+            f"execute store result score #e{e}x ft_konst run data get entity @s Pos[0]",
+            f"execute store result score #e{e}z ft_konst run data get entity @s Pos[2]",
+            f"data modify storage {NS}:tmp ecke_dim set from entity @s Dimension",
+            "tellraw @s " + j(["", {"text": f"Ecke {e} gesetzt: ", "color": "green"},
+                               {"score": {"name": f"#e{e}x", "objective": "ft_konst"}, "color": "yellow"}, " ",
+                               {"score": {"name": f"#e{e}z", "objective": "ft_konst"}, "color": "yellow"}]),
+            "tellraw @s " + j(["", {"text": weiter[0], "color": "gray"},
+                               {"text": weiter[1], "color": "gold",
+                                "click_event": {"action": "suggest_command", "command": weiter[1]}}])])
+
+    F["p_flaeche_setzen"] = "\n".join(makro([
+        "scoreboard players operation #x1 ft_konst = #e1x ft_konst",
+        "scoreboard players operation #x1 ft_konst < #e2x ft_konst",
+        "scoreboard players operation #dx ft_konst = #e1x ft_konst",
+        "scoreboard players operation #dx ft_konst > #e2x ft_konst",
+        "scoreboard players operation #dx ft_konst -= #x1 ft_konst",
+        "scoreboard players operation #z1 ft_konst = #e1z ft_konst",
+        "scoreboard players operation #z1 ft_konst < #e2z ft_konst",
+        "scoreboard players operation #dz ft_konst = #e1z ft_konst",
+        "scoreboard players operation #dz ft_konst > #e2z ft_konst",
+        "scoreboard players operation #dz ft_konst -= #z1 ft_konst",
+        f"execute store result storage {PS} p$(nr).x1 int 1 run scoreboard players get #x1 ft_konst",
+        f"execute store result storage {PS} p$(nr).z1 int 1 run scoreboard players get #z1 ft_konst",
+        f"execute store result storage {PS} p$(nr).dx int 1 run scoreboard players get #dx ft_konst",
+        f"execute store result storage {PS} p$(nr).dz int 1 run scoreboard players get #dz ft_konst",
+        f"data modify storage {PS} p$(nr).dim set from storage {NS}:tmp ecke_dim",
+        "scoreboard players reset #e1x ft_konst", "scoreboard players reset #e1z ft_konst",
+        "scoreboard players reset #e2x ft_konst", "scoreboard players reset #e2z ft_konst"])) + "\n"
+
+    treff = [f"execute store result storage {PS} p$(nr).x int 1 run data get entity @s Pos[0]",
+             f"execute store result storage {PS} p$(nr).y int 1 run data get entity @s Pos[1]",
+             f"execute store result storage {PS} p$(nr).z int 1 run data get entity @s Pos[2]",
+             f"data modify storage {PS} p$(nr).tdim set from entity @s Dimension"]
+
+    # ---- Projekt anlegen
+    z = chk + [f'$execute if score #p$(nr) ft_konst matches 1.. run return run tellraw @s '
+               + j(rot("Platz $(nr) ist schon belegt. Fläche ändern: admin/projekt_flaeche · "
+                       "Löschen: admin/projekt_loeschen · Übersicht: /trigger projekte"))]
+    z += ecken
+    z += makro([f'data modify storage {PS} p$(nr) set value {{nr:$(nr),name:"$(name)",proz:0}}',
+                f"function {NS}:p_flaeche_setzen {{nr:$(nr)}}"] + treff + [
+        "scoreboard players reset * pj$(nr)", "scoreboard players reset * pjd$(nr)",
+        'scoreboard objectives modify pj$(nr) displayname {"text":"⚒ $(name)","color":"gold","bold":true}',
+        "scoreboard players set #p$(nr) ft_konst 2", "scoreboard players set #p$(nr)_proz ft_konst 0",
+        "scoreboard players set #pj_seite ft_konst $(nr)",
+        f"function {NS}:p_anzeige$(nr)"])
+    z += makro(alle(["", {"text": "⚒ Neues Server-Projekt: ", "color": "gold"}, pname("p$(nr).name", color="yellow", bold=True),
+                     {"text": "! Jeder kann mitbauen – ", "color": "gold"}, cmd("/trigger projekte", "/trigger projekte")],
+                    ["", {"text": "⚒ New server project: ", "color": "gold"}, pname("p$(nr).name", color="yellow", bold=True),
+                     {"text": "! Everyone can help build – ", "color": "gold"}, cmd("/trigger projects", "/trigger projects")]))
+    z += ["execute as @a at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.6",
+          "tellraw @s " + j(["", {"text": "Projekt angelegt. Dein Standort ist der Treffpunkt. Schild aufstellen: ", "color": "green"},
+                             {"text": "admin/projekt_schild", "color": "gold", "click_event": {
+                                 "action": "suggest_command", "command": "/function fischteich:admin/projekt_schild {nr:"}}])]
+    F["admin/projekt_neu"] = "\n".join(z) + "\n"
+
+    F["admin/projekt_flaeche"] = "\n".join(chk + gibts + ecken + makro([
+        f"function {NS}:p_flaeche_setzen {{nr:$(nr)}}",
+        'tellraw @s {"text":"Baufläche geändert (Bauliste bleibt erhalten).","color":"green"}'])) + "\n"
+    F["admin/projekt_treffpunkt"] = "\n".join(chk + gibts + makro(treff) + [
+        'tellraw @s {"text":"Treffpunkt gesetzt - /trigger projekte bringt Spieler hierher.","color":"green"}']) + "\n"
+
+    # ---- Status und Fortschritt
+    for st, name in [(1, "geplant"), (2, "bau")]:
+        F[f"admin/projekt_{name}"] = "\n".join(chk + gibts + makro([
+            f"scoreboard players set #p$(nr) ft_konst {st}", f"function {NS}:p_anzeige$(nr)",
+            f'tellraw @s {{"text":"Status: {P_STATUS[st][0]}","color":"green"}}'])) + "\n"
+    F["admin/projekt_fertig"] = "\n".join(chk + gibts + makro([f"function {NS}:p_fertig {{nr:$(nr)}}"])) + "\n"
+    z = chk + gibts + makro(["scoreboard players set #p$(nr)_proz ft_konst $(prozent)",
+                             f"execute if score #p$(nr)_proz ft_konst matches 101.. run scoreboard players set #p$(nr)_proz ft_konst 100",
+                             f"function {NS}:p_anzeige$(nr)"])
+    proz = {"score": {"name": "#p$(nr)_proz", "objective": "ft_konst"}, "color": "yellow", "bold": True}
+    z += makro(alle(["", {"text": "⚒ ", "color": "gold"}, pname("p$(nr).name", color="gold", bold=True),
+                     {"text": " ist zu ", "color": "gold"}, proz, {"text": " % fertig!", "color": "gold"}],
+                    ["", {"text": "⚒ ", "color": "gold"}, pname("p$(nr).name", color="gold", bold=True),
+                     {"text": " is ", "color": "gold"}, proz, {"text": " % finished!", "color": "gold"}]))
+    F["admin/projekt_fortschritt"] = "\n".join(z) + "\n"
+
+    F["admin/projekt_loeschen"] = "\n".join(chk + gibts + makro([
+        "scoreboard players set #p$(nr) ft_konst 0", f"bossbar set {NS}:p$(nr) players",
+        f"data remove storage {PS} p$(nr)",
+        "execute if score #pj_seite ft_konst matches $(nr) run scoreboard players set #pj_seite ft_konst 0",
+        "kill @e[type=text_display,tag=ft_pschild$(nr)]",
+        'tellraw @s {"text":"Projekt gelöscht (weit entfernte Schilder verschwinden, sobald jemand vorbeikommt).","color":"gray"}'])) + "\n"
+    F["admin/projekt_rangliste"] = "\n".join(makro([
+        "scoreboard players set #pj_seite ft_konst $(nr)",
+        'tellraw @s {"text":"Bauliste in der Seitenleiste: Projekt $(nr) (0 = aus).","color":"green"}'])) + "\n"
+
+    # ---- schwebendes Schild
+    F["admin/projekt_schild"] = "\n".join(chk + gibts + makro([
+        "kill @e[type=text_display,tag=ft_pschild$(nr),distance=..300]",
+        'summon text_display ~ ~1.5 ~ {Tags:["ft_pschild","ft_pschild$(nr)"],billboard:"vertical",alignment:"center",'
+        'shadow:1b,background:1073741824,line_width:300,transformation:{scale:[2f,2f,2f],translation:[0f,0f,0f],'
+        'left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:"..."}',
+        f"execute as @e[type=text_display,tag=ft_pschild$(nr),distance=..3] run function {NS}:p_schildtext with storage {PS} p$(nr)",
+        'tellraw @s {"text":"Schild aufgestellt. Alte Schilder dieses Projekts im Umkreis von 300 Blöcken wurden entfernt.","color":"green"}'])) + "\n"
+    F["p_schildtext"] = "\n".join(makro([
+        'data modify entity @s text set value {text:"",extra:[{text:"⚒ $(name)\\n",color:"gold",bold:true},'
+        '{text:"$(st)",color:"$(farbe)"},{text:" · $(proz) %\\n",color:"white"},'
+        '{text:"/trigger projekte",color:"gray",italic:true}]}',
+        "scoreboard players operation @s ft_rev = #p$(nr)_rev ft_konst"])) + "\n"
+
+    # ---- je Projektplatz: Anzeige, Betreten, Dank, Zeile, Teleport
+    for n in PROJEKTE:
+        z = [f"execute store result storage {PS} p{n}.proz int 1 run scoreboard players get #p{n}_proz ft_konst"]
+        for st, (de, en, farbe, bfarbe) in P_STATUS.items():
+            wenn = f"execute if score #p{n} ft_konst matches {st} run "
+            z += [wenn + f'data modify storage {PS} p{n}.st set value "{de} · {en}"',
+                  wenn + f'data modify storage {PS} p{n}.farbe set value "{farbe}"',
+                  wenn + f"bossbar set {NS}:p{n} color {bfarbe}",
+                  wenn + f"bossbar set {NS}:p{n} name " + j(
+                      ["", {"text": "⚒ ", "color": "gold"}, pname(f"p{n}.name", color="gold", bold=True),
+                       {"text": f"  {de} · {en}  ", "color": farbe},
+                       {"score": {"name": f"#p{n}_proz", "objective": "ft_konst"}, "color": "white"},
+                       {"text": " %", "color": "white"}])]
+        z += [f"execute store result bossbar {NS}:p{n} value run scoreboard players get #p{n}_proz ft_konst",
+              f"scoreboard players add #p{n}_rev ft_konst 1"]
+        fn(f"p_anzeige{n}", z)
+
+        z = [f"tag @s add ft_p{n}",
+             "playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.4"]
+        z += [f"title {DE} actionbar " + j(["", {"text": "⚒ Server-Projekt: ", "color": "gold"},
+                                            pname(f"p{n}.name", color="yellow", bold=True),
+                                            {"text": " · hier mitbauen zählt!", "color": "gold"}]),
+              f"title {EN} actionbar " + j(["", {"text": "⚒ Server project: ", "color": "gold"},
+                                            pname(f"p{n}.name", color="yellow", bold=True),
+                                            {"text": " · building here counts!", "color": "gold"}])]
+        fn(f"p_betreten{n}", z)
+
+        z = [f"scoreboard players set @s pjd{n} 1",
+             "playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.5"]
+        z += say(["", {"text": "★ ", "color": "gold"}, pname(f"p{n}.name", color="yellow", bold=True),
+                  {"text": " ist fertig! Du hast ", "color": "gold"}, score(f"pj{n}", "yellow"),
+                  {"text": " Blöcke beigetragen – danke, Baumeister! ♥", "color": "gold"}],
+                 ["", {"text": "★ ", "color": "gold"}, pname(f"p{n}.name", color="yellow", bold=True),
+                  {"text": " is finished! You placed ", "color": "gold"}, score(f"pj{n}", "yellow"),
+                  {"text": " blocks – thank you, master builder! ♥", "color": "gold"}])
+        fn(f"p_dank{n}", z)
+
+        z = [f"scoreboard players add @s pj{n} 0"]
+        proz_n = {"score": {"name": f"#p{n}_proz", "objective": "ft_konst"}, "color": "white"}
+        for st, (de, en, farbe, _) in P_STATUS.items():
+            wenn = f"execute if score #p{n} ft_konst matches {st} run "
+            z += [wenn + l for l in say(
+                ["", {"text": " ⚒ ", "color": "gold"}, pname(f"p{n}.name", color="yellow", bold=True),
+                 {"text": f" – {de} ", "color": farbe}, proz_n, {"text": " % · du: ", "color": "gray"}, score(f"pj{n}", "white"),
+                 {"text": " Blöcke  ", "color": "gray"}, cmd("[hinbringen]", f"/trigger projekte set {10 + n}", "green")],
+                ["", {"text": " ⚒ ", "color": "gold"}, pname(f"p{n}.name", color="yellow", bold=True),
+                 {"text": f" – {en} ", "color": farbe}, proz_n, {"text": " % · you: ", "color": "gray"}, score(f"pj{n}", "white"),
+                 {"text": " blocks  ", "color": "gray"}, cmd("[take me there]", f"/trigger projects set {10 + n}", "green")])]
+        fn(f"p_zeile{n}", z)
+
+        z = [f"function {NS}:p_tp_ziel with storage {PS} p{n}",
+             f"scoreboard players set @s ft_cd {SPAWN_ABKLINGZEIT}",
+             "execute at @s run playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 0.6"]
+        z += say(["", {"text": "⚒ Willkommen beim Projekt ", "color": "gold"}, pname(f"p{n}.name", color="yellow", bold=True)],
+                 ["", {"text": "⚒ Welcome to the project ", "color": "gold"}, pname(f"p{n}.name", color="yellow", bold=True)])
+        fn(f"p_tp{n}", z)
+    F["p_tp_ziel"] = "$execute in $(tdim) run tp @s $(x) $(y) $(z)\n"
+    F["p_flaeche"] = ("$execute in $(dim) as @a[x=$(x1),y=-64,z=$(z1),dx=$(dx),dy=384,dz=$(dz)] "
+                      "run tag @s add ft_pin$(nr)\n")
+
+    # ---- alle 0,5 s: wer steht auf welcher Baufläche?
+    z = [f"tag @a remove ft_pin{n}" for n in PROJEKTE]
+    z += [f"execute if score #p{n} ft_konst matches 1.. run function {NS}:p_flaeche with storage {PS} p{n}" for n in PROJEKTE]
+    for n in PROJEKTE:
+        z += [f"execute as @a[tag=ft_pin{n},tag=!ft_p{n}] run function {NS}:p_betreten{n}",
+              f"tag @a[tag=ft_p{n},tag=!ft_pin{n}] remove ft_p{n}",
+              f"execute if score #p{n} ft_konst matches 1.. run bossbar set {NS}:p{n} players @a[tag=ft_p{n}]"]
+    fn("projekte_takt", z)
+
+    # ---- alle 5 s: Schilder aktualisieren, Mitbauern nach Fertigstellung danken
+    z = []
+    for n in PROJEKTE:
+        z += [f"execute unless score #p{n} ft_konst matches 1.. run kill @e[type=text_display,tag=ft_pschild{n}]",
+              f"execute if score #p{n} ft_konst matches 1.. as @e[type=text_display,tag=ft_pschild{n}] "
+              f"unless score @s ft_rev = #p{n}_rev ft_konst run function {NS}:p_schildtext with storage {PS} p{n}",
+              f"execute if score #p{n} ft_konst matches 3 as @a[scores={{pj{n}={MITBAUER_MIN}..}}] "
+              f"unless score @s pjd{n} matches 1.. run function {NS}:p_dank{n}"]
+    fn("projekte_update", z)
+
+    fn("p_seite", [f"execute if score #pj_seite ft_konst matches {n} run scoreboard objectives setdisplay sidebar pj{n}"
+                   for n in PROJEKTE])
+
+    # ---- /trigger projekte: Liste; /trigger projekte set 11..18: hinbringen
+    z = [f"execute if score @s projekte matches 11..18 run return run function {NS}:projekt_tp",
+         "scoreboard players set #anz ft_konst 0"]
+    z += [f"execute if score #p{n} ft_konst matches 1.. run scoreboard players add #anz ft_konst 1" for n in PROJEKTE]
+    z += say(["", {"text": "━━━━━ ", "color": "gold"}, {"text": "Server-Projekte", "color": "yellow", "bold": True},
+              {"text": " ━━━━━", "color": "gold"}],
+             ["", {"text": "━━━━━ ", "color": "gold"}, {"text": "Server projects", "color": "yellow", "bold": True},
+              {"text": " ━━━━━", "color": "gold"}])
+    z += [f"execute if score #anz ft_konst matches 0 run {l}" for l in say(
+        {"text": "Gerade gibt es keine Server-Projekte.", "color": "gray"},
+        {"text": "There are no server projects right now.", "color": "gray"})]
+    z += [f"execute if score #p{n} ft_konst matches 1.. run function {NS}:p_zeile{n}" for n in PROJEKTE]
+    z += [f"execute if score #anz ft_konst matches 1.. run {l}" for l in say(
+        {"text": "Gemeinsam bauen: Jeder Block auf der Baufläche kommt in die Bauliste.", "color": "dark_gray", "italic": True},
+        {"text": "Build together: every block on the build site counts for the builder list.", "color": "dark_gray", "italic": True})]
+    fn("projekte_trigger", z)
+
+    z = [f"execute if score @s ft_cd matches 1.. run {l}" for l in say(
+        ["", {"text": "Bitte warte noch ", "color": "red"}, score("ft_cd", "yellow"), {"text": " Sekunden.", "color": "red"}],
+        ["", {"text": "Please wait ", "color": "red"}, score("ft_cd", "yellow"), {"text": " more seconds.", "color": "red"}])]
+    z.append("execute if score @s ft_cd matches 1.. run return 0")
+    z += [f"execute if score @s projekte matches {10 + n} if score #p{n} ft_konst matches 1.. run return run function {NS}:p_tp{n}"
+          for n in PROJEKTE]
+    z += say({"text": "Dieses Projekt gibt es nicht (mehr).", "color": "gray"}, {"text": "This project does not exist.", "color": "gray"})
+    fn("projekt_tp", z)
+
+    # ---- Fertig: Titel, Dank, Bauliste in der Seitenleiste
+    z = makro(["scoreboard players set #p$(nr) ft_konst 3", "scoreboard players set #p$(nr)_proz ft_konst 100",
+               f"function {NS}:p_anzeige$(nr)", "title @a times 10 100 30",
+               "title @a title " + j(["", {"text": "★ ", "color": "gold"}, pname("p$(nr).name", color="gold", bold=True),
+                                     {"text": " ★", "color": "gold"}]),
+               f'title {ALLE_DE} subtitle {{"text":"ist fertig!","color":"yellow"}}',
+               f'title {ALLE_EN} subtitle {{"text":"is finished!","color":"yellow"}}',
+               "execute as @a at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.8"])
+    z += makro(alle(["", {"text": "★ Das Server-Projekt ", "color": "gold"}, pname("p$(nr).name", color="yellow", bold=True),
+                     {"text": " ist fertig! Danke an alle Baumeister:", "color": "gold"}],
+                    ["", {"text": "★ The server project ", "color": "gold"}, pname("p$(nr).name", color="yellow", bold=True),
+                     {"text": " is finished! Thanks to all master builders:", "color": "gold"}]))
+    z += makro([f"execute as @a[scores={{pj$(nr)={MITBAUER_MIN}..}}] run tellraw @a " + j(
+        ["", {"text": "   ▸ ", "color": "dark_aqua"}, NAME, {"text": " – ", "color": "gray"},
+         {"score": {"name": "@s", "objective": "pj$(nr)"}, "color": "white"}, {"text": " Blöcke / blocks", "color": "gray"}])])
+    z += alle({"text": "Die ganze Bauliste steht 5 Minuten lang rechts in der Seitenleiste.", "color": "gray"},
+              {"text": "The full builder list is shown in the sidebar for 5 minutes.", "color": "gray"})
+    z += makro([f"schedule clear {NS}:wechsel", "scoreboard objectives setdisplay sidebar pj$(nr)",
+                f"schedule function {NS}:wechsel 6000t replace", "scoreboard players set #pj_seite ft_konst $(nr)"])
+    F["p_fertig"] = "\n".join(z) + "\n"
+
+    # ---- Einweihung: Countdown, dann fertig + Feuerwerk am Treffpunkt
+    z = chk + gibts + makro([f"data modify storage {NS}:tmp ew set from storage {PS} p$(nr)",
+                             f"scoreboard players set #ew ft_konst {EINWEIHUNG_SEKUNDEN + 1}",
+                             "title @a times 0 25 5"])
+    z += makro(alle(["", {"text": "★ In 1 Minute wird ", "color": "gold"}, pname("p$(nr).name", color="yellow", bold=True),
+                     {"text": " eingeweiht! Kommt alle her: ", "color": "gold"}, cmd("[hinbringen]", "/trigger projekte set 1$(nr)", "green")],
+                    ["", {"text": "★ In 1 minute we open ", "color": "gold"}, pname("p$(nr).name", color="yellow", bold=True),
+                     {"text": "! Come over: ", "color": "gold"}, cmd("[take me there]", "/trigger projects set 1$(nr)", "green")]))
+    z += ["execute as @a at @s run playsound minecraft:event.raid.horn master @s ~ ~ ~ 0.5", f"function {NS}:ew_tick"]
+    F["admin/projekt_einweihung"] = "\n".join(z) + "\n"
+
+    ew_name = {"storage": f"{NS}:tmp", "nbt": "ew.name", "interpret": True, "color": "yellow", "bold": True}
+    rest = {"score": {"name": "#ew", "objective": "ft_konst"}, "color": "white"}
+    z = ["scoreboard players remove #ew ft_konst 1",
+         f"execute if score #ew ft_konst matches ..0 run return run function {NS}:ew_los",
+         f"title {ALLE_DE} actionbar " + j(["", {"text": "★ Einweihung: ", "color": "gold"}, ew_name, {"text": " in ", "color": "gold"},
+                                            rest, {"text": " s", "color": "gold"}]),
+         f"title {ALLE_EN} actionbar " + j(["", {"text": "★ Opening: ", "color": "gold"}, ew_name, {"text": " in ", "color": "gold"},
+                                            rest, {"text": " s", "color": "gold"}]),
+         "execute if score #ew ft_konst matches 1..10 run title @a title " + j({"score": {"name": "#ew", "objective": "ft_konst"},
+                                                                               "color": "gold", "bold": True}),
+         "execute if score #ew ft_konst matches 1..10 as @a at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.8",
+         f"schedule function {NS}:ew_tick 20t replace"]
+    fn("ew_tick", z)
+    fn("ew_los", [f"function {NS}:p_fertig with storage {NS}:tmp ew", f"function {NS}:ew_welle",
+                  f"schedule function {NS}:ew_welle 30t append", f"schedule function {NS}:ew_welle 60t append",
+                  f"schedule function {NS}:ew_welle 100t append"])
+    fn("ew_welle", [f"function {NS}:p_feuerwerk with storage {NS}:tmp ew"])
+    F["p_feuerwerk"] = f"$execute in $(tdim) positioned $(x) $(y) $(z) run function {NS}:feuerwerk\n"
+    farben = [("large_ball", "16766720,16711680"), ("star", "65535,16777215"), ("burst", "65280,16776960"),
+              ("large_ball", "16711935,255"), ("star", "16753920,16777215"), ("burst", "16711680,16777215")]
+    z = []
+    for i, (form, fb) in enumerate(farben):
+        dx, dz = [(4, 0), (-4, 0), (0, 4), (0, -4), (3, 3), (-3, -3)][i]
+        z.append(f"summon firework_rocket ~{dx} ~1 ~{dz} {{LifeTime:{25 + 4 * i},FireworksItem:{{id:\"minecraft:firework_rocket\",count:1,"
+                 f"components:{{\"minecraft:fireworks\":{{flight_duration:2b,explosions:[{{shape:\"{form}\",colors:[I;{fb}],"
+                 f"fade_colors:[I;16777215],has_twinkle:true,has_trail:true}}]}}}}}}}}")
+    fn("feuerwerk", z)
+
+    # ---- Admin-Hilfe zum Anklicken
+    def ah(befehl, text):
+        return "tellraw @s " + j(["", {"text": " ▸ ", "color": "dark_aqua"},
+                                  {"text": befehl.replace("/function fischteich:admin/", ""), "color": "gold",
+                                   "click_event": {"action": "suggest_command", "command": befehl},
+                                   "hover_event": {"action": "show_text", "value": befehl}},
+                                  {"text": "  " + text, "color": "gray"}])
+    a = "/function fischteich:admin/"
+    fn("admin/projekte_hilfe", [
+        "tellraw @s " + j(["", {"text": "━━━ Server-Projekte (Admin) ━━━", "color": "gold", "bold": True}]),
+        ah(a + "projekt_ecke1", "1. an eine Ecke der Baufläche stellen"),
+        ah(a + "projekt_ecke2", "2. an die gegenüberliegende Ecke stellen"),
+        ah(a + 'projekt_neu {nr:1,name:"Der Hauptplatz"}', "3. am Treffpunkt anlegen (Nummer 1-8)"),
+        ah(a + "projekt_schild {nr:1}", "schwebendes Schild hier aufstellen"),
+        ah(a + "projekt_fortschritt {nr:1,prozent:50}", "Fortschritt in % (wird angesagt)"),
+        ah(a + "projekt_geplant {nr:1}", "Status: geplant"),
+        ah(a + "projekt_bau {nr:1}", "Status: im Bau"),
+        ah(a + "projekt_einweihung {nr:1}", "1 Min. Countdown, Feuerwerk, fertig, Dank an alle"),
+        ah(a + "projekt_fertig {nr:1}", "sofort fertig (ohne Countdown)"),
+        ah(a + "projekt_rangliste {nr:1}", "diese Bauliste in der Seitenleiste (0 = aus)"),
+        ah(a + "projekt_treffpunkt {nr:1}", "Treffpunkt hierher verlegen"),
+        ah(a + "projekt_flaeche {nr:1}", "Baufläche neu (vorher Ecke 1 + 2)"),
+        ah(a + "projekt_loeschen {nr:1}", "Projekt entfernen"),
+        'tellraw @s {"text":"Namen ohne Anführungszeichen schreiben. Spieler: /trigger projekte","color":"dark_gray","italic":true}'])
 
 
 def main():
@@ -692,6 +1072,10 @@ def main():
             "description": f"Der Fischteich {VERSION}: Statistiken, Hilfe, Handbuch, Events, Meilensteine",
             "pack_format": FORMAT, "min_format": FORMAT, "max_format": FORMAT}}, indent=2, ensure_ascii=False),
         "data/minecraft/tags/function/load.json": json.dumps({"values": [f"{NS}:load"]}, indent=2),
+        "data/minecraft/tags/function/tick.json": json.dumps({"values": [f"{NS}:leiter"]}, indent=2),
+        f"data/{NS}/tags/block/leiter.json": json.dumps({"values": [
+            "minecraft:ladder", "minecraft:vine", "minecraft:twisting_vines", "minecraft:twisting_vines_plant",
+            "minecraft:weeping_vines", "minecraft:weeping_vines_plant", "minecraft:cave_vines", "minecraft:cave_vines_plant"]}, indent=2),
         f"data/{NS}/advancement/platziert.json": json.dumps({
             "criteria": {"block": {"trigger": "minecraft:placed_block"}},
             "rewards": {"function": f"{NS}:platziert"}}, indent=2),

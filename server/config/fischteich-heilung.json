@@ -1,0 +1,8 @@
+{
+  "aktiv": true,
+  "verzoegerungSekunden": 60,
+  "ticksProBlock": 2,
+  "quellen": [
+    "minecraft:creeper"
+  ]
+}

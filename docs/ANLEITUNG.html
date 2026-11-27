@@ -195,6 +195,22 @@ simulation-distance=8</pre><button>Kopieren</button></div>
         <tr><td><code>/function fischteich:admin/event_start {titel:"Name",text:"Beschreibung"}</code></td><td>Eigenes Event starten</td></tr>
         <tr><td><code>/function fischteich:admin/event_ende</code></td><td>Event beenden (Danke-Titel für alle)</td></tr>
       </table>
+      <h3>Server-Projekte <span class="tag">Hauptplatz, Brücke …</span></h3>
+      <p>Alle Befehle zum Anklicken: <code>/function fischteich:admin/projekte_hilfe</code>. Projekt-Nummern 1 bis 8, Namen ohne Anführungszeichen.</p>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/function fischteich:admin/projekt_ecke1</code> · <code>projekt_ecke2</code></td><td>Zwei gegenüberliegende Ecken der Baufläche merken (Höhe egal)</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_neu {nr:1,name:"Der Hauptplatz"}</code></td><td>Projekt anlegen, dein Standort wird der Treffpunkt</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_schild {nr:1}</code></td><td>Schwebendes Schild hier aufstellen</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_fortschritt {nr:1,prozent:50}</code></td><td>Fortschritt setzen (wird allen angesagt)</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_geplant {nr:1}</code> · <code>projekt_bau</code></td><td>Status geplant / im Bau</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_einweihung {nr:1}</code></td><td>1 Minute Countdown, Feuerwerk, „fertig“, Dank an alle Mitbauer</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_fertig {nr:1}</code></td><td>Sofort fertig, ohne Countdown</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_rangliste {nr:1}</code></td><td>Diese Bauliste in der Seitenleiste zeigen (<code>{nr:0}</code> = aus)</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_treffpunkt {nr:1}</code></td><td>Treffpunkt hierher verlegen</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_flaeche {nr:1}</code></td><td>Baufläche neu (vorher Ecke 1 + 2), Bauliste bleibt</td></tr>
+        <tr><td><code>/function fischteich:admin/projekt_loeschen {nr:1}</code></td><td>Projekt entfernen</td></tr>
+      </table>
       <h3>Angel-Wettbewerb <span class="tag">7 Tage, endet automatisch</span></h3>
       <table>
         <tr><th>Befehl</th><th>Was er macht</th></tr>
@@ -228,6 +244,7 @@ simulation-distance=8</pre><button>Kopieren</button></div>
         <tr><td><code>/trigger statistik</code> · <code>stats</code></td><td>Seitenleiste für sich ein/aus</td></tr>
         <tr><td><code>/trigger angeln</code> · <code>fishing</code></td><td>Stand im Angel-Wettbewerb</td></tr>
         <tr><td><code>/trigger event</code></td><td>Zum laufenden Event / Treffpunkt</td></tr>
+        <tr><td><code>/trigger projekte</code> · <code>projects</code></td><td>Server-Projekte: Stand, eigene Blöcke, hinbringen</td></tr>
         <tr><td><code>/spawn</code></td><td>Zum Spawn</td></tr>
         <tr><td><code>/home set &lt;Name&gt;</code></td><td>Home setzen (max. 3)</td></tr>
         <tr><td><code>/home tp &lt;Name&gt;</code> · <code>/home list</code></td><td>Home benutzen / anzeigen</td></tr>
@@ -239,6 +256,7 @@ simulation-distance=8</pre><button>Kopieren</button></div>
       <h3>Ohne Befehl</h3>
       <table>
         <tr><th>Aktion</th><th>Was passiert</th></tr>
+        <tr><td>Auf der Leiter nach oben schauen</td><td>Steigt von allein hoch (auch Ranken), ducken = anhalten</td></tr>
         <tr><td>Rechtsklick auf reife Pflanzen</td><td>Ernten + automatisch nachpflanzen</td></tr>
         <tr><td>Tod</td><td>Items liegen im Grab, Koordinaten kommen im Chat</td></tr>
         <tr><td>Goldene Hacke</td><td>Grundstück: 2 Ecken rechtsklicken</td></tr>
@@ -258,6 +276,17 @@ simulation-distance=8</pre><button>Kopieren</button></div>
     <section id="f">
       <h2><span class="nr">F</span>Wochenend-Event „Hauptplatz“</h2>
       <p>Freitag bis Sonntag bauen alle gemeinsam den Hauptplatz. Der fertige Platz wird der neue Weltspawn.</p>
+      <h3><span class="day">Freitag</span>Bauplatz als Server-Projekt anlegen</h3>
+      <ol class="steps">
+        <li>An eine Ecke des Platzes stellen:
+          <div class="cmd"><pre>/function fischteich:admin/projekt_ecke1</pre><button>Kopieren</button></div></li>
+        <li>An die gegenüberliegende Ecke stellen (Platz lieber etwas großzügiger):
+          <div class="cmd"><pre>/function fischteich:admin/projekt_ecke2</pre><button>Kopieren</button></div></li>
+        <li>In die Mitte stellen (das wird der Treffpunkt):
+          <div class="cmd"><pre>/function fischteich:admin/projekt_neu {nr:1,name:"Der Hauptplatz"}</pre><button>Kopieren</button></div>
+          <div class="cmd"><pre>/function fischteich:admin/projekt_schild {nr:1}</pre><button>Kopieren</button></div>
+          → Wer den Platz betritt, sieht oben eine Leiste mit Name, Status und Fortschritt. Jeder dort gesetzte Block kommt in die <strong>Bauliste</strong> (rechts in der Seitenleiste). <code>/trigger projekte</code> bringt jeden hin.</li>
+      </ol>
       <h3><span class="day">Freitag</span>Event starten</h3>
       <ol class="steps">
         <li>Zum Treffpunkt gehen und eingeben:
@@ -266,7 +295,16 @@ simulation-distance=8</pre><button>Kopieren</button></div>
           <div class="cmd"><pre>/function fischteich:admin/event_hauptplatz</pre><button>Kopieren</button></div>
           → Großer Titel bei allen, Info im Chat, Erinnerung alle 30 Minuten. Neue Spieler sehen das Event beim Beitreten. <code>/trigger event</code> bringt jeden hin.</li>
       </ol>
-      <div class="box tipp"><strong>Tipp</strong>Sichere den Bauplatz vorher mit der goldenen Hacke als Admin-Grundstück (<code>/flan help</code>), damit ihn niemand für sich beansprucht.</div>
+      <div class="box tipp"><strong>Tipp</strong>Kaputtgemacht? Mit <code>/lg inspect</code> sieht man, wer welchen Block verändert hat, mit <code>/lg rollback</code> macht man es rückgängig (braucht die neuen Server-Mods).</div>
+      <h3><span class="day">Zwischendurch</span>Fortschritt ansagen</h3>
+      <div class="cmd"><pre>/function fischteich:admin/projekt_fortschritt {nr:1,prozent:50}</pre><button>Kopieren</button></div>
+      <h3><span class="day">Sonntag</span>Einweihung feiern</h3>
+      <ol class="steps">
+        <li>Alle zusammenrufen, dann die Einweihung starten:
+          <div class="cmd"><pre>/function fischteich:admin/projekt_einweihung {nr:1}</pre><button>Kopieren</button></div>
+          → 1 Minute Countdown (alle bekommen einen „hinbringen“-Link), dann Feuerwerk, großer Titel, alle Mitbauer werden im Chat genannt, die Bauliste steht 5 Minuten rechts. Wer später online kommt und mitgebaut hat, bekommt ein persönliches Danke.</li>
+        <li>Gruppenfoto auf dem Platz!</li>
+      </ol>
       <h3><span class="day">Sonntag</span>Event beenden</h3>
       <ol class="steps">
         <li>Event beenden (alle bekommen einen „Danke!“-Titel):

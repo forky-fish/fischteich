@@ -5,14 +5,23 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 ## Unveröffentlicht
 
 ### Für Spieler
+- **Server-Projekte** (z. B. Hauptplatz, Brücke): Leiste oben auf der Baufläche mit Status und Fortschritt,
+  schwebendes Schild, `/trigger projekte` / `projects` (Stand, eigene Blöcke, hinbringen), Bauliste in der Seitenleiste,
+  Einweihung mit Countdown, Feuerwerk und Dank an alle Mitbauer
+- Handbuch 1.1 mit Seiten „Neu in 1.1“
+- **Creeper-Löcher heilen sich**: nach 1 Minute wächst alles Block für Block wieder zu, Kisten mit Inhalt (eigene Mod)
+- Leitern und Ranken: nach oben schauen = von allein hochsteigen (ducken = anhalten), ohne Client-Mod
 - Hinsetzen: mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich (Sit!)
 - Laub fällt nach dem Baumfällen schnell ab (Leaves Be Gone)
 - Chat-Formatierung, z. B. `**fett**` (Styled Chat)
 
 ### Server
+- Admin-Befehle für Projekte: `/function fischteich:admin/projekte_hilfe` (alles zum Anklicken)
+- Behoben: Event-Titel wurden in Anführungszeichen angezeigt
 - Ledger: protokolliert, wer welchen Block abgebaut, gesetzt oder aus Kisten genommen hat;
   Admins können Schäden zurückdrehen (`/lg inspect`, `/lg search`, `/lg rollback`). Einträge werden nach 90 Tagen gelöscht.
-- 26 Server-Mods (8 neu, inkl. benötigter Bibliotheken)
+- Erste eigene Mod: **Fischteich Creeper-Heilung** (`mods/creeper-heilung`, Befehl `/heilung`), wird bei jedem Release mitgebaut
+- 27 Server-Mods (9 neu, inkl. benötigter Bibliotheken und unserer eigenen)
 
 ## [1.0] – 2026-11-27
 
