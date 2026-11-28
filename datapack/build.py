@@ -132,7 +132,7 @@ BLOECKE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 
 TRIGGER = ["hilfe", "help", "spawn", "statistik", "stats", "sprache", "language", "angeln", "fishing",
            "event", "buch", "book", "buchversion", "bookversion", "projekte", "projects",
-           "unterm_namen", "belowname"]
+           "unterm_namen", "belowname", "icons"]
 EVENT_ERINNERUNG_TICKS = 36000  # alle 30 Minuten an das laufende Event erinnern
 
 # Fertiges Event: Hauptplatz-Bau am Wochenende
@@ -269,6 +269,7 @@ def build_functions():
          f"execute as @a[scores={{stats=1..}}] run function {NS}:statistik_umschalten",
          f"execute as @a[scores={{angeln=1..}}] run function {NS}:angeln_stand",
          f"execute as @a[scores={{fishing=1..}}] run function {NS}:angeln_stand",
+         f"execute as @a[scores={{icons=1..}}] run function {NS}:icons",
          f"execute as @a[scores={{event=1..}}] run function {NS}:event_tp",
          f"execute as @a[scores={{buch=1..}}] run function {NS}:buch_geben",
          f"execute as @a[scores={{book=1..}}] run function {NS}:buch_geben",
@@ -391,6 +392,7 @@ def build_functions():
               befehl_en="/trigger belowname"),
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
+        zeile("/trigger icons", "alle Chat-Icons wie :herz: zum Anklicken", "all chat icons like :heart: to click"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
     ]
     tipps = [
@@ -412,7 +414,8 @@ def build_functions():
               befehl_en="Bed"),
         zeile("AFK", "nach 3 Min. ohne Bewegung wird dein Name grau [AFK] (nur Anzeige, kein Schutz!)",
               "after 3 min without moving your name turns gray [AFK] (display only, no protection!)", False),
-        zeile("Chat", "**fett** schreiben · Kopf + ☠ in Todesnachrichten", "write **bold** · head + ☠ in death messages", False),
+        zeile("Chat", "**fett** schreiben · :herz: wird ❤ (alle: /trigger icons) · Kopf + ☠ in Todesnachrichten",
+              "write **bold** · :heart: becomes ❤ (all: /trigger icons) · head + ☠ in death messages", False),
         zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, projects, belowname, language",
               "All commands also work in German: hilfe, statistik, angeln, buch, projekte, unterm_namen, sprache", False),
     ]
@@ -708,6 +711,7 @@ def build_functions():
         {"text": "≈ Gerade läuft kein Angel-Wettbewerb.", "color": "gray"},
         {"text": "≈ There is no fishing contest running right now.", "color": "gray"})]
     fn("angeln_stand", z)
+    icons_bauen()
 
     # ---------------- Spieler-Handbuch als Minecraft-Buch
     # Hauptversion = eigenes Buch, Minor-Versionen haengen Seiten "Neu in x.y" an (siehe handbuch.py)
@@ -1004,6 +1008,59 @@ UNTER = {
     19: ("st_spielerkills", {"translate": "stat.minecraft.player_kills"}, "dark_purple"),
     20: (None, None, None),
 }
+
+
+# ---------------- /trigger icons: Chat-Icons aus der Styled-Chat-Config (server/config/styled-chat.json)
+ICON_BESCHREIBUNG = {"item": ("[Item in der Hand]", "[item in your hand]"),
+                     "pos": ("deine Koordinaten", "your coordinates")}
+ICON_PRO_ZEILE = 6
+
+
+def icon_text(wert):
+    """'<red>❤</red>' -> Textteil mit Farbe; einfache Zeichen bleiben weiss."""
+    import re
+    m = re.fullmatch(r"<(\w+)>(.*)</\w+>", wert)
+    return {"text": m.group(2), "color": m.group(1)} if m else {"text": wert, "color": "white"}
+
+
+def icons_bauen():
+    pfad = os.path.join(ROOT, "server", "config", "styled-chat.json")
+    emo = json.load(open(pfad, encoding="utf-8"))["default"]["emoticons"]
+    eintraege = [(k, v) for k, v in emo.items() if not k.startswith("$")]
+
+    def teil(k, v, sprache):
+        name = f":{k}:"
+        if k in ICON_BESCHREIBUNG:
+            zeichen = {"text": ICON_BESCHREIBUNG[k][sprache], "color": "gray", "italic": True}
+        else:
+            zeichen = icon_text(v)
+        hover = ("Klicken: in den Chat schreiben · Shift+Klick: anhängen" if sprache == 0
+                 else "Click: write into chat · Shift+click: append")
+        return {"text": "", "extra": [zeichen, {"text": f" {name}", "color": "gray"}, {"text": "   "}],
+                "insertion": name + " ",
+                "click_event": {"action": "suggest_command", "command": name + " "},
+                "hover_event": {"action": "show_text", "value": {"text": hover, "color": "gray"}}}
+
+    z = say(["", {"text": "━━━━━ ", "color": "dark_aqua"}, {"text": "Chat-Icons", "color": "aqua", "bold": True},
+             {"text": " ━━━━━", "color": "dark_aqua"}],
+            ["", {"text": "━━━━━ ", "color": "dark_aqua"}, {"text": "Chat icons", "color": "aqua", "bold": True},
+             {"text": " ━━━━━", "color": "dark_aqua"}])
+    z += say({"text": "Irgendwo in die Nachricht schreiben, mit Doppelpunkten:", "color": "yellow"},
+             {"text": "Write anywhere in your message, with colons:", "color": "yellow"})
+    # Deutsche zuerst die deutschen Kuerzel, Englische zuerst die englischen; :item:, :pos: usw. dazwischen
+    besonders = [e for e in eintraege if e[0] in ("shrug", "table", "item", "pos")]
+    englisch = [e for e in eintraege[:eintraege.index(besonders[-1])] if e not in besonders]
+    deutsch = [e for e in eintraege if e not in besonders and e not in englisch]
+    liste_de, liste_en = deutsch + besonders + englisch, englisch + besonders + deutsch
+    for i in range(0, len(eintraege), ICON_PRO_ZEILE):
+        z += say(["", *[teil(k, v, 0) for k, v in liste_de[i:i + ICON_PRO_ZEILE]]],
+                 ["", *[teil(k, v, 1) for k, v in liste_en[i:i + ICON_PRO_ZEILE]]])
+    z += say({"text": "Dazu alle englischen Emoji-Namen (:smile: :fire: :heart: …) · \":\" tippen + TAB zeigt Vorschläge",
+              "color": "dark_gray", "italic": True},
+             {"text": "Plus all emoji names (:smile: :fire: :heart: …) · type \":\" + TAB for suggestions",
+              "color": "dark_gray", "italic": True})
+    z += ["scoreboard players set @s icons 0"]
+    fn("icons", z)
 
 
 def unter_bauen():
