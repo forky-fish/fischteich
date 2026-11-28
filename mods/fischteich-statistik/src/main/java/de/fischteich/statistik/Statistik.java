@@ -67,6 +67,20 @@ public class Statistik implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> registrieren(d));
+		Seitenleiste.registrieren();
+		// nur lokaler Testserver (-Dfischteich.statistik.selbsttest=true): zeigt die Anzeige eines Eintrags
+		if (Boolean.getBoolean("fischteich.statistik.selbsttest")) CommandRegistrationCallback.EVENT.register((d, r, u) ->
+				d.register(Commands.literal("seitentest").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+						.then(Commands.argument("objective", StringArgumentType.word()).executes(ctx -> {
+							ServerScoreboard sb = ctx.getSource().getServer().getScoreboard();
+							Seitenleiste.aktualisieren(ctx.getSource().getServer());
+							Objective o = sb.getObjective(StringArgumentType.getString(ctx, "objective"));
+							if (o == null) return 0;
+							for (PlayerScoreEntry e : sb.listPlayerScores(o))
+								ctx.getSource().sendSuccess(() -> Component.literal("seitentest " + o.getName() + " " + e.owner() + " " + e.value()
+										+ " -> " + (e.numberFormatOverride() == null ? "(normal)" : e.formatValue(null).getString())), false);
+							return 1;
+						}))));
 	}
 
 	private static void registrieren(CommandDispatcher<CommandSourceStack> d) {
