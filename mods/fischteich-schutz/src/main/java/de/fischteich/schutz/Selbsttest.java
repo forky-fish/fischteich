@@ -68,17 +68,18 @@ final class Selbsttest {
 						})))));
 	}
 
-	/** Spielt einen Amboss durch wie ein Klick im Spiel: modus = umbenennen | reparieren | umbenennen0 (Spieler ohne Level). */
+	/** Spielt einen Amboss durch wie ein Klick im Spiel: modus = umbenennen | umbenennen0 (Spieler ohne Level) | reparieren (mit neuem Namen) | nurreparieren. */
 	private static String amboss(ServerPlayer p, String modus) {
 		p.setExperienceLevels(modus.equals("umbenennen0") ? 0 : 30);
 		int vorher = p.experienceLevel;
 		AnvilMenu m = new AnvilMenu(99, p.getInventory(), ContainerLevelAccess.NULL);
 		ItemStack schwert = new ItemStack(Items.DIAMOND_SWORD);
 		schwert.set(DataComponents.REPAIR_COST, 7);
-		if (modus.equals("reparieren")) schwert.setDamageValue(500);
+		boolean rep = modus.endsWith("reparieren");
+		if (rep) schwert.setDamageValue(500);
 		m.getSlot(AnvilMenu.INPUT_SLOT).set(schwert);
-		if (modus.equals("reparieren")) m.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(new ItemStack(Items.DIAMOND, 2));
-		m.setItemName("Fischmesser");
+		if (rep) m.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(new ItemStack(Items.DIAMOND, 2));
+		m.setItemName(modus.equals("nurreparieren") ? schwert.getHoverName().getString() : "Fischmesser");
 		int kosten = m.getCost();
 		m.clicked(AnvilMenu.RESULT_SLOT, 0, ContainerInput.PICKUP, p);
 		ItemStack inHand = m.getCarried();
