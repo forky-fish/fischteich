@@ -62,7 +62,7 @@ Werkbank überall
 [/polydex search <Item>|/polydex search]
 Rezepte suchen
 
-Ein Spieler im Bett reicht für die Nacht.
+Nacht: 20 % müssen schlafen.
 ---
 # 6 Statistik
 Tab-Taste: deine Spielzeit.

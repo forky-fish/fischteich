@@ -63,7 +63,7 @@ crafting table anywhere
 [/polydex search <item>|/polydex search]
 look up recipes
 
-One player in bed is enough.
+Night: 20 % must sleep.
 ---
 # 6 Statistics
 Tab key: play time.

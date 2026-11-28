@@ -27,7 +27,7 @@ VERSION = f"{VERSION_MAJOR}.{VERSION_MINOR}"
 # Ausgabe des Handbuchs innerhalb einer Version: hochzaehlen, wenn sich Handbuch-Texte aendern,
 # ohne dass es eine neue Version gibt. Wer eine aeltere Ausgabe hat, bekommt beim Beitreten die neue.
 # Bei einer neuen Version wieder auf 1 setzen.
-BUCH_AUSGABE = 2
+BUCH_AUSGABE = 3
 BUCH_WARNUNGEN = []
 BUECHER = handbuch.buecher(BUCH_WARNUNGEN)
 
@@ -408,7 +408,7 @@ def build_functions():
               befehl_en="Shop"),
         zeile("Bäume", "Laub fällt nach dem Fällen schnell von selbst ab", "leaves fall off quickly after chopping", False,
               befehl_en="Trees"),
-        zeile("Bett", "ein Spieler im Bett reicht für die Nacht", "one player in bed is enough to skip the night", False,
+        zeile("Bett", "20 % der Spieler müssen schlafen, dann ist die Nacht vorbei", "20 % of players must sleep to skip the night", False,
               befehl_en="Bed"),
         zeile("AFK", "nach 3 Min. ohne Bewegung wird dein Name grau [AFK] (nur Anzeige, kein Schutz!)",
               "after 3 min without moving your name turns gray [AFK] (display only, no protection!)", False),
@@ -733,9 +733,9 @@ def build_functions():
 
     # Gleiche Version, aber das Handbuch wurde ergaenzt (BUCH_AUSGABE)
     z = say(["", {"text": "★ Dein Handbuch wurde ergänzt! ", "color": "gold"},
-             {"text": f"Mehr Erklärungen auf den Seiten „Neu in {VERSION}“ hinten im Buch.", "color": "yellow"}],
+             {"text": "Hier ist die neue Ausgabe.", "color": "yellow"}],
             ["", {"text": "★ Your handbook was extended! ", "color": "gold"},
-             {"text": f"More explanations on the pages \"New in {VERSION}\" at the back.", "color": "yellow"}])
+             {"text": "Here is the new edition.", "color": "yellow"}])
     z.append(f"function {NS}:buch_geben")
     fn("buch_ergaenzt", z)
 
