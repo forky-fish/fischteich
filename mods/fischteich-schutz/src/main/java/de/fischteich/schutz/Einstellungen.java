@@ -40,6 +40,9 @@ public class Einstellungen {
 	/** ... schalten den Spieler fuer so viele Sekunden stumm (Chat und Befehle). */
 	public int stummSekunden = 60;
 
+	/** Nur Umbenennen am Amboss (ohne Reparieren/Verzaubern) kostet keine Level. */
+	public boolean ambossUmbenennenGratis = true;
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public static Einstellungen laden() {

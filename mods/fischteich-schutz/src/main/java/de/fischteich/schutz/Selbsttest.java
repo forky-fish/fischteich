@@ -11,7 +11,13 @@ import net.minecraft.network.chat.ChatType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Nur fuer den lokalen Testserver (Java-Option -Dfischteich.schutz.selbsttest=true):
@@ -52,6 +58,33 @@ final class Selbsttest {
 									int ok = durch;
 									ctx.getSource().sendSuccess(() -> Component.literal("schutztest chat: " + ok + " von " + n + " durchgelassen"), false);
 									return ok;
-								}))))));
+								})))))
+				.then(Commands.literal("amboss").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("modus", StringArgumentType.word()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							String text = amboss(p, StringArgumentType.getString(ctx, "modus"));
+							ctx.getSource().sendSuccess(() -> Component.literal("schutztest amboss: " + text), false);
+							return 1;
+						})))));
+	}
+
+	/** Spielt einen Amboss durch wie ein Klick im Spiel: modus = umbenennen | reparieren | umbenennen0 (Spieler ohne Level). */
+	private static String amboss(ServerPlayer p, String modus) {
+		p.setExperienceLevels(modus.equals("umbenennen0") ? 0 : 30);
+		int vorher = p.experienceLevel;
+		AnvilMenu m = new AnvilMenu(99, p.getInventory(), ContainerLevelAccess.NULL);
+		ItemStack schwert = new ItemStack(Items.DIAMOND_SWORD);
+		schwert.set(DataComponents.REPAIR_COST, 7);
+		if (modus.equals("reparieren")) schwert.setDamageValue(500);
+		m.getSlot(AnvilMenu.INPUT_SLOT).set(schwert);
+		if (modus.equals("reparieren")) m.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(new ItemStack(Items.DIAMOND, 2));
+		m.setItemName("Fischmesser");
+		int kosten = m.getCost();
+		m.clicked(AnvilMenu.RESULT_SLOT, 0, ContainerInput.PICKUP, p);
+		ItemStack inHand = m.getCarried();
+		String name = inHand.isEmpty() ? "-" : inHand.getHoverName().getString();
+		String txt = modus + ": Kosten " + kosten + ", genommen=" + !inHand.isEmpty() + " (" + name + "), Level " + vorher + " -> " + p.experienceLevel;
+		m.setCarried(ItemStack.EMPTY);
+		return txt;
 	}
 }

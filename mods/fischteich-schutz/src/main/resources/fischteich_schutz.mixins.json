@@ -2,7 +2,7 @@
 	"required": true,
 	"package": "de.fischteich.schutz.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"mixins": ["BefehlMixin"],
+	"mixins": ["AmbossMixin", "BefehlMixin"],
 	"injectors": {
 		"defaultRequire": 1
 	}
