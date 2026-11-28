@@ -91,7 +91,7 @@
     <div class="fisch">🐟</div>
     <div>
       <h1>Der Fischteich – Gesamtanleitung</h1>
-      <p>Minecraft 26.3 · Fabric-Server bei Nitrado · Stand: Update 3</p>
+      <p>Minecraft 26.3 · Fabric-Server bei Nitrado · Stand: Version 1.1 (32 Server-Mods)</p>
     </div>
   </div>
 </header>
@@ -101,102 +101,199 @@
     <strong>Inhalt</strong>
     <a href="#a"><span>A</span>Brauchen Spieler etwas?</a>
     <a href="#b"><span>B</span>Hochladen</a>
-    <a href="#c"><span>C</span>Nach dem ersten Start</a>
-    <a href="#d"><span>D</span>Admin-Befehle</a>
+    <a href="#c"><span>C</span>Rollen &amp; Team</a>
+    <a href="#d"><span>D</span>Team-Befehle</a>
     <a href="#e"><span>E</span>Befehle für Spieler</a>
-    <a href="#f"><span>F</span>Hauptplatz-Event</a>
-    <a href="#g"><span>G</span>Alte Statistiken</a>
-    <a href="#h"><span>H</span>Wenn etwas hakt</a>
+    <a href="#f"><span>F</span>Projekte &amp; Events</a>
+    <a href="#g"><span>G</span>Eigene Mods</a>
+    <a href="#h"><span>H</span>Werkzeuge</a>
+    <a href="#i"><span>I</span>Wenn etwas hakt</a>
   </nav>
 
   <main>
-
     <section id="a">
       <h2><span class="nr">A</span>Müssen die Spieler etwas installieren?</h2>
       <p class="big-answer">Nein. ✔</p>
-      <p>Alles läuft nur auf dem Server. Jeder kann mit <strong>ganz normalem Minecraft 26.3</strong> beitreten – ohne Fabric, ohne Mods. Deine eigenen Client-Mods (Shader, Minimap, Sphax …) bleiben, wie sie sind.</p>
+      <p>Alles läuft nur auf dem Server. Jeder kann mit <strong>ganz normalem Minecraft 26.3</strong> beitreten – ohne Fabric, ohne Mods. Eigene Client-Mods (Shader, Minimap, Texturen …) bleiben, wie sie sind.</p>
       <h3>Gut zu wissen für die Spieler</h3>
       <ul>
-        <li>Die <strong>Titel der Statistiken</strong> erscheinen automatisch in der Sprache, die jeder unter <em>Optionen → Sprache</em> eingestellt hat.</li>
-        <li><strong>Chat-Texte</strong> (Hilfe, Begrüßung, Event) sind Deutsch. Auf Englisch umstellen mit <code>/trigger language</code>.</li>
+        <li><strong>Hilfe</strong> im Spiel: <code>/trigger hilfe</code> – 4 Seiten: Befehle, Tipps, Neu in 1.1, Regeln &amp; Team.</li>
+        <li><strong>Handbuch</strong> als Minecraft-Buch: neue Spieler bekommen es automatisch. Wird es ergänzt, bekommt jeder beim nächsten Beitreten die neue Ausgabe.</li>
+        <li><strong>Sprache:</strong> alle Chat-Texte (Hilfe, Handbuch, eigene Mods) gibt es auf Deutsch und Englisch – umstellen mit <code>/trigger language</code>. Die Titel der Statistiken folgen der Spielsprache aus <em>Optionen → Sprache</em>.</li>
         <li>Die Anzeige <strong>„Was schaue ich an?“</strong> (Polydex) ist aus. Wer sie möchte, schaltet sie selbst ein:</li>
       </ul>
       <div class="cmd"><pre>/polydex hover style polydex:bossbar</pre><button>Kopieren</button></div>
     </section>
 
     <section id="b">
-      <h2><span class="nr">B</span>Hochladen <span class="tag">wenn niemand online ist</span></h2>
-      <div class="box warn"><strong>Vorher: Backup!</strong>In FileZilla den ganzen Server-Ordner auf den PC ziehen.</div>
+      <h2><span class="nr">B</span>Hochladen</h2>
+      <div class="box warn"><strong>Vorher: Backup!</strong>In FileZilla den ganzen Server-Ordner auf den PC ziehen (oder das Nitrado-Backup nutzen).</div>
+      <h3>Neustart oder reicht <code>/reload</code>?</h3>
+      <table>
+        <tr><th>Was</th><th>Danach</th><th>Wohin</th></tr>
+        <tr><td><code>Fischteich.zip</code> (Datapack)</td><td><code>/reload</code> – kein Neustart</td><td><code>Der Fischteich/datapacks</code></td></tr>
+        <tr><td>Einstellungen der eigenen Mods (<code>config/fischteich-*.json</code>)</td><td><code>/schutz neu_laden</code> bzw. <code>/heilung neu_laden</code></td><td><code>config</code></td></tr>
+        <tr><td>Styled Chat / Styled Player List (<code>config/styled-*</code>)</td><td><code>/styledchat reload</code> · <code>/styledplayerlist reload</code></td><td><code>config</code></td></tr>
+        <tr><td>Mods (<code>.jar</code>)</td><td><strong>Neustart</strong>, wenn niemand online ist</td><td><code>mods</code></td></tr>
+        <tr><td><code>config/EssentialCommands.properties</code>, <code>server.properties</code></td><td><strong>Neustart</strong></td><td><code>config</code> · Hauptordner</td></tr>
+      </table>
+      <h3>Mods tauschen</h3>
       <ol class="steps">
-        <li><strong>Nitrado:</strong> Server <strong>stoppen</strong>.</li>
-        <li><strong>Aus <code>hochladen2</code>:</strong>
-          <table>
-            <tr><th>Datei / Ordner</th><th>Wohin auf dem Server</th></tr>
-            <tr><td><code>mods/*</code></td><td><code>mods</code></td></tr>
-            <tr><td><code>Der Fischteich/datapacks/Fischteich.zip</code></td><td><code>Der Fischteich/datapacks</code></td></tr>
-            <tr><td><code>server-icon.png</code></td><td>Hauptordner (überschreiben)</td></tr>
-          </table>
-        </li>
-        <li><strong>Löschen</strong> in <code>Der Fischteich/datapacks</code>:
-          <ul><li><code>Spielzeit_Stunden.zip</code></li><li><code>Fischteich_Statistik.zip</code></li></ul>
-          <div class="box info"><strong>Keine Sorge</strong>Fischteich.zip ersetzt beide. Alle bisherigen Werte bleiben erhalten.</div>
-        </li>
-        <li><strong>Aus <code>hochladen3</code>:</strong>
-          <table>
-            <tr><th>Datei / Ordner</th><th>Wohin auf dem Server</th></tr>
-            <tr><td><code>mods/*</code></td><td><code>mods</code></td></tr>
-            <tr><td><code>config/EssentialCommands.properties</code><br><code>config/polydex.json</code></td><td><code>config</code> (anlegen, falls nicht vorhanden)</td></tr>
-          </table>
-        </li>
-        <li><strong><code>server.properties</code></strong> (FileZilla: Rechtsklick → Ansehen/Bearbeiten): die Zeile <code>motd=…</code> ersetzen durch:
-          <div class="cmd"><pre>motd=§b§l≈ Der Fischteich ≈§r §7· §a26.3\n§6Survival §7· §eAngel-Wettbewerb §7· §aRechtsklick-Ernte</pre><button>Kopieren</button></div>
-          Optional zusätzlich (flüssigerer Server):
-          <div class="cmd"><pre>view-distance=10
-simulation-distance=8</pre><button>Kopieren</button></div>
-        </li>
-        <li><strong>Nitrado:</strong> Server <strong>starten</strong>. Im Ordner <code>mods</code> liegen danach <strong>18 Dateien</strong> (7 alte + 3 + 8 neue).</li>
+        <li><strong>Nitrado:</strong> Server <strong>stoppen</strong> (niemand online).</li>
+        <li>In FileZilla die neuen <code>.jar</code>-Dateien in <code>mods</code> ziehen und <strong>überschreiben</strong>. Alte Versionen derselben Mod löschen (nie zwei Versionen nebeneinander).</li>
+        <li><strong>Nitrado:</strong> Server <strong>starten</strong>. In <code>mods</code> liegen <strong>32 Dateien</strong> (29 von Modrinth + 3 eigene), Liste: <code>server/mods.json</code>.</li>
+        <li>Kurz prüfen: <code>/teamhilfe</code>, <code>/stats</code>, <code>/trigger hilfe</code>.</li>
       </ol>
+      <h3>Empfohlene Werte in <code>server.properties</code></h3>
+      <div class="cmd"><pre>view-distance=12
+simulation-distance=8</pre><button>Kopieren</button></div>
     </section>
 
     <section id="c">
-      <h2><span class="nr">C</span>Nach dem ersten Start – einmalig</h2>
-      <p>Als <strong>Operator</strong> im Spiel:</p>
-      <h3>1. Prüfen, ob das Datapack läuft</h3>
-      <div class="cmd"><pre>/datapack list</pre><button>Kopieren</button></div>
-      <p>→ <code>file/Fischteich.zip</code> muss dabei sein. Dann:</p>
-      <div class="cmd"><pre>/trigger hilfe</pre><button>Kopieren</button></div>
-      <p>→ Das Hilfe-Menü erscheint.</p>
-      <h3>2. Spawn festlegen</h3>
-      <p>An der gewünschten Stelle stehen und beide Befehle eingeben:</p>
-      <div class="cmd"><pre>/spawn set</pre><button>Kopieren</button></div>
-      <div class="cmd"><pre>/function fischteich:admin/spawn_hier</pre><button>Kopieren</button></div>
-      <p>Nach dem Hauptplatz-Event auf dem neuen Platz wiederholen.</p>
-      <h3>3. Optional: Weltgrenze + Welt vorab erzeugen <span class="tag">nachts</span></h3>
-      <div class="cmd"><pre>/worldborder set 8000</pre><button>Kopieren</button></div>
-      <div class="cmd"><pre>/chunky radius 4000</pre><button>Kopieren</button></div>
-      <div class="cmd"><pre>/chunky start</pre><button>Kopieren</button></div>
-      <h3>4. Optional: BlueMap (3D-Karte im Browser)</h3>
-      <p>In <code>config/bluemap/core.conf</code> den Wert <code>accept-download: true</code> setzen und den Server neu starten. Die Karte braucht einen freien Port bei Nitrado.</p>
+      <h2><span class="nr">C</span>Rollen &amp; Team</h2>
+      <p>Es gibt drei Rollen (mit <strong>LuckPerms</strong>). Der Titel steht automatisch im Chat und in der Tab-Liste. Die Rollen bauen aufeinander auf: ein Admin darf alles, was ein Moderator darf, ein Owner alles, was ein Admin darf.</p>
+      <table>
+        <tr><th>Rolle</th><th>Darf</th><th>Rechte</th></tr>
+        <tr><td><strong style="color:var(--green)">[Mod]</strong> Moderator</td>
+            <td>stumm schalten und freigeben, kicken, teleportieren, nachsehen wer einen Block verändert hat (Ledger), Creeper-Löcher heilen, Events, Projekte und Angel-Wettbewerb leiten. Wird vom Spam-Schutz nie gebremst.</td>
+            <td><code>minecraft.command.kick</code>, <code>tp</code>, <code>teleport</code>, <code>function</code>, <code>ledger.commands.inspect/search/status</code>, <code>fischteich.schutz</code>, <code>fischteich.schutz.ausgenommen</code>, <code>fischteich.heilung</code></td></tr>
+        <tr><td><strong style="color:var(--red)">[Admin]</strong></td>
+            <td>dazu: Durchsagen, sperren/entsperren, Whitelist, Gamemode, give, effect, Zeit, Wetter, kill, clear, Spawnpunkt, alle Ledger-Befehle (Rollback), alle Grundstücke (Flan), Chunky, spark</td>
+            <td><code>fischteich.durchsage</code>, <code>minecraft.command.ban</code> … (siehe <code>server/rollen-einrichten.txt</code>), <code>ledger.commands.*</code>, <code>flan.*</code>, <code>chunky.*</code>, <code>spark</code></td></tr>
+        <tr><td><strong style="color:var(--gold)">[Owner]</strong></td>
+            <td>alles: Rollen vergeben (LuckPerms), op/deop, <code>/reload</code>, <code>/stop</code>, Einstellungen der eigenen Mods neu laden</td>
+            <td><code>*</code></td></tr>
+      </table>
+
+      <h3>Rolle vergeben oder wegnehmen</h3>
+      <p>In der <strong>Nitrado-Konsole</strong> (ohne <code>/</code>, <strong>eine Zeile pro Eingabe</strong>) – oder als Owner im Spiel mit <code>/</code> davor. Wirkt sofort, kein Neustart.</p>
+      <div class="cmd"><pre>lp user NAME parent add moderator</pre><button>Kopieren</button></div>
+      <div class="cmd"><pre>lp user NAME parent remove moderator</pre><button>Kopieren</button></div>
+      <p>Statt <code>moderator</code> auch <code>admin</code> oder <code>owner</code>. Nachsehen:</p>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>lp user NAME info</code></td><td>Welche Rolle hat jemand?</td></tr>
+        <tr><td><code>lp group moderator listmembers</code></td><td>Wer hat diese Rolle?</td></tr>
+        <tr><td><code>lp group moderator permission info</code></td><td>Was darf diese Rolle?</td></tr>
+        <tr><td><code>lp group moderator permission set RECHT true</code></td><td>Der Rolle ein Recht dazugeben</td></tr>
+        <tr><td><code>lp group moderator permission unset RECHT</code></td><td>Recht wieder wegnehmen</td></tr>
+      </table>
+      <div class="box warn"><strong>LuckPerms-Fallstricke</strong>
+        LuckPerms-Befehle <strong>nie als Funktion</strong> ausführen – der Spam-Schutz blockt die vielen Befehle. Die Rollen wurden einmalig mit <code>server/rollen-einrichten.txt</code> angelegt (Zeile für Zeile in die Konsole). Testspieler von Carpet bekommen keine LuckPerms-Daten.</div>
+
+      <h3>Team-Hilfe im Spiel</h3>
+      <p><code>/teamhilfe</code> (englisch <code>/teamhelp</code>, auch <code>/modhilfe</code>, <code>/adminhilfe</code>) zeigt jedem im Team:</p>
+      <ul>
+        <li>die <strong>Übersicht</strong>: eigene Rolle, wer darf was, Knöpfe zu den Seiten</li>
+        <li><code>/teamhilfe moderator</code> · <code>admin</code> · <code>owner</code>: die Befehle zum Anklicken – <strong>nur die, die man selbst benutzen darf</strong></li>
+        <li><code>/teamhilfe rollen</code>: alle Rollen genau erklärt und wie man sie vergibt</li>
+      </ul>
     </section>
 
     <section id="d">
-      <h2><span class="nr">D</span>Admin-Befehle <span class="tag">nur Operatoren</span></h2>
-      <h3>Spawn</h3>
+      <h2><span class="nr">D</span>Team-Befehle</h2>
+      <h3>Moderator <span class="tag">alle im Team</span></h3>
       <table>
         <tr><th>Befehl</th><th>Was er macht</th></tr>
-        <tr><td><code>/spawn set</code></td><td>Spawn für <code>/spawn</code></td></tr>
+        <tr><td><code>/schutz stumm &lt;Spieler&gt; [Sekunden]</code> · <code>/schutz frei &lt;Spieler&gt;</code></td><td>Stumm schalten / wieder freigeben (englisch <code>/antispam mute|unmute</code>)</td></tr>
+        <tr><td><code>/schutz</code></td><td>Spam-Schutz: Stand und Grenzen</td></tr>
+        <tr><td><code>/kick &lt;Spieler&gt; &lt;Grund&gt;</code></td><td>Rauswerfen (darf gleich wieder rein)</td></tr>
+        <tr><td><code>/tp &lt;Spieler&gt;</code></td><td>Sofort zu jemandem teleportieren – <strong>ohne Annahme</strong> (statt <code>/tpa</code>)</td></tr>
+        <tr><td><code>/tp &lt;Spieler&gt; &lt;dein Name&gt;</code></td><td>Jemanden zu dir holen</td></tr>
+        <tr><td><code>/lg inspect</code></td><td>An/aus: Block anklicken zeigt, wer ihn verändert hat</td></tr>
+        <tr><td><code>/lg search range:10 after:1h</code></td><td>Was ist hier in der letzten Stunde passiert? (<code>player:NAME</code>, <code>after:1d</code> …)</td></tr>
+        <tr><td><code>/heilung</code> · <code>/heilung jetzt</code></td><td>Creeper-Löcher: Stand / sofort heilen (englisch <code>/creeperheal now</code>)</td></tr>
+      </table>
+      <h3>Admin</h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/durchsage &lt;Text&gt;</code> · <code>/durchsage titel &lt;Text&gt;</code></td><td>Server-Nachricht an alle (mit Glocke), mit „titel“ auch groß auf dem Bildschirm. Farben: <code>&amp;a</code> grün, <code>&amp;6</code> gold, <code>&amp;c</code> rot, <code>&amp;l</code> fett, <code>&amp;r</code> normal. Englisch <code>/broadcast</code></td></tr>
+        <tr><td><code>/whitelist add &lt;Name&gt;</code> · <code>remove</code></td><td>Freund freischalten / entfernen</td></tr>
+        <tr><td><code>/ban &lt;Spieler&gt; &lt;Grund&gt;</code> · <code>/pardon &lt;Spieler&gt;</code></td><td>Sperren / entsperren</td></tr>
+        <tr><td><code>/lg rollback player:NAME range:30 after:2h</code></td><td>Schaden zurückdrehen (Blöcke und Kisteninhalte). <strong>Immer mit <code>player:</code> und <code>range:</code></strong>, vorher mit <code>/lg search</code> prüfen</td></tr>
+        <tr><td><code>/lg restore …</code></td><td>Ein Rollback wieder rückgängig machen (gleiche Angaben)</td></tr>
+        <tr><td><code>/gamemode spectator</code> · <code>survival</code></td><td>Zuschauen / zurück</td></tr>
+        <tr><td><code>/time set day</code> · <code>/weather clear</code></td><td>Tag / schönes Wetter</td></tr>
+        <tr><td><code>/spark tps</code> · <code>/spark profiler</code></td><td>Läuft der Server flüssig? (20 = perfekt) / Was bremst?</td></tr>
+        <tr><td><code>/flan help</code></td><td>Grundstücke verwalten (auch fremde)</td></tr>
+      </table>
+      <h3>Owner</h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>lp user NAME parent add|remove ROLLE</code></td><td>Rollen vergeben (siehe C)</td></tr>
+        <tr><td><code>/reload</code></td><td>Datapack neu laden (nach dem Hochladen von <code>Fischteich.zip</code>)</td></tr>
+        <tr><td><code>/schutz neu_laden</code> · <code>/heilung neu_laden</code></td><td>Einstellungen der eigenen Mods neu einlesen</td></tr>
+      </table>
+      <h3>Spawn <span class="tag">Owner / Operator</span></h3>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/spawn set</code></td><td>Spawn für <code>/spawn</code> (Essential Commands)</td></tr>
         <tr><td><code>/function fischteich:admin/spawn_hier</code></td><td>Spawn für <code>/trigger spawn</code> + Weltspawn</td></tr>
       </table>
-      <h3>Event</h3>
+      <h3>Seitenleiste</h3>
       <table>
         <tr><th>Befehl</th><th>Was er macht</th></tr>
-        <tr><td><code>/function fischteich:admin/event_hier</code></td><td>Treffpunkt = deine aktuelle Position</td></tr>
-        <tr><td><code>/function fischteich:admin/event_hauptplatz</code></td><td>Hauptplatz-Event starten</td></tr>
-        <tr><td><code>/function fischteich:admin/event_start {titel:"Name",text:"Beschreibung"}</code></td><td>Eigenes Event starten</td></tr>
-        <tr><td><code>/function fischteich:admin/event_ende</code></td><td>Event beenden (Danke-Titel für alle)</td></tr>
+        <tr><td><code>/function fischteich:admin/seitenleiste_stopp</code></td><td>Aktuelle Statistik festhalten</td></tr>
+        <tr><td><code>/function fischteich:admin/seitenleiste_start</code></td><td>Wieder wechseln lassen</td></tr>
       </table>
-      <h3>Server-Projekte <span class="tag">Hauptplatz, Brücke …</span></h3>
-      <p>Alle Befehle zum Anklicken: <code>/function fischteich:admin/projekte_hilfe</code>. Projekt-Nummern 1 bis 8, Namen ohne Anführungszeichen.</p>
+    </section>
+
+    <section id="e">
+      <h2><span class="nr">E</span>Befehle für alle Spieler</h2>
+      <div class="box info"><strong>Deutsch &amp; Englisch</strong>Alle eigenen Befehle funktionieren in beiden Sprachen (<code>hilfe</code>/<code>help</code>, <code>buch</code>/<code>book</code>, <code>projekte</code>/<code>projects</code>, <code>unterm_namen</code>/<code>belowname</code> …).</div>
+      <table>
+        <tr><th>Befehl</th><th>Was er macht</th></tr>
+        <tr><td><code>/trigger hilfe</code> · <code>help</code></td><td>Hilfe-Menü mit 4 Seiten, alles anklickbar (<code>set 2</code> Tipps, <code>set 3</code> Neu in 1.1, <code>set 4</code> Regeln &amp; Team)</td></tr>
+        <tr><td><code>/trigger buch</code> · <code>book</code></td><td>Spieler-Handbuch als Minecraft-Buch (<code>/trigger buchversion set 1</code>: älteres Buch)</td></tr>
+        <tr><td><code>/trigger sprache</code> · <code>language</code></td><td>Deutsch ↔ Englisch</td></tr>
+        <tr><td><code>/stats</code> · <code>/stats &lt;Spieler&gt;</code></td><td>Ganze Statistik mit Platz in jeder Kategorie, Zahl anklicken = Rangliste</td></tr>
+        <tr><td><code>/top</code> · <code>/top &lt;Statistik&gt;</code></td><td>Ranglisten (Top 10), mit ◀ ▶ durchblättern</td></tr>
+        <tr><td><code>/trigger unterm_namen</code> · <code>belowname</code></td><td>Aussuchen, was unter dem eigenen Namen steht (Tode, Kills, Spielzeit, km …)</td></tr>
+        <tr><td><code>/trigger statistik</code> · <code>stats</code></td><td>Seitenleiste für sich ein/aus</td></tr>
+        <tr><td><code>/trigger projekte</code> · <code>projects</code></td><td>Server-Projekte: Stand, eigene Blöcke, hinbringen</td></tr>
+        <tr><td><code>/trigger event</code></td><td>Zum laufenden Event / Treffpunkt</td></tr>
+        <tr><td><code>/trigger angeln</code> · <code>fishing</code></td><td>Stand im Angel-Wettbewerb</td></tr>
+        <tr><td><code>/spawn</code> · <code>/back</code></td><td>Zum Spawn / zurück zum letzten Ort (auch zum Grab)</td></tr>
+        <tr><td><code>/home set &lt;Name&gt;</code> · <code>/home tp &lt;Name&gt;</code> · <code>/home list</code></td><td>Bis zu 3 Homes</td></tr>
+        <tr><td><code>/tpa &lt;Spieler&gt;</code> · <code>/tpaccept</code></td><td>Teleport-Anfrage / annehmen (nur alle 20 s)</td></tr>
+        <tr><td><code>/workbench</code> · <code>/polydex search &lt;Item&gt;</code></td><td>Werkbank überall / Rezepte suchen</td></tr>
+      </table>
+      <h3>Ohne Befehl</h3>
+      <table>
+        <tr><th>Aktion</th><th>Was passiert</th></tr>
+        <tr><td>Leere Hand, Rechtsklick auf Treppe, Stufe oder Teppich</td><td>Hinsetzen (Sit!), aufstehen mit Ducken</td></tr>
+        <tr><td>Auf der Leiter nach oben schauen</td><td>Steigt von allein hoch (auch Ranken), ducken = anhalten</td></tr>
+        <tr><td>Creeper explodiert</td><td>Keine Items fliegen herum, nach 1 Minute wächst das Loch Block für Block zu, Kisten mit Inhalt</td></tr>
+        <tr><td>Baum fällen</td><td>Laub fällt schnell ab (Leaves Be Gone)</td></tr>
+        <tr><td>Rechtsklick auf reife Pflanzen</td><td>Ernten + automatisch nachpflanzen</td></tr>
+        <tr><td>Tod</td><td>Items liegen im Grab, Koordinaten kommen im Chat, Todesnachricht mit Kopf und ☠</td></tr>
+        <tr><td>Goldene Hacke</td><td>Grundstück: 2 Ecken rechtsklicken</td></tr>
+        <tr><td>Laden bauen</td><td>4 Bretter + 1 Wolle + 1 Eisen → an eine Kiste setzen</td></tr>
+        <tr><td>Chat <code>**fett**</code></td><td>Formatierung (Styled Chat)</td></tr>
+        <tr><td>3 Min. nicht bewegt</td><td>Name wird grau mit [AFK] – <strong>nur Anzeige</strong>, kein Schutz</td></tr>
+      </table>
+      <h3>Spam-Regeln</h3>
+      <ul>
+        <li>höchstens <strong>5 Chat-Nachrichten in 10 s</strong>, dieselbe Nachricht erst nach <strong>30 s</strong></li>
+        <li>höchstens <strong>10 Befehle in 10 s</strong>, <code>/tpa</code> nur alle <strong>20 s</strong>; <code>/stats</code> und <code>/top</code> sind frei</li>
+        <li>5× gebremst in 1 Minute → <strong>60 s stumm</strong>, das Team bekommt eine Meldung</li>
+        <li>Rezeptbuch-Spam wird gebremst (RecipeCooldown)</li>
+      </ul>
+      <h3>Anzeigen</h3>
+      <table>
+        <tr><th>Wo</th><th>Was</th></tr>
+        <tr><td>Chat und Tab-Liste</td><td>Rollen-Titel [Owner] [Admin] [Mod]; in der Tab-Liste die Spielzeit (z. B. 12,3 h)</td></tr>
+        <tr><td>Unter dem Namen</td><td>Was jeder selbst gewählt hat (<code>/trigger unterm_namen</code>), sonst Tode</td></tr>
+        <tr><td>Seitenleiste</td><td>Wechselt alle 10 Sek.: Kills, Tode, Spielzeit, Abgebaut, Diamanten, Bauliste des Projekts, km, Elytra-km, Creeper, PvP, Handel, Sprünge, Tiere, Schaden, Antiker Schrott, Fische, Verzauberungen, Nächte, Kuchen</td></tr>
+        <tr><td>Oben (Bossbar)</td><td>Auf einer Projekt-Baufläche: Name, Status, Fortschritt</td></tr>
+        <tr><td>Chat</td><td>Meilensteine werden allen angesagt (z. B. „100 Diamanten abgebaut!“)</td></tr>
+      </table>
+    </section>
+
+    <section id="f">
+      <h2><span class="nr">F</span>Server-Projekte &amp; Events <span class="tag">Moderator</span></h2>
+      <h3>Server-Projekte (Hauptplatz, Brücke …)</h3>
+      <p>Alle Befehle zum Anklicken: <code>/function fischteich:admin/projekte_hilfe</code>. Projekt-Nummern 1 bis 8.</p>
       <table>
         <tr><th>Befehl</th><th>Was er macht</th></tr>
         <tr><td><code>/function fischteich:admin/projekt_ecke1</code> · <code>projekt_ecke2</code></td><td>Zwei gegenüberliegende Ecken der Baufläche merken (Höhe egal)</td></tr>
@@ -211,80 +308,17 @@ simulation-distance=8</pre><button>Kopieren</button></div>
         <tr><td><code>/function fischteich:admin/projekt_flaeche {nr:1}</code></td><td>Baufläche neu (vorher Ecke 1 + 2), Bauliste bleibt</td></tr>
         <tr><td><code>/function fischteich:admin/projekt_loeschen {nr:1}</code></td><td>Projekt entfernen</td></tr>
       </table>
-      <h3>Angel-Wettbewerb <span class="tag">7 Tage, endet automatisch</span></h3>
+      <h3>Events &amp; Angel-Wettbewerb</h3>
       <table>
         <tr><th>Befehl</th><th>Was er macht</th></tr>
-        <tr><td><code>/function fischteich:admin/angeln_start</code></td><td>Wettbewerb starten</td></tr>
-        <tr><td><code>/function fischteich:admin/angeln_ende</code></td><td>Vorzeitig beenden + Sieger küren</td></tr>
+        <tr><td><code>/function fischteich:admin/event_hier</code></td><td>Treffpunkt = deine aktuelle Position</td></tr>
+        <tr><td><code>/function fischteich:admin/event_hauptplatz</code></td><td>Hauptplatz-Event starten</td></tr>
+        <tr><td><code>/function fischteich:admin/event_start {titel:"Name",text:"Beschreibung"}</code></td><td>Eigenes Event starten</td></tr>
+        <tr><td><code>/function fischteich:admin/event_ende</code></td><td>Event beenden (Danke-Titel für alle)</td></tr>
+        <tr><td><code>/function fischteich:admin/angeln_start</code> · <code>angeln_ende</code></td><td>Angel-Wettbewerb (7 Tage, endet automatisch) starten / vorzeitig beenden</td></tr>
       </table>
-      <h3>Seitenleiste</h3>
-      <table>
-        <tr><th>Befehl</th><th>Was er macht</th></tr>
-        <tr><td><code>/function fischteich:admin/seitenleiste_stopp</code></td><td>Aktuelle Statistik festhalten</td></tr>
-        <tr><td><code>/function fischteich:admin/seitenleiste_start</code></td><td>Wieder wechseln lassen</td></tr>
-      </table>
-      <h3>Server</h3>
-      <table>
-        <tr><th>Befehl</th><th>Was er macht</th></tr>
-        <tr><td><code>/spark tps</code></td><td>Läuft der Server flüssig? (20 = perfekt)</td></tr>
-        <tr><td><code>/spark profiler</code></td><td>Was bremst? (Link zum Ergebnis kommt im Chat)</td></tr>
-        <tr><td><code>/chunky pause</code> · <code>/chunky continue</code></td><td>Vorgenerieren anhalten / fortsetzen</td></tr>
-        <tr><td><code>/durchsage &lt;Text&gt;</code> · <code>/durchsage titel &lt;Text&gt;</code></td><td>Server-Nachricht an alle (mit Glocke), mit „titel“ auch groß auf dem Bildschirm. Farben: <code>&amp;a</code> grün, <code>&amp;6</code> gold, <code>&amp;c</code> rot, <code>&amp;l</code> fett, <code>&amp;r</code> normal</td></tr>
-        <tr><td><code>/teamhilfe</code></td><td>Alle Befehle, die du mit deiner Rolle benutzen darfst (zum Anklicken)</td></tr>
-        <tr><td><code>lp user &lt;Name&gt; parent add owner|admin|moderator</code></td><td>Rolle vergeben (Gruppen einmalig mit <code>server/rollen-einrichten.txt</code> anlegen)</td></tr>
-        <tr><td><code>/schutz stumm &lt;Spieler&gt; [Sekunden]</code></td><td>Jemanden stumm schalten (Moderatoren dürfen das)</td></tr>
-        <tr><td><code>/heilung</code> · <code>/heilung jetzt</code></td><td>Creeper-Löcher: Stand / sofort heilen</td></tr>
-        <tr><td><code>/schutz</code> · <code>/schutz frei &lt;Spieler&gt;</code></td><td>Spam-Schutz: Stand / Stummschaltung aufheben</td></tr>
-        <tr><td><code>/flan help</code></td><td>Grundstücke verwalten (auch Admin-Grundstücke)</td></tr>
-      </table>
-    </section>
 
-    <section id="e">
-      <h2><span class="nr">E</span>Befehle für alle Spieler</h2>
-      <div class="box info"><strong>Deutsch &amp; Englisch</strong>Alle eigenen Befehle funktionieren in beiden Sprachen. Neue Spieler bekommen beim ersten Beitreten automatisch das <strong>Handbuch als Minecraft-Buch</strong> – nach <code>/trigger language</code> gibt es mit <code>/trigger book</code> die englische Ausgabe.</div>
-      <table>
-        <tr><th>Befehl</th><th>Was er macht</th></tr>
-        <tr><td><code>/trigger hilfe</code> · <code>help</code></td><td>Hilfe-Menü, alles anklickbar</td></tr>
-        <tr><td><code>/trigger buch</code> · <code>book</code></td><td>Spieler-Handbuch als Minecraft-Buch</td></tr>
-        <tr><td><code>/trigger sprache</code> · <code>language</code></td><td>Deutsch ↔ Englisch</td></tr>
-        <tr><td><code>/stats</code> · <code>/stats &lt;Spieler&gt;</code></td><td>Ganze Statistik mit Platz in jeder Kategorie</td></tr>
-        <tr><td><code>/top</code> · <code>/top &lt;Statistik&gt;</code></td><td>Ranglisten (Top 10), mit ◀ ▶ durchblättern</td></tr>
-        <tr><td><code>/trigger statistik</code> · <code>stats</code></td><td>Seitenleiste für sich ein/aus</td></tr>
-        <tr><td><code>/trigger angeln</code> · <code>fishing</code></td><td>Stand im Angel-Wettbewerb</td></tr>
-        <tr><td><code>/trigger event</code></td><td>Zum laufenden Event / Treffpunkt</td></tr>
-        <tr><td><code>/trigger projekte</code> · <code>projects</code></td><td>Server-Projekte: Stand, eigene Blöcke, hinbringen</td></tr>
-        <tr><td><code>/spawn</code></td><td>Zum Spawn</td></tr>
-        <tr><td><code>/home set &lt;Name&gt;</code></td><td>Home setzen (max. 3)</td></tr>
-        <tr><td><code>/home tp &lt;Name&gt;</code> · <code>/home list</code></td><td>Home benutzen / anzeigen</td></tr>
-        <tr><td><code>/tpa &lt;Spieler&gt;</code> · <code>/tpaccept</code></td><td>Teleport-Anfrage / annehmen</td></tr>
-        <tr><td><code>/back</code></td><td>Zurück zum letzten Ort (auch zum Grab)</td></tr>
-        <tr><td><code>/workbench</code></td><td>Werkbank überall</td></tr>
-        <tr><td><code>/polydex search &lt;Item&gt;</code></td><td>Rezepte suchen</td></tr>
-      </table>
-      <h3>Ohne Befehl</h3>
-      <table>
-        <tr><th>Aktion</th><th>Was passiert</th></tr>
-        <tr><td>Auf der Leiter nach oben schauen</td><td>Steigt von allein hoch (auch Ranken), ducken = anhalten</td></tr>
-        <tr><td>Rechtsklick auf reife Pflanzen</td><td>Ernten + automatisch nachpflanzen</td></tr>
-        <tr><td>Tod</td><td>Items liegen im Grab, Koordinaten kommen im Chat</td></tr>
-        <tr><td>Goldene Hacke</td><td>Grundstück: 2 Ecken rechtsklicken</td></tr>
-        <tr><td>Laden bauen</td><td>4 Bretter + 1 Wolle + 1 Eisen → an eine Kiste setzen</td></tr>
-        <tr><td>3 Min. nicht bewegt</td><td>Name wird grau mit [AFK]</td></tr>
-      </table>
-      <h3>Anzeigen</h3>
-      <table>
-        <tr><th>Wo</th><th>Was</th></tr>
-        <tr><td>Tab-Liste</td><td>Spielzeit mit Kommastelle (z. B. 12,3 h)</td></tr>
-        <tr><td>Unter dem Namen</td><td>Tode</td></tr>
-        <tr><td>Seitenleiste</td><td>Wechselt alle 10 Sek.: Kills, Tode, Spielzeit, Abgebaut, Diamanten, Platziert, km, Elytra-km, Creeper, PvP-Kills, Handel, Sprünge, Tiere, Schaden, Antiker Schrott, Verzauberungen, Nächte geschlafen, Kuchen, Fische</td></tr>
-        <tr><td>Chat</td><td>Meilensteine werden allen angesagt (z. B. „100 Diamanten abgebaut!“)</td></tr>
-      </table>
-    </section>
-
-    <section id="f">
-      <h2><span class="nr">F</span>Wochenend-Event „Hauptplatz“</h2>
-      <p>Freitag bis Sonntag bauen alle gemeinsam den Hauptplatz. Der fertige Platz wird der neue Weltspawn.</p>
-      <h3><span class="day">Freitag</span>Bauplatz als Server-Projekt anlegen</h3>
+      <h3><span class="day">Freitag</span>Hauptplatz-Event: Bauplatz anlegen</h3>
       <ol class="steps">
         <li>An eine Ecke des Platzes stellen:
           <div class="cmd"><pre>/function fischteich:admin/projekt_ecke1</pre><button>Kopieren</button></div></li>
@@ -292,68 +326,79 @@ simulation-distance=8</pre><button>Kopieren</button></div>
           <div class="cmd"><pre>/function fischteich:admin/projekt_ecke2</pre><button>Kopieren</button></div></li>
         <li>In die Mitte stellen (das wird der Treffpunkt):
           <div class="cmd"><pre>/function fischteich:admin/projekt_neu {nr:1,name:"Der Hauptplatz"}</pre><button>Kopieren</button></div>
-          <div class="cmd"><pre>/function fischteich:admin/projekt_schild {nr:1}</pre><button>Kopieren</button></div>
-          → Wer den Platz betritt, sieht oben eine Leiste mit Name, Status und Fortschritt. Jeder dort gesetzte Block kommt in die <strong>Bauliste</strong> (rechts in der Seitenleiste). <code>/trigger projekte</code> bringt jeden hin.</li>
-      </ol>
-      <h3><span class="day">Freitag</span>Event starten</h3>
-      <ol class="steps">
-        <li>Zum Treffpunkt gehen und eingeben:
-          <div class="cmd"><pre>/function fischteich:admin/event_hier</pre><button>Kopieren</button></div></li>
+          <div class="cmd"><pre>/function fischteich:admin/projekt_schild {nr:1}</pre><button>Kopieren</button></div></li>
         <li>Event starten:
+          <div class="cmd"><pre>/function fischteich:admin/event_hier</pre><button>Kopieren</button></div>
           <div class="cmd"><pre>/function fischteich:admin/event_hauptplatz</pre><button>Kopieren</button></div>
-          → Großer Titel bei allen, Info im Chat, Erinnerung alle 30 Minuten. Neue Spieler sehen das Event beim Beitreten. <code>/trigger event</code> bringt jeden hin.</li>
+          → Großer Titel bei allen, Erinnerung alle 30 Minuten, <code>/trigger event</code> bringt jeden hin.</li>
       </ol>
-      <div class="box tipp"><strong>Tipp</strong>Kaputtgemacht? Mit <code>/lg inspect</code> sieht man, wer welchen Block verändert hat, mit <code>/lg rollback</code> macht man es rückgängig (braucht die neuen Server-Mods).</div>
       <h3><span class="day">Zwischendurch</span>Fortschritt ansagen</h3>
       <div class="cmd"><pre>/function fischteich:admin/projekt_fortschritt {nr:1,prozent:50}</pre><button>Kopieren</button></div>
-      <h3><span class="day">Sonntag</span>Einweihung feiern</h3>
+      <h3><span class="day">Sonntag</span>Einweihung und Ende</h3>
       <ol class="steps">
-        <li>Alle zusammenrufen, dann die Einweihung starten:
+        <li>Alle zusammenrufen, dann:
           <div class="cmd"><pre>/function fischteich:admin/projekt_einweihung {nr:1}</pre><button>Kopieren</button></div>
-          → 1 Minute Countdown (alle bekommen einen „hinbringen“-Link), dann Feuerwerk, großer Titel, alle Mitbauer werden im Chat genannt, die Bauliste steht 5 Minuten rechts. Wer später online kommt und mitgebaut hat, bekommt ein persönliches Danke.</li>
-        <li>Gruppenfoto auf dem Platz!</li>
-      </ol>
-      <h3><span class="day">Sonntag</span>Event beenden</h3>
-      <ol class="steps">
-        <li>Event beenden (alle bekommen einen „Danke!“-Titel):
+          → 1 Minute Countdown, Feuerwerk, alle Mitbauer werden genannt. Wer später kommt und mitgebaut hat, bekommt ein persönliches Danke.</li>
+        <li>Event beenden:
           <div class="cmd"><pre>/function fischteich:admin/event_ende</pre><button>Kopieren</button></div></li>
         <li>Auf dem fertigen Platz den neuen Spawn setzen:
           <div class="cmd"><pre>/spawn set</pre><button>Kopieren</button></div>
           <div class="cmd"><pre>/function fischteich:admin/spawn_hier</pre><button>Kopieren</button></div></li>
       </ol>
+      <h3><span class="day">Danach</span>Umgebung vorab erzeugen <span class="tag">nachts</span></h3>
+      <p>Nur um den Hauptplatz – die Welt ist schon riesig (bis ca. 20.000 Blöcke erkundet). <strong>Keine kleine Weltgrenze setzen und nie die ganze Welt vorgenerieren.</strong> In der Platzmitte stehen:</p>
+      <div class="cmd"><pre>/chunky center</pre><button>Kopieren</button></div>
+      <div class="cmd"><pre>/chunky radius 2000</pre><button>Kopieren</button></div>
+      <div class="cmd"><pre>/chunky start</pre><button>Kopieren</button></div>
+      <p>Anhalten / weiter: <code>/chunky pause</code> · <code>/chunky continue</code>.</p>
     </section>
 
     <section id="g">
-      <h2><span class="nr">G</span>Alte Statistiken übernehmen <span class="tag">einmalig</span></h2>
-      <ol class="steps">
-        <li>Per FileZilla vom Server auf den PC laden (in den Ordner <code>minecraft-server</code>):
-          <ul><li><code>Der Fischteich/players/stats</code> (ganzer Ordner)</li><li><code>usercache.json</code> (Hauptordner)</li></ul></li>
-        <li><code>python tools/statistik_import.py "&lt;Ordner&gt;/stats" usercache.json</code> ausführen → baut <code>build/Fischteich_Import.zip</code>.</li>
-        <li>Zip nach <code>Der Fischteich/datapacks</code> hochladen, im Spiel:
-          <div class="cmd"><pre>/reload</pre><button>Kopieren</button></div>
-          <div class="cmd"><pre>/function fischteich_import:los</pre><button>Kopieren</button></div></li>
-        <li>Zip wieder löschen und <code>/reload</code>.</li>
-      </ol>
-      <div class="box ok"><strong>Keine Nachrichtenflut</strong>Alte Meilensteine werden still nachgetragen.</div>
+      <h2><span class="nr">G</span>Eigene Mods &amp; Einstellungen</h2>
+      <p>Drei eigene Mods liegen im Repo unter <code>mods/</code>, jede mit eigener LIESMICH-Datei:</p>
+      <table>
+        <tr><th>Mod</th><th>Was</th><th>Einstellungen</th></tr>
+        <tr><td><strong>Creeper-Heilung</strong></td><td>Creeper-Löcher wachsen nach 1 Minute wieder zu, Kisten mit Inhalt. <code>/heilung</code></td><td><code>config/fischteich-heilung.json</code> → <code>/heilung neu_laden</code></td></tr>
+        <tr><td><strong>Fischteich-Schutz</strong></td><td>Spam-Schutz, <code>/durchsage</code>, <code>/teamhilfe</code></td><td><code>config/fischteich-schutz.json</code> → <code>/schutz neu_laden</code></td></tr>
+        <tr><td><strong>Fischteich-Statistik</strong></td><td><code>/stats</code>, <code>/top</code></td><td>keine</td></tr>
+      </table>
+      <div class="box tipp"><strong>/top und Essential Commands</strong>Essential Commands hat ein eigenes <code>/top</code>. Damit unseres geht, in <code>config/EssentialCommands.properties</code>: <code>excluded_top_level_commands=[top]</code> (danach Neustart).</div>
+      <p>Bauen (nur für Entwickler): Java 25, im Mod-Ordner <code>./gradlew build</code>. Immer gegen die Permissions-API 0.7.0 bauen (steckt in LuckPerms).</p>
     </section>
 
     <section id="h">
-      <h2><span class="nr">H</span>Wenn etwas nicht klappt</h2>
+      <h2><span class="nr">H</span>Werkzeuge</h2>
+      <h3>Inventar aus dem Backup zurückholen <span class="tag">z. B. nach versehentlichem /clear</span></h3>
+      <ol class="steps">
+        <li>Aus dem Backup die Datei <code>Der Fischteich/players/data/&lt;uuid&gt;.dat</code> des Spielers holen.</li>
+        <li><code>python tools/inventar_zurueck.py &lt;Datei&gt; &lt;Spielername&gt;</code> → baut <code>build/Fischteich_Inventar.zip</code>.</li>
+        <li>Zip nach <code>Der Fischteich/datapacks</code> hochladen; Spieler online, Inventar am besten leer:
+          <div class="cmd"><pre>/reload</pre><button>Kopieren</button></div>
+          <div class="cmd"><pre>/function fischteich_inventar:zurueck</pre><button>Kopieren</button></div></li>
+        <li>Zip wieder löschen und <code>/reload</code>. Jedes Item landet in seinem alten Fach (mit Verzauberungen, Namen, Shulker-Inhalten).</li>
+      </ol>
+      <h3>Alte Statistiken übernehmen <span class="tag">schon erledigt</span></h3>
+      <p><code>python tools/statistik_import.py "&lt;Ordner&gt;/stats" usercache.json</code> baut <code>build/Fischteich_Import.zip</code>; hochladen, <code>/reload</code>, <code>/function fischteich_import:los</code>, Zip wieder löschen, <code>/reload</code>. Alte Meilensteine werden still nachgetragen.</p>
+    </section>
+
+    <section id="i">
+      <h2><span class="nr">I</span>Wenn etwas nicht klappt</h2>
       <table>
         <tr><th>Problem</th><th>Lösung</th></tr>
-        <tr><td><strong>Server startet nicht</strong></td><td><code>logs/latest.log</code> öffnen, die roten Zeilen im Repo als Issue melden. Notfall: die neuen Mods wieder aus <code>mods</code> entfernen und starten.</td></tr>
+        <tr><td><strong>Server startet nicht</strong></td><td><code>logs/latest.log</code> öffnen, die roten Zeilen ansehen. Notfall: zuletzt getauschte Mods wieder aus <code>mods</code> nehmen und starten.</td></tr>
+        <tr><td>Absturz mit <code>NoSuchMethodError … permissions</code></td><td>Eine eigene Mod wurde gegen eine zu neue Permissions-API gebaut – gegen 0.7.0 neu bauen. Keine einzelne permissions-api-Jar in <code>mods</code> legen.</td></tr>
         <tr><td>Rote Zeilen <code>Couldn't parse data file 'flan:…'</code></td><td>Harmlos – Flan-Einstellungen für Mods, die wir nicht haben.</td></tr>
-        <tr><td>Hilfe-Menü / Seitenleiste fehlt</td><td><code>/datapack list</code> (ist Fischteich.zip aktiv?) und <code>/reload</code>. Laufen die alten Zips noch? Dann löschen (siehe B, Schritt 3).</td></tr>
-        <tr><td>Polydex-Anzeige lässt sich nicht einschalten</td><td>Plan B: in <code>config/polydex.json</code> <code>"display_type": "polydex:bossbar"</code> und <code>"display_mode": "SNEAKING"</code> setzen – Anzeige nur beim Schleichen.</td></tr>
-        <tr><td>Polydex als „sidebar“ geht nicht · kleines Kästchen rechts nach <code>/trigger statistik</code></td><td>Die Seitenleiste rechts kann nur <strong>eine</strong> Sache zeigen – sie gehört der Statistik. Polydex daher oben als Leiste nutzen: <code>polydex:bossbar</code>. Ein ganz kleines „≈“-Kästchen bleibt beim Ausblenden immer stehen, weil Minecraft die Seitenleiste für einzelne Spieler nicht ganz entfernen kann.</td></tr>
+        <tr><td><code>/top</code> teleportiert nach oben</td><td>Das ist das <code>/top</code> von Essential Commands – siehe G.</td></tr>
+        <tr><td>Rollen-Titel fehlt</td><td><code>lp user NAME info</code>: hat der Spieler die Rolle? Titel kommen aus Styled Chat / Styled Player List.</td></tr>
+        <tr><td>Hilfe-Menü / Seitenleiste fehlt</td><td><code>/datapack list</code> (ist <code>file/Fischteich.zip</code> aktiv?) und <code>/reload</code>.</td></tr>
+        <tr><td>Polydex als „sidebar“ geht nicht</td><td>Die Seitenleiste rechts gehört der Statistik. Polydex daher oben als Leiste nutzen: <code>polydex:bossbar</code>. Ein kleines „≈“-Kästchen bleibt beim Ausblenden immer stehen.</td></tr>
         <tr><td>Alles zurück</td><td>Backup aus Teil B wieder hochladen.</td></tr>
       </table>
     </section>
-
   </main>
 </div>
 
-<footer>Der Fischteich · Minecraft 26.3 · Getestet auf einem lokalen 26.3-Testserver mit allen 18 Server-Mods</footer>
+<footer>Der Fischteich 1.1 · Minecraft 26.3 · Getestet auf einem lokalen 26.3-Testserver mit allen Server-Mods</footer>
 
 <script>
   document.querySelectorAll('.cmd button').forEach(function (b) {

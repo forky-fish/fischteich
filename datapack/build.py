@@ -24,6 +24,10 @@ OUT = os.path.join(ROOT, "build", "Fischteich.zip")
 # Version aus der Datei VERSION (z. B. "1.0"); Buecher aus dem Ordner handbuch/
 VERSION_MAJOR, VERSION_MINOR = handbuch.version_lesen()
 VERSION = f"{VERSION_MAJOR}.{VERSION_MINOR}"
+# Ausgabe des Handbuchs innerhalb einer Version: hochzaehlen, wenn sich Handbuch-Texte aendern,
+# ohne dass es eine neue Version gibt. Wer eine aeltere Ausgabe hat, bekommt beim Beitreten die neue.
+# Bei einer neuen Version wieder auf 1 setzen.
+BUCH_AUSGABE = 2
 BUCH_WARNUNGEN = []
 BUECHER = handbuch.buecher(BUCH_WARNUNGEN)
 
@@ -143,7 +147,7 @@ HAUPTPLATZ = {
     "unter_en": "Fri to Sun · /trigger event",
 }
 
-DUMMIES = ["ft_lang", "ft_konst", "ft_cd", "ft_afk", "ft_msv", "ft_buchv",
+DUMMIES = ["ft_lang", "ft_konst", "ft_cd", "ft_afk", "ft_msv", "ft_buchv", "ft_buchausg",
            "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz", "ft_rev", "ft_unter", "ft_unterwahl"]
 
 # Server-Projekte (Hauptplatz, Bruecke ...): feste Plaetze 1..8
@@ -210,6 +214,7 @@ def build_functions():
         '# Ausgeblendete Seitenleiste: Minecraft zeigt immer einen kleinen Rahmen, daher ein dezentes Zeichen',
         'scoreboard objectives modify st_leer displayname {"text":"≈","color":"dark_aqua"}',
         f"scoreboard players set #version ft_konst {VERSION_MAJOR * 100 + VERSION_MINOR}",
+        f"scoreboard players set #ausgabe ft_konst {BUCH_AUSGABE}",
         "scoreboard players set #km ft_konst 100000",
         "scoreboard players set #herz ft_konst 20",
         "scoreboard players set #stunde ft_konst 72000",
@@ -347,6 +352,7 @@ def build_functions():
     z.append("execute if entity @s[tag=ft_buch] unless score @s ft_buchv matches 1.. run scoreboard players set @s ft_buchv 100")
     z.append(f"execute unless score @s ft_buchv matches 1.. run function {NS}:buch_geben")
     z.append(f"execute if score @s ft_buchv matches 1.. unless score @s ft_buchv = #version ft_konst run function {NS}:buch_neu")
+    z.append(f"execute if score @s ft_buchv = #version ft_konst unless score @s ft_buchausg = #ausgabe ft_konst run function {NS}:buch_ergaenzt")
     z += ["tag @s add ft_da", "scoreboard players set @s ft_join 0"]
     fn("begruessung", z)
 
@@ -386,45 +392,140 @@ def build_functions():
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
     ]
     tipps = [
-        zeile("Hinsetzen", "mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich",
-              "right-click stairs, slabs or carpet with an empty hand", False, befehl_en="Sit"),
-        zeile("Leiter", "nach oben schauen = hochsteigen, ducken = anhalten", "look up = climb, sneak = stop", False,
-              befehl_en="Ladder"),
+        zeile("Hinsetzen", "mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich · aufstehen: ducken",
+              "right-click stairs, slabs or carpet with an empty hand · stand up: sneak", False, befehl_en="Sit"),
+        zeile("Leiter", "nach oben schauen = hochsteigen (auch Ranken), ducken = anhalten",
+              "look up = climb (vines too), sneak = stop", False, befehl_en="Ladder"),
         zeile("Rechtsklick", "auf reife Pflanzen: ernten & nachpflanzen", "on ripe crops: harvest & replant", False,
               befehl_en="Right-click"),
-        zeile("Tod", "Items liegen im Grab, Koordinaten kommen im Chat", "items stay in a grave, coordinates in chat", False,
-              befehl_en="Death"),
+        zeile("Tod", "Items liegen im Grab, Koordinaten kommen im Chat · /back bringt dich hin",
+              "items stay in a grave, coordinates in chat · /back takes you there", False, befehl_en="Death"),
         zeile("Goldene Hacke", "Grundstück: 2 Ecken rechtsklicken · /flan help", "claim land: right-click 2 corners · /flan help", False,
               befehl_en="Golden hoe"),
         zeile("Laden", "4 Bretter + 1 Wolle + 1 Eisen → an eine Kiste setzen", "4 planks + 1 wool + 1 iron → place on a chest", False,
               befehl_en="Shop"),
-        zeile("AFK", "nach 3 Min. ohne Bewegung wird dein Name grau", "after 3 min without moving your name turns gray", False),
-        zeile("Creeper", "Löcher wachsen nach 1 Minute von selbst wieder zu", "holes grow back by themselves after 1 minute", False),
-        zeile("Chat", "**fett** · nicht spammen: max. 5 Nachrichten in 10 s", "**bold** · no spam: max. 5 messages in 10 s", False),
-        zeile("Team", "[Owner] [Admin] [Mod] helfen dir · Team-Befehle: /teamhilfe",
-              "[Owner] [Admin] [Mod] can help you · team commands: /teamhilfe", False),
-        zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, projects, language",
-              "All commands also work in German: hilfe, statistik, angeln, buch, projekte, sprache", False),
+        zeile("Bäume", "Laub fällt nach dem Fällen schnell von selbst ab", "leaves fall off quickly after chopping", False,
+              befehl_en="Trees"),
+        zeile("Bett", "ein Spieler im Bett reicht für die Nacht", "one player in bed is enough to skip the night", False,
+              befehl_en="Bed"),
+        zeile("AFK", "nach 3 Min. ohne Bewegung wird dein Name grau [AFK] (nur Anzeige, kein Schutz!)",
+              "after 3 min without moving your name turns gray [AFK] (display only, no protection!)", False),
+        zeile("Chat", "**fett** schreiben · Kopf + ☠ in Todesnachrichten", "write **bold** · head + ☠ in death messages", False),
+        zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, projects, belowname, language",
+              "All commands also work in German: hilfe, statistik, angeln, buch, projekte, unterm_namen, sprache", False),
     ]
+    neu = [
+        zeile("Projekte", "große Bauten (z. B. Hauptplatz) bauen wir zusammen. Auf der Baufläche zeigt oben eine Leiste "
+              "Name, Status und Fortschritt.", "we build big things together (e.g. the main square). On the build site "
+              "a bar at the top shows name, status and progress.", False, befehl_en="Projects"),
+        zeile("", "Jeder Block, den du dort setzt, zählt für die Bauliste rechts. Zur Einweihung: Countdown, Feuerwerk "
+              "und Dank an alle Mitbauer.", "Every block you place there counts for the builder list on the right. "
+              "The opening has a countdown, fireworks and thanks to every builder.", False),
+        zeile("/trigger projekte", "alle Projekte: Stand, deine Blöcke, hinbringen",
+              "all projects: status, your blocks, teleport", befehl_en="/trigger projects"),
+        zeile("/stats", "jede Zahl anklicken = Rangliste dazu · 8,21 K = 8.210 · 1,25 M = 1,25 Mio. (genaue Zahl beim Draufzeigen)",
+              "click any number = its ranking · 8.21 K = 8,210 · 1.25 M = 1.25 million (exact number on hover)"),
+        zeile("/top", "Farben: dunkelgrün = Platz 1, hellgrün = Platz 2, orange/rot = ganz hinten (bei Toden umgekehrt)",
+              "colors: dark green = 1st, light green = 2nd, orange/red = last places (the other way round for deaths)"),
+        zeile("/trigger unterm_namen", "Tode, Kills, Spielzeit, Abgebaut, Diamanten, km, Fische … – alle sehen es",
+              "deaths, kills, playtime, mined, diamonds, km, fish … – everyone sees it", befehl_en="/trigger belowname"),
+        zeile("Creeper", "keine Items fliegen herum: nach 1 Minute wächst das Loch Block für Block wieder zu, "
+              "Kisten mit Inhalt. Was du vorher hineinbaust, bleibt stehen.",
+              "no items fly around: after 1 minute the hole grows back block by block, chests with their content. "
+              "Anything you build into it first stays.", False),
+        zeile("Rezeptbuch", "nicht im Sekundentakt durchklicken – wird gebremst, damit der Server flüssig bleibt",
+              "don't click through it every second – it is slowed down to keep the server smooth", False,
+              befehl_en="Recipe book"),
+        zeile("", "Sitzen, Leiter, Laub: siehe Seite 2 · Spam-Regeln und Team: Seite 4",
+              "Sitting, ladders, leaves: see page 2 · spam rules and team: page 4", False),
+    ]
+    regeln = [
+        zeile("Chat", "höchstens 5 Nachrichten in 10 Sekunden, dieselbe Nachricht erst nach 30 s wieder",
+              "at most 5 messages in 10 seconds, the same message again only after 30 s", False),
+        zeile("Befehle", "höchstens 10 in 10 Sekunden (auch angeklickte), /tpa nur alle 20 s · /stats und /top sind frei",
+              "at most 10 in 10 seconds (clicked ones too), /tpa only every 20 s · /stats and /top are free", False,
+              befehl_en="Commands"),
+        zeile("Stumm", "wer trotzdem weiter spammt (5× gebremst in 1 Minute), ist 60 Sekunden stumm",
+              "keep spamming (slowed down 5× in 1 minute) and you are muted for 60 seconds", False, befehl_en="Muted"),
+        zeile("Fair bleiben", "nichts von anderen abbauen oder aus fremden Kisten nehmen – der Server merkt sich, "
+              "wer welchen Block verändert hat", "don't break other people's builds or take from their chests – the server "
+              "remembers who changed which block", False, befehl_en="Be fair"),
+    ]
+    team = [
+        (["", {"text": " [Mod] ", "color": "green", "bold": True}, {"text": "Moderator: hilft bei Fragen und Streit, "
+          "kann stumm schalten und rauswerfen, leitet Events und Projekte, sieht nach, wer einen Block verändert hat",
+          "color": "gray"}],
+         ["", {"text": " [Mod] ", "color": "green", "bold": True}, {"text": "Moderator: helps with questions and quarrels, "
+          "can mute and kick, runs events and projects, looks up who changed a block", "color": "gray"}]),
+        (["", {"text": " [Admin] ", "color": "red", "bold": True}, {"text": "dazu: Freunde freischalten, sperren, "
+          "Schäden zurückdrehen, Durchsagen, Tag/Wetter", "color": "gray"}],
+         ["", {"text": " [Admin] ", "color": "red", "bold": True}, {"text": "also: add friends to the whitelist, ban, "
+          "undo damage, announcements, day/weather", "color": "gray"}]),
+        (["", {"text": " [Owner] ", "color": "gold", "bold": True}, {"text": "Besitzer des Servers: darf alles und vergibt die Rollen",
+          "color": "gray"}],
+         ["", {"text": " [Owner] ", "color": "gold", "bold": True}, {"text": "owner of the server: may do everything and gives out the roles",
+          "color": "gray"}]),
+        ({"text": " Etwas kaputt oder weg? Schreib jemandem aus dem Team – Schäden lassen sich meistens zurückdrehen.",
+          "color": "yellow"},
+         {"text": " Something broken or missing? Message someone from the team – damage can usually be undone.",
+          "color": "yellow"}),
+    ]
+
+    seiten_de = ["Befehle", "Tipps", "Neu in 1.1", "Regeln & Team"]
+    seiten_en = ["Commands", "Tips", "New in 1.1", "Rules & team"]
+
+    def navi(aktiv):
+        """Fusszeile mit allen Seiten, die aktuelle ist nicht anklickbar."""
+        de, en = ["", {"text": "Seite: ", "color": "dark_gray"}], ["", {"text": "Page: ", "color": "dark_gray"}]
+        for i, (sd, se) in enumerate(zip(seiten_de, seiten_en), start=1):
+            if i == aktiv:
+                de.append({"text": f"[{i} {sd}]", "color": "white", "bold": True})
+                en.append({"text": f"[{i} {se}]", "color": "white", "bold": True})
+            else:
+                de.append(cmd(f"[{i} {sd}]", "/trigger hilfe" if i == 1 else f"/trigger hilfe set {i}", "green"))
+                en.append(cmd(f"[{i} {se}]", "/trigger help" if i == 1 else f"/trigger help set {i}", "green"))
+            de.append(" ")
+            en.append(" ")
+        return say(de, en)
+
+    def titel(de, en):
+        return say({"text": de, "color": "aqua", "bold": True}, {"text": en, "color": "aqua", "bold": True})
+
     z = say(["", {"text": "━━━━━ ", "color": "dark_aqua"}, {"text": f"Der Fischteich · Hilfe · {VERSION}", "color": "aqua", "bold": True},
              {"text": " ━━━━━", "color": "dark_aqua"}],
             ["", {"text": "━━━━━ ", "color": "dark_aqua"}, {"text": f"The Fishpond · Help · {VERSION}", "color": "aqua", "bold": True},
              {"text": " ━━━━━", "color": "dark_aqua"}])
     kopf = z
-    z = kopf + ["execute if score @s hilfe matches 2.. run return run function fischteich:hilfe_tipps"]
+    z = kopf + [f"execute if score @s hilfe matches 2 run return run function {NS}:hilfe_tipps",
+                f"execute if score @s hilfe matches 3 run return run function {NS}:hilfe_neu",
+                f"execute if score @s hilfe matches 4.. run return run function {NS}:hilfe_regeln"]
     for de, en in eintraege:
         z += say(de, en)
-    z += say(["", {"text": "(Befehle anklicken) ", "color": "dark_gray", "italic": True},
-              cmd("[Seite 2: Tipps ▶]", "/trigger hilfe set 2", "green")],
-             ["", {"text": "(click a command) ", "color": "dark_gray", "italic": True},
-              cmd("[Page 2: tips ▶]", "/trigger help set 2", "green")])
+    z += say({"text": "(Befehle anklicken)", "color": "dark_gray", "italic": True},
+             {"text": "(click a command)", "color": "dark_gray", "italic": True})
+    z += navi(1)
     fn("hilfe", z)
-    z = []
+
+    z = titel("Tipps – ganz ohne Befehl", "Tips – no command needed")
     for de, en in tipps:
         z += say(de, en)
-    z += say(["", cmd("[◀ Seite 1: Befehle]", "/trigger hilfe", "green")],
-             ["", cmd("[◀ Page 1: commands]", "/trigger help", "green")])
+    z += navi(2)
     fn("hilfe_tipps", z)
+
+    z = titel("Neu in 1.1", "New in 1.1")
+    for de, en in neu:
+        z += say(de, en)
+    z += navi(3)
+    fn("hilfe_neu", z)
+
+    z = titel("Regeln: Spam-Schutz", "Rules: spam protection")
+    for de, en in regeln:
+        z += say(de, en)
+    z += titel("Das Team (Titel im Chat und in der Tab-Liste)", "The team (title in chat and tab list)")
+    for de, en in team:
+        z += say(de, en)
+    z += navi(4)
+    fn("hilfe_regeln", z)
 
     # ---------------- Sprache
     z = ["execute if score @s ft_lang matches 1 run tag @s add ft_war_en",
@@ -595,7 +696,8 @@ def build_functions():
 
     aktuell = BUECHER[VERSION_MAJOR]
     z = [f"give {DE} {buch(aktuell, 'de')}", f"give {EN} {buch(aktuell, 'en')}",
-         "scoreboard players operation @s ft_buchv = #version ft_konst"]
+         "scoreboard players operation @s ft_buchv = #version ft_konst",
+         "scoreboard players operation @s ft_buchausg = #ausgabe ft_konst"]
     z += say(["", {"text": f"Du hast das Spieler-Handbuch {VERSION} bekommen. ✔", "color": "green"}],
              ["", {"text": f"You received the player handbook {VERSION}. ✔", "color": "green"}])
     fn("buch_geben", z)
@@ -607,6 +709,14 @@ def build_functions():
              {"text": "Your handbook was updated – the news are on the last pages.", "color": "yellow"}])
     z.append(f"function {NS}:buch_geben")
     fn("buch_neu", z)
+
+    # Gleiche Version, aber das Handbuch wurde ergaenzt (BUCH_AUSGABE)
+    z = say(["", {"text": "★ Dein Handbuch wurde ergänzt! ", "color": "gold"},
+             {"text": f"Mehr Erklärungen auf den Seiten „Neu in {VERSION}“ hinten im Buch.", "color": "yellow"}],
+            ["", {"text": "★ Your handbook was extended! ", "color": "gold"},
+             {"text": f"More explanations on the pages \"New in {VERSION}\" at the back.", "color": "yellow"}])
+    z.append(f"function {NS}:buch_geben")
+    fn("buch_ergaenzt", z)
 
     # Alte Buecher: /trigger buchversion set <Hauptversion>
     z = []

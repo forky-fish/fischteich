@@ -20,6 +20,9 @@ handbuch/
 - **Version 1.2** → Buch aus `1/` + Seiten aus 1.1 und 1.2
 - **Version 2.0** → neues Buch aus `2/`
 
+**Texte geändert, aber keine neue Version?** In `datapack/build.py` die Zahl `BUCH_AUSGABE` um 1 erhöhen.
+Dann bekommt jeder beim nächsten Beitreten die ergänzte Ausgabe (genau einmal). Bei einer neuen Version wieder auf 1 setzen.
+
 Ältere Bücher bekommt man im Spiel mit `/trigger buchversion set 1` (englisch `bookversion`).
 
 ## Schreibweise

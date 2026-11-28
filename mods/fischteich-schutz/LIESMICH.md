@@ -1,31 +1,63 @@
 # Fischteich-Schutz
 
-Eigene Fabric-Mod gegen Chat- und Befehls-Spam (Minecraft 26.3). **Nur auf dem Server nötig.**
+Eigene Fabric-Mod für den Fischteich (Minecraft 26.3). **Nur auf dem Server nötig**, Spieler brauchen nichts.
+Sie enthält drei Dinge: den **Spam-Schutz**, die **Durchsage** und die **Team-Hilfe**.
+Alle Meldungen gibt es auf Deutsch und Englisch – sie folgen der Sprache aus `/trigger sprache` / `language`.
 
+## Spam-Schutz
 Vanilla wirft nur bei extremem Spam raus. Diese Mod bremst schon vorher:
 - höchstens **5 Chat-Nachrichten in 10 s**, dieselbe Nachricht erst nach **30 s** wieder
 - höchstens **10 Befehle in 10 s** (auch angeklickte), `/tpa` & Co. nur alle **20 s**
 - `/top`, `/stats` usw. sind frei (betreffen nur einen selbst)
-- **5 gebremste Versuche in 1 Minute → 60 s stumm** (Chat und Befehle); Operatoren bekommen eine Meldung
-- **Operatoren** werden nie gebremst
+- **5 gebremste Versuche in 1 Minute → 60 s stumm** (Chat und Befehle); das Team bekommt eine Meldung
+- Wer das Recht `fischteich.schutz.ausgenommen` hat (alle Rollen ab Moderator) oder Operator ist, wird nie gebremst
 
-Englisch: `/antispam`, `/antispam mute|unmute|reload`, `/broadcast`, `/announce`, `/teamhelp`. Alle Meldungen folgen der Sprache aus `/trigger language`.
+## Befehle
 
-Befehle (Operatoren): `/schutz` (Stand), `/schutz frei <Spieler>`, `/schutz neu_laden`.
+| Deutsch | Englisch | Was | Recht (Rolle) |
+|---|---|---|---|
+| `/schutz` | `/antispam` | Stand und Grenzen | `fischteich.schutz` (Moderator) |
+| `/schutz stumm <Spieler> [Sekunden]` | `/antispam mute …` | stumm schalten | `fischteich.schutz` (Moderator) |
+| `/schutz frei <Spieler>` | `/antispam unmute …` | Stummschaltung aufheben | `fischteich.schutz` (Moderator) |
+| `/schutz neu_laden` | `/antispam reload` | Einstellungen neu einlesen | `fischteich.schutz` (Moderator) |
+| `/durchsage <Text>` · `/ansage` | `/broadcast` · `/announce` | Server-Nachricht an alle, mit Glocke | `fischteich.durchsage` (Admin) |
+| `/durchsage titel <Text>` | `/broadcast title …` | zusätzlich groß auf dem Bildschirm | `fischteich.durchsage` (Admin) |
+| `/teamhilfe` · `/modhilfe` · `/adminhilfe` | `/teamhelp` · `/modhelp` · `/adminhelp` | Team-Hilfe (siehe unten) | `fischteich.schutz` (Moderator) |
+
+Ohne LuckPerms gilt statt des Rechts die Operator-Stufe 2.
 
 ## Team-Hilfe
-`/teamhilfe` (auch `/modhilfe`, `/adminhilfe`) zeigt nur die Befehle, die man mit seiner Rolle wirklich benutzen darf – zum Anklicken. Sichtbar ab Recht `fischteich.schutz` (Moderator).
+- `/teamhilfe` – Übersicht: deine Rolle, **wer darf was** (Mod / Admin / Owner), Knöpfe zu den Seiten
+- `/teamhilfe moderator` · `admin` · `owner` – die Befehle dieser Rolle zum Anklicken (Klick schreibt den Befehl in den Chat),
+  mit Hinweisen am Ende. Gezeigt werden nur Befehle, die man selbst wirklich benutzen darf.
+- `/teamhilfe rollen` (`/teamhelp roles`) – alle Rollen genau erklärt und wie man sie vergibt
 
-Hinweis: Gegen die Permissions-API **0.7.0** bauen – das ist die Version in LuckPerms 5.5.85. Neuere Methoden fehlen dort zur Laufzeit.
+Die Texte stehen in `Teamhilfe.java` (eine `Zeile` = Recht, Operator-Stufe, Befehl + Erklärung auf Deutsch und Englisch).
 
 ## Durchsage
-`/durchsage <Text>` (oder `/ansage`) schickt eine Server-Nachricht an alle, mit Glocke.
-`/durchsage titel <Text>` zeigt sie zusätzlich groß auf dem Bildschirm.
-Farben mit `&`-Codes: `&a` grün, `&6` gold, `&c` rot, `&b` hellblau, `&l` fett, `&r` normal. Nur für Admins (Operator-Stufe 2+).
-Einstellungen: `config/fischteich-schutz.json`.
+Farben mit `&`-Codes: `&a` grün, `&6` gold, `&c` rot, `&b` hellblau, `&e` gelb, `&l` fett, `&o` kursiv, `&r` normal.
 
-Testen ohne Client: Server mit `-Dfischteich.schutz.selbsttest=true` starten, dann
+## Einstellungen: `config/fischteich-schutz.json`
+Wird beim ersten Start angelegt. Danach `/schutz neu_laden` – kein Neustart nötig.
+```json
+{
+  "aktiv": true,
+  "opsAusgenommen": true,
+  "chatMax": 5, "chatSekunden": 10, "gleicheNachrichtSekunden": 30,
+  "befehleMax": 10, "befehleSekunden": 10,
+  "langsameBefehle": { "tpa": 20, "tpahere": 20, "tpask": 20, "tpaskhere": 20 },
+  "freieBefehle": ["top", "rangliste", "stats", "statistik"],
+  "verstoesseBisStumm": 5, "stummSekunden": 60
+}
+```
+
+## Testen ohne Client
+Server mit `-Dfischteich.schutz.selbsttest=true` starten, dann
 `/schutztest befehl <Spieler> <Anzahl> <Befehl>` bzw. `/schutztest chat <Spieler> <Anzahl> <Text>`
 (der Befehl existiert nur mit dieser Option).
 
-Bauen: `./gradlew build` (Java 25) → `build/libs/fischteich-schutz-1.0.0.jar`
+## Bauen
+Java 25 (JDK): `./gradlew build` → `build/libs/fischteich-schutz-1.0.0.jar`
+
+Wichtig: gegen die Permissions-API **0.7.0** bauen – das ist die Version in LuckPerms 5.5.85.
+Neuere Methoden fehlen dort zur Laufzeit und lassen den Server abstürzen. Keine eigene permissions-api-Jar dazulegen.

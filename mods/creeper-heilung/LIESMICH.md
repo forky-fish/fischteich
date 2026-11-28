@@ -13,12 +13,17 @@ Eigene Fabric-Mod für den Fischteich (Minecraft 26.3). **Nur auf dem Server nö
   und danach weiter geheilt.
 - TNT, Betten, Endkristalle usw. verhalten sich ganz normal.
 
-## Befehle (Operatoren)
-| Befehl | |
-|---|---|
-| `/heilung` · `/creeperheal` | Stand: wie viele Löcher und Blöcke warten |
-| `/heilung jetzt` | alle offenen Löcher sofort heilen |
-| `/heilung neu_laden` | Einstellungen neu einlesen |
+## Befehle
+Recht `fischteich.heilung` – haben alle Rollen ab **Moderator** (ohne LuckPerms: Operator-Stufe 2).
+Meldungen auf Deutsch oder Englisch, je nach `/trigger sprache` / `language`.
+
+| Deutsch | Englisch | |
+|---|---|---|
+| `/heilung` | `/creeperheal` | Stand: wie viele Löcher und Blöcke warten |
+| `/heilung jetzt` | `/creeperheal now` | alle offenen Löcher sofort heilen |
+| `/heilung neu_laden` | `/creeperheal reload` | Einstellungen neu einlesen (kein Neustart nötig) |
+
+(`/heal` gehört Essential Commands, daher der englische Name `/creeperheal`.)
 
 ## Einstellungen: `config/fischteich-heilung.json`
 ```json
@@ -29,7 +34,7 @@ Eigene Fabric-Mod für den Fischteich (Minecraft 26.3). **Nur auf dem Server nö
   "quellen": ["minecraft:creeper"]
 }
 ```
-`quellen` kann z. B. auch `"minecraft:fireball"` (Ghast-Feuerbälle) enthalten.
+`quellen` kann z. B. auch `"minecraft:fireball"` (Ghast-Feuerbälle) enthalten. 20 Ticks = 1 Sekunde.
 
 ## Bauen
 Braucht Java 25 (JDK):
@@ -38,3 +43,4 @@ Braucht Java 25 (JDK):
 ```
 Der wichtigste Code: `Heiler.java` (merken, entfernen, wieder aufbauen) und
 `mixin/ServerExplosionMixin.java` (fängt die Creeper-Explosion ab).
+Gegen die Permissions-API **0.7.0** bauen (steckt in LuckPerms 5.5.85).

@@ -8,15 +8,17 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - **Server-Projekte** (z. B. Hauptplatz, Brücke): Leiste oben auf der Baufläche mit Status und Fortschritt,
   schwebendes Schild, `/trigger projekte` / `projects` (Stand, eigene Blöcke, hinbringen), Bauliste in der Seitenleiste,
   Einweihung mit Countdown, Feuerwerk und Dank an alle Mitbauer
-- Handbuch 1.1 mit Seiten „Neu in 1.1“
+- Handbuch 1.1 mit 10 Seiten „Neu in 1.1“ (Projekte, Statistik, Farben, Unterm Namen, Sitzen & Leiter, Creeper-Heilung, Chat-Regeln, Team);
+  wer das Buch schon hat, bekommt die ergänzte Ausgabe beim nächsten Beitreten automatisch
 - Alle Meldungen der eigenen Mods auf Deutsch oder Englisch (folgt `/trigger language`), englische Befehlsnamen: `/broadcast`, `/announce`, `/antispam mute|unmute`, `/creeperheal now`, `/ranking`, `/teamhelp`
 - Behoben: `/top` ging für normale Spieler nicht (Konflikt mit dem `/top` von Essential Commands, das jetzt abgeschaltet ist)
 - Behoben: Rang-Titel in der Tab-Liste (Styled Player List)
 - **Unter dem Namen** sucht sich jeder selbst aus, was steht (Tode, Kills, Spielzeit, Abgebaut, Diamanten, km …): `/trigger unterm_namen` / `belowname`
 - Todesnachrichten zeigen den Kopf des Spielers und einen ☠ davor
-- Hilfe-Menü mit 2 Seiten (Befehle / Tipps), neue Tipps: Sitzen, Creeper-Heilung, Chat, Team
+- Hilfe-Menü mit 4 Seiten: Befehle, Tipps, Neu in 1.1, Regeln & Team (Spam-Grenzen, wer im Team was darf) – unten Knöpfe zu allen Seiten
 - `/stats` und `/top`: Zahlen gekürzt (8,21 K · 1,25 M · 2,00 G), Platzfarben (Bester dunkelgrün, Zweitbester hellgrün, Schlechtester rot, Zweitschlechtester orange), genaue Zahl beim Draufzeigen
-- **`/teamhilfe`** (auch `/modhilfe`, `/adminhilfe`): zeigt dem Team nur die Befehle, die es mit seiner Rolle darf
+- **`/teamhilfe`** (auch `/modhilfe`, `/adminhilfe`, `/teamhelp`): Übersicht „Wer darf was?“, Seiten `moderator`, `admin`, `owner`
+  mit allen Befehlen zum Anklicken (nur die, die man mit seiner Rolle darf) und `rollen` (Rollen erklärt, wie man sie vergibt)
 - **`/stats`**: die ganze eigene Statistik mit Platz in jeder Kategorie (auch `/stats <Spieler>`), **`/top`**: Ranglisten (Top 10) mit ◀ ▶ zum Durchblättern
 - **Spam-Schutz**: höchstens 5 Nachrichten / 10 Befehle in 10 Sekunden, keine Wiederholungen, `/tpa` alle 20 s, bei Dauer-Spam 60 s stumm
 - **Creeper-Löcher heilen sich**: nach 1 Minute wächst alles Block für Block wieder zu, Kisten mit Inhalt (eigene Mod)
@@ -26,6 +28,10 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - Chat-Formatierung, z. B. `**fett**` (Styled Chat)
 
 ### Server
+- Team-Hilfe zeigt `/tp` (sofort, ohne Annahme) deutlicher
+- Anleitung als eine teilbare Seite: `docs/seite/` (Inhalt in `inhalt.html`, gebaut mit Purple UI)
+- Admin-Anleitung `docs/ANLEITUNG.html` und LIESMICH der Mods auf Stand 1.1 (Rollen, Neustart oder reload, Werkzeuge)
+- Handbuch-Ausgaben: `BUCH_AUSGABE` in `datapack/build.py` hochzählen, wenn sich die Texte ohne neue Version ändern
 - Keine automatischen GitHub-Builds mehr, gebaut wird lokal
 - Admin-Befehle für Projekte: `/function fischteich:admin/projekte_hilfe` (alles zum Anklicken)
 - Behoben: Event-Titel wurden in Anführungszeichen angezeigt

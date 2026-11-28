@@ -2,26 +2,84 @@
 We build big things together, e.g. the *main square*.
 
 [/trigger projects]
-Status, your blocks and teleport.
+All projects: status, your blocks and teleport.
 
-Every block on the build site counts for the *builder list*. The opening has fireworks!
+More on the next page.
+---
+# How it works
+On the build site a *bar* at the top shows name, status and progress.
+
+Every block you place there counts for the *builder list* on the right.
+
+*Opening:* countdown, fireworks and thanks to every builder!
 ---
 # Statistics
-[/stats] all of yours, with rank
-[/top] rankings to flip through
+[/stats] all of yours, with your rank
 
-Click a value = ranking.
-[/trigger belowname|Below your name]
-choose yourself
+[/top] rankings, flip with ◀ ▶
+
+Click a number = its ranking.
+
+*8.21 K* = 8,210
+*1.25 M* = 1.25 million
+Hover = exact number
 ---
-# More news
-*Sit down:* right-click stairs, slabs or carpet with an empty hand.
+# Colors
+*Dark green:* 1st
+*Light green:* 2nd
+*Orange, red:* last places
 
-*Ladders:* look up and you climb. Sneak to stop.
+For deaths it's the other way round: few is good!
+
+# Below your name
+[/trigger belowname|Choose here]
+deaths, kills, km ...
+---
+# Sit down
+With an *empty hand* right-click stairs, slabs or carpet.
+
+Stand up: sneak.
+
+# Ladders
+*Look up* and you climb. Vines too.
+
+Sneak = stop.
+---
+# Creeper holes
+No items fly around.
+
+After *1 minute* the hole grows back block by block.
+
+Chests come back *with their content*.
+
+If you build into it first, your blocks stay.
+---
+# Chat rules
+At most *5 messages* in 10 seconds.
+
+The same message only after 30 s.
+
+*10 commands* in 10 s, /tpa every 20 s.
+
+Keep spamming and you are *muted 60 s*.
+---
+# The team
+*[Mod]* helps, mutes, runs events and projects.
+
+*[Admin]* adds friends, bans, undoes damage.
+
+*[Owner]* may do everything and gives out the roles.
+---
+# Broken? Missing?
+The server remembers who changed which block.
+
+Tell the team, it can usually be undone.
 ---
 # Even more
-*Creeper holes* grow back by themselves after 1 minute.
+*Trees:* leaves fall off quickly after chopping.
 
-*Trees:* leaves fall quickly after chopping.
+*Chat:* two stars before and after a word = bold.
 
-*Chat:* double stars around a word make it bold.
+*Death:* the message shows your head.
+
+*Recipe book:* don't click it every second.

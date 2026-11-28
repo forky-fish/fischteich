@@ -2,26 +2,84 @@
 Große Bauten bauen wir zusammen, z. B. den *Hauptplatz*.
 
 [/trigger projekte]
-Stand, deine Blöcke, hinbringen.
+Alle Projekte: Stand, deine Blöcke und hinbringen.
 
-Jeder Block auf der Baufläche zählt für die *Bauliste*. Zur Einweihung: Feuerwerk!
+Mehr auf der nächsten Seite.
+---
+# So läuft ein Projekt
+Auf der Baufläche zeigt oben eine *Leiste* Name, Status und Fortschritt.
+
+Jeder Block, den du dort setzt, zählt für die *Bauliste* rechts.
+
+*Einweihung:* Countdown, Feuerwerk und Dank an alle Mitbauer!
 ---
 # Statistik
-[/stats] alles von dir, mit Platz
-[/top] Ranglisten zum Durchblättern
+[/stats] alles von dir, mit deinem Platz
 
-Wert anklicken = Rangliste.
-[/trigger unterm_namen|Unter deinem Namen]
-selbst aussuchen
+[/top] Ranglisten, mit ◀ ▶ blättern
+
+Zahl anklicken = Rangliste dazu.
+
+*8,21 K* = 8.210
+*1,25 M* = 1,25 Mio.
+Draufzeigen = genaue Zahl
 ---
-# Mehr Neues
-*Hinsetzen:* mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich.
+# Farben
+*Dunkelgrün:* Platz 1
+*Hellgrün:* Platz 2
+*Orange, Rot:* ganz hinten
 
-*Leiter:* nach oben schauen, schon geht's hoch. Ducken = anhalten.
+Bei Toden ist es umgekehrt: wenig ist gut!
+
+# Unterm Namen
+[/trigger unterm_namen|Hier aussuchen]
+Tode, Kills, km ...
+---
+# Hinsetzen
+Mit *leerer Hand* Rechtsklick auf Treppe, Stufe oder Teppich.
+
+Aufstehen: ducken.
+
+# Leiter
+Nach *oben schauen*, schon geht's hoch. Auch Ranken.
+
+Ducken = anhalten.
+---
+# Creeper-Löcher
+Es fliegen keine Items herum.
+
+Nach *1 Minute* wächst das Loch Block für Block wieder zu.
+
+Kisten kommen *mit Inhalt* zurück.
+
+Baust du vorher etwas hinein, bleibt es stehen.
+---
+# Chat-Regeln
+Höchstens *5 Nachrichten* in 10 Sekunden.
+
+Dieselbe Nachricht erst nach 30 s wieder.
+
+*10 Befehle* in 10 s, /tpa alle 20 s.
+
+Wer weiter spammt, ist *60 s stumm*.
+---
+# Das Team
+*[Mod]* hilft, schaltet stumm, leitet Events und Projekte.
+
+*[Admin]* lädt Freunde ein, sperrt, dreht Schäden zurück.
+
+*[Owner]* darf alles und vergibt die Rollen.
+---
+# Kaputt? Weg?
+Der Server merkt sich, wer was verändert hat.
+
+Sag dem Team Bescheid, das lässt sich meist zurückdrehen.
 ---
 # Noch mehr
-*Creeper-Löcher* wachsen nach 1 Minute von selbst wieder zu.
-
 *Bäume:* Laub fällt nach dem Fällen schnell ab.
 
-*Chat:* Zwei Sternchen vor und hinter einem Wort machen es fett.
+*Chat:* zwei Sternchen vor und hinter einem Wort = fett.
+
+*Tod:* die Nachricht zeigt deinen Kopf.
+
+*Rezeptbuch:* nicht im Sekundentakt klicken.

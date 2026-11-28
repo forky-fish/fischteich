@@ -1,0 +1,275 @@
+<!-- Inhalt der Fischteich-Anleitung (Purple-Docs-Seite). Jede <section data-page> ist eine Seite.
+     data-gruppe = Abschnitt in der Seitenleiste, data-titel = Name in Navigation und Suche.
+     Bauen: python docs/seite/bauen.py  ->  build/Fischteich-Anleitung.html -->
+
+<section data-page="start" data-gruppe="Spieler" data-titel="Willkommen">
+<div class="docs-hero"><img class="docs-hero__icon" src="{{SERVER_ICON}}" alt="Server-Icon des Fischteichs: ein orangefarbener Fisch unter Wasser" width="128" height="128"><div><h1>Willkommen am Fischteich</h1>
+<p><strong>Der Fischteich</strong> ist unser Minecraft-Server für Freunde: Survival auf <strong>Minecraft 26.3</strong>, Schwierigkeit schwer, mit Whitelist. Links findest du alles nach Rollen: zuerst für alle <strong>Spieler</strong>, dann was <strong>Moderatoren</strong>, <strong>Admins</strong> und der <strong>Owner</strong> zusätzlich können.</p></div></div>
+<aside class="p-callout" data-p-tone="tip" aria-labelledby="t-nomods"><span class="p-callout__icon" aria-hidden="true">✓</span><div class="p-callout__content"><strong id="t-nomods">Du brauchst keine Mods</strong><p>Ganz normales Minecraft 26.3 reicht, ohne Fabric. Deine eigenen Texturen, Shader oder Minimaps kannst du behalten.</p></div></aside>
+<h2 id="beitreten">So kommst du rein</h2>
+<ol>
+<li>Lass dich von jemandem aus dem Team auf die <strong>Whitelist</strong> setzen (Admins machen das mit <code>/whitelist add</code>).</li>
+<li>In Minecraft: <em>Mehrspieler → Server hinzufügen</em>, die Adresse bekommst du vom Team.</li>
+<li>Beim ersten Beitreten bekommst du das <strong>Spieler-Handbuch</strong> als Buch ins Inventar.</li>
+</ol>
+<h2 id="hilfe">Hilfe im Spiel</h2>
+<p>Alles ist im Chat anklickbar. Die wichtigsten Befehle:</p>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was passiert</th></tr></thead><tbody>
+<tr><td><code>/trigger hilfe</code></td><td>Hilfe mit 4 Seiten: Befehle, Tipps, Neu in 1.1, Regeln &amp; Team</td></tr>
+<tr><td><code>/trigger buch</code></td><td>Das Handbuch neu holen</td></tr>
+<tr><td><code>/trigger language</code></td><td>Alles auf Englisch umstellen (zurück mit <code>/trigger sprache</code>)</td></tr>
+</tbody></table></div>
+<h2 id="sprache">Deutsch und Englisch</h2>
+<p>Alle eigenen Befehle gibt es in beiden Sprachen, zum Beispiel <code>hilfe</code> und <code>help</code>, <code>buch</code> und <code>book</code>, <code>projekte</code> und <code>projects</code>. Die Titel der Statistiken folgen der Sprache, die du in Minecraft unter <em>Optionen → Sprache</em> eingestellt hast.</p>
+</section>
+
+<section data-page="befehle" data-gruppe="Spieler" data-titel="Befehle">
+<h1>Befehle für alle</h1>
+<p>Klickst du einen Befehl in der Hilfe an, wird er sofort ausgeführt. Befehle mit einem Platzhalter wie <code>&lt;Name&gt;</code> werden nur in den Chat geschrieben, damit du den Rest ergänzen kannst.</p>
+<h2 id="reisen">Reisen</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was passiert</th></tr></thead><tbody>
+<tr><td><code>/spawn</code></td><td>Zum Spawn</td></tr>
+<tr><td><code>/home set &lt;Name&gt;</code></td><td>Home setzen, bis zu 3 Stück</td></tr>
+<tr><td><code>/home tp &lt;Name&gt;</code> · <code>/home list</code></td><td>Zum Home / alle Homes anzeigen</td></tr>
+<tr><td><code>/tpa &lt;Spieler&gt;</code> · <code>/tpaccept</code></td><td>Teleport-Anfrage an einen Freund / annehmen. Höchstens alle 20 Sekunden.</td></tr>
+<tr><td><code>/back</code></td><td>Zurück zum letzten Ort, nach dem Tod direkt zum Grab</td></tr>
+</tbody></table></div>
+<p>Vor jedem Teleport 3 Sekunden stillstehen.</p>
+<h2 id="statistik">Statistik und Ranglisten</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was passiert</th></tr></thead><tbody>
+<tr><td><code>/stats</code> · <code>/stats &lt;Spieler&gt;</code></td><td>Die ganze Statistik mit deinem Platz in jeder Kategorie. Zahl anklicken = Rangliste dazu.</td></tr>
+<tr><td><code>/top</code> · <code>/top &lt;Statistik&gt;</code></td><td>Ranglisten (Top 10), mit ◀ ▶ durchblättern</td></tr>
+<tr><td><code>/trigger unterm_namen</code></td><td>Aussuchen, was unter deinem Namen steht: Tode, Kills, Spielzeit, Abgebaut, Diamanten, km, Fische …</td></tr>
+<tr><td><code>/trigger statistik</code></td><td>Die Rangliste rechts für dich aus- oder einblenden</td></tr>
+</tbody></table></div>
+<p>Zahlen werden gekürzt: <strong>8,21 K</strong> sind 8.210, <strong>1,25 M</strong> sind 1,25 Millionen. Zeigst du mit der Maus drauf, siehst du die genaue Zahl. Die Farben zeigen den Platz: <strong>dunkelgrün</strong> = Platz 1, <strong>hellgrün</strong> = Platz 2, <strong>orange und rot</strong> = ganz hinten. Bei Toden ist es umgekehrt, wenig ist gut.</p>
+<h2 id="mitmachen">Projekte und Events</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was passiert</th></tr></thead><tbody>
+<tr><td><code>/trigger projekte</code></td><td>Alle Server-Projekte: Stand, deine Blöcke, hinbringen</td></tr>
+<tr><td><code>/trigger event</code></td><td>Zum laufenden Event oder Treffpunkt</td></tr>
+<tr><td><code>/trigger angeln</code></td><td>Stand im Angel-Wettbewerb</td></tr>
+</tbody></table></div>
+<h2 id="nuetzlich">Nützliches</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was passiert</th></tr></thead><tbody>
+<tr><td><code>/workbench</code></td><td>Werkbank überall öffnen</td></tr>
+<tr><td><code>/polydex search &lt;Item&gt;</code></td><td>Rezepte suchen</td></tr>
+<tr><td><code>/polydex hover style polydex:bossbar</code></td><td>Oben anzeigen, was du gerade anschaust (aus: <code>polydex:disabled</code>)</td></tr>
+<tr><td><code>/flan help</code></td><td>Hilfe zu Grundstücken</td></tr>
+</tbody></table></div>
+</section>
+
+<section data-page="tipps" data-gruppe="Spieler" data-titel="Tipps ohne Befehl">
+<h1>Tipps ganz ohne Befehl</h1>
+<p>Vieles auf dem Fischteich geht einfach mit der Maus, ohne Befehl und ohne Mod auf deiner Seite.</p>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Was du tust</th><th scope="col">Was passiert</th></tr></thead><tbody>
+<tr><td>Mit leerer Hand Rechtsklick auf Treppe, Stufe oder Teppich</td><td>Du setzt dich hin. Aufstehen mit Ducken.</td></tr>
+<tr><td>Auf einer Leiter nach oben schauen</td><td>Du steigst von allein hoch, auch an Ranken. Ducken hält an.</td></tr>
+<tr><td>Rechtsklick auf reife Pflanzen</td><td>Ernten und automatisch nachpflanzen</td></tr>
+<tr><td>Baum fällen</td><td>Das Laub fällt danach schnell von selbst ab</td></tr>
+<tr><td>Ins Bett gehen</td><td>Ein Spieler im Bett reicht für die ganze Nacht</td></tr>
+<tr><td>Sterben</td><td>Deine Items liegen sicher in einem Grab, die Koordinaten kommen im Chat. <code>/back</code> bringt dich hin, Rechtsklick aufs Grab gibt alles zurück.</td></tr>
+<tr><td>Ein Creeper explodiert</td><td>Es fliegen keine Blöcke herum. Nach 1 Minute wächst das Loch Block für Block wieder zu, Kisten kommen mit Inhalt zurück.</td></tr>
+<tr><td>Im Chat <code>**Wort**</code> schreiben</td><td>Das Wort wird fett</td></tr>
+<tr><td>3 Minuten nicht bewegen</td><td>Dein Name wird grau mit [AFK]. Das ist nur eine Anzeige, du bist dann nicht geschützt.</td></tr>
+</tbody></table></div>
+<h2 id="grundstueck">Grundstück sichern</h2>
+<p>Nimm eine <strong>goldene Hacke</strong> und klicke mit Rechtsklick zwei gegenüberliegende Ecken an. Dazwischen kann dann niemand außer dir bauen oder Kisten öffnen.</p>
+<ul>
+<li><strong>Größer machen:</strong> mit der goldenen Hacke eine Ecke deines Grundstücks anklicken, dann die neue Stelle. Oder <code>/flan expand &lt;Blöcke&gt;</code>: erweitert in deine Blickrichtung.</li>
+<li><strong>Andere Form, z. B. ein L:</strong> ein Grundstück ist immer ein Rechteck. Mehrere Rechtecke lassen sich nicht zu einem verbinden. Setz einfach ein zweites Grundstück direkt daneben.</li>
+<li><strong>Freunde einladen:</strong> Rechte vergibst du pro Grundstück im Menü (<code>/flan menu</code>). Hast du mehrere Rechtecke, trag Freunde bei jedem ein. Mit <code>/flan personalGroups</code> kannst du dir eigene Gruppen vorbereiten.</li>
+<li><strong>Bereiche innen:</strong> mit <code>/flan switchMode subclaim</code> kannst du innerhalb deines Grundstücks Unterbereiche mit eigenen Rechten anlegen, z. B. eine Kiste für alle.</li>
+<li>Alles weitere: <code>/flan menu</code> und <code>/flan help</code>.</li>
+</ul>
+<h2 id="laden">Laden bauen</h2>
+<p>Aus 4 Brettern, 1 Wolle und 1 Eisen wird ein Ladenblock. Setz ihn an eine Kiste und stell den Preis ein.</p>
+<h2 id="anzeigen">Was du auf dem Bildschirm siehst</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Wo</th><th scope="col">Was</th></tr></thead><tbody>
+<tr><td>Tab-Liste</td><td>Spielzeit (z. B. 12,3 h) und Team-Titel</td></tr>
+<tr><td>Unter dem Namen</td><td>Was jeder für sich ausgesucht hat</td></tr>
+<tr><td>Rechts</td><td>Eine Rangliste, die alle 10 Sekunden wechselt: Kills, Tode, Spielzeit, Abgebaut, Diamanten, km, Fische und mehr</td></tr>
+<tr><td>Oben</td><td>Auf einer Projekt-Baustelle: Name, Status und Fortschritt</td></tr>
+<tr><td>Chat</td><td>Meilensteine werden allen angesagt, z. B. „100 Diamanten abgebaut!“</td></tr>
+</tbody></table></div>
+</section>
+
+<section data-page="regeln" data-gruppe="Spieler" data-titel="Regeln &amp; Team">
+<h1>Regeln und Team</h1>
+<h2 id="spam">Spam-Schutz</h2>
+<p>Damit der Chat lesbar bleibt, bremst der Server zu viele Nachrichten:</p>
+<ul>
+<li>höchstens <strong>5 Nachrichten in 10 Sekunden</strong>, dieselbe Nachricht erst nach 30 Sekunden wieder</li>
+<li>höchstens <strong>10 Befehle in 10 Sekunden</strong>, auch angeklickte. <code>/tpa</code> nur alle 20 Sekunden. <code>/stats</code> und <code>/top</code> sind frei.</li>
+<li>Wer trotzdem weiter spammt (5-mal gebremst in einer Minute), ist <strong>60 Sekunden stumm</strong>.</li>
+<li>Das Rezeptbuch nicht im Sekundentakt durchklicken, das wird ebenfalls gebremst.</li>
+</ul>
+<h2 id="fair">Fair bleiben</h2>
+<p>Bau nichts von anderen ab und nimm nichts aus fremden Kisten. Der Server merkt sich, wer welchen Block verändert hat. Ist bei dir etwas kaputt oder weg, sag dem Team Bescheid: Schäden lassen sich meistens zurückdrehen.</p>
+<h2 id="team">Das Team</h2>
+<p>Das Team erkennst du am Titel vor dem Namen im Chat und in der Tab-Liste.</p>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Titel</th><th scope="col">Hilft dir bei</th></tr></thead><tbody>
+<tr><td><strong>[Mod]</strong> Moderator</td><td>Fragen und Streit, Spam, Events und Projekten. Sieht nach, wer einen Block verändert hat.</td></tr>
+<tr><td><strong>[Admin]</strong></td><td>Freunde freischalten, Schäden zurückdrehen, Sperren, Durchsagen</td></tr>
+<tr><td><strong>[Owner]</strong></td><td>Dem ganzen Server. Vergibt die Rollen.</td></tr>
+</tbody></table></div>
+</section>
+
+
+<section data-page="moderator" data-gruppe="Moderator" data-titel="Moderator-Befehle">
+<h1>Moderator</h1>
+<p>Moderatoren tragen <strong>[Mod]</strong> vor dem Namen. Sie halten den Chat freundlich, helfen bei Fragen und leiten Events und Projekte. Der Spam-Schutz bremst sie nie. <code>/teamhilfe</code> zeigt im Spiel alle Befehle zum Anklicken.</p>
+<h2 id="befehle">Befehle</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was er macht</th></tr></thead><tbody>
+<tr><td><code>/tp &lt;Spieler&gt;</code></td><td>Sofort zu jemandem teleportieren, ohne Annahme</td></tr>
+<tr><td><code>/tp &lt;Spieler&gt; &lt;dein Name&gt;</code></td><td>Jemanden zu dir holen</td></tr>
+<tr><td><code>/schutz stumm &lt;Spieler&gt; 300</code></td><td>Stumm schalten, Zahl in Sekunden (englisch <code>/antispam mute</code>)</td></tr>
+<tr><td><code>/schutz frei &lt;Spieler&gt;</code></td><td>Stummschaltung aufheben</td></tr>
+<tr><td><code>/kick &lt;Spieler&gt; &lt;Grund&gt;</code></td><td>Rauswerfen, darf gleich wieder rein</td></tr>
+<tr><td><code>/lg inspect</code></td><td>An/aus: Block anklicken zeigt, wer ihn verändert hat</td></tr>
+<tr><td><code>/lg search range:10 after:1h</code></td><td>Was ist hier in der letzten Stunde passiert?</td></tr>
+<tr><td><code>/heilung jetzt</code></td><td>Alle Creeper-Löcher sofort heilen</td></tr>
+</tbody></table></div>
+<p>Erst reden, dann stumm schalten, kicken nur bei Ärger. Für Bann und Rollback einen Admin fragen.</p>
+</section>
+<section data-page="projekte" data-gruppe="Moderator" data-titel="Projekte &amp; Events">
+<h1>Projekte und Events</h1>
+<p>Große Bauten wie den Hauptplatz bauen wir als <strong>Server-Projekt</strong>: Auf der Baufläche zeigt eine Leiste oben Name, Status und Fortschritt, jeder gesetzte Block zählt für die Bauliste, und zur Einweihung gibt es Feuerwerk. Alle Befehle zum Anklicken: <code>/function fischteich:admin/projekte_hilfe</code>.</p>
+<h2 id="anlegen">Projekt anlegen</h2>
+<ol>
+<li>An eine Ecke der Baufläche stellen:
+<div class="p-code-block" data-p-code-block><div class="p-code-block__header"><span>Chat</span><button class="p-button p-button--ghost p-button--sm" type="button" data-p-copy-code>Code kopieren</button></div><pre><code>/function fischteich:admin/projekt_ecke1</code></pre></div></li>
+<li>An die gegenüberliegende Ecke stellen, lieber etwas großzügiger:
+<div class="p-code-block" data-p-code-block><div class="p-code-block__header"><span>Chat</span><button class="p-button p-button--ghost p-button--sm" type="button" data-p-copy-code>Code kopieren</button></div><pre><code>/function fischteich:admin/projekt_ecke2</code></pre></div></li>
+<li>In die Mitte stellen, das wird der Treffpunkt:
+<div class="p-code-block" data-p-code-block><div class="p-code-block__header"><span>Chat</span><button class="p-button p-button--ghost p-button--sm" type="button" data-p-copy-code>Code kopieren</button></div><pre><code>/function fischteich:admin/projekt_neu {nr:1,name:"Der Hauptplatz"}
+/function fischteich:admin/projekt_schild {nr:1}</code></pre></div></li>
+</ol>
+<h2 id="steuern">Während des Baus</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was er macht</th></tr></thead><tbody>
+<tr><td><code>projekt_fortschritt {nr:1,prozent:50}</code></td><td>Fortschritt setzen, wird allen angesagt</td></tr>
+<tr><td><code>projekt_geplant {nr:1}</code> · <code>projekt_bau {nr:1}</code></td><td>Status geplant / im Bau</td></tr>
+<tr><td><code>projekt_rangliste {nr:1}</code></td><td>Diese Bauliste rechts zeigen, <code>{nr:0}</code> = aus</td></tr>
+<tr><td><code>projekt_treffpunkt {nr:1}</code></td><td>Treffpunkt hierher verlegen</td></tr>
+<tr><td><code>projekt_flaeche {nr:1}</code></td><td>Baufläche neu setzen (vorher Ecke 1 und 2), Bauliste bleibt</td></tr>
+<tr><td><code>projekt_einweihung {nr:1}</code></td><td>1 Minute Countdown, Feuerwerk, Dank an alle Mitbauer</td></tr>
+<tr><td><code>projekt_loeschen {nr:1}</code></td><td>Projekt entfernen</td></tr>
+</tbody></table></div>
+<p>Alle mit <code>/function fischteich:admin/</code> davor. Projekt-Nummern 1 bis 8.</p>
+<h2 id="events">Events</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was er macht</th></tr></thead><tbody>
+<tr><td><code>event_hier</code></td><td>Treffpunkt = deine Position</td></tr>
+<tr><td><code>event_hauptplatz</code></td><td>Das fertige Hauptplatz-Event starten</td></tr>
+<tr><td><code>event_start {titel:"Name",text:"Beschreibung"}</code></td><td>Eigenes Event starten: großer Titel bei allen, Erinnerung alle 30 Minuten</td></tr>
+<tr><td><code>event_ende</code></td><td>Event beenden, alle bekommen einen Danke-Titel</td></tr>
+<tr><td><code>angeln_start</code> · <code>angeln_ende</code></td><td>Angel-Wettbewerb über 7 Tage starten / vorzeitig beenden</td></tr>
+</tbody></table></div>
+</section>
+<section data-page="admin" data-gruppe="Admin" data-titel="Admin-Befehle">
+<h1>Admin</h1>
+<p>Admins tragen <strong>[Admin]</strong> vor dem Namen. Sie dürfen alles, was Moderatoren dürfen, und zusätzlich Freunde freischalten, sperren, Schäden zurückdrehen und Durchsagen machen.</p>
+<h2 id="befehle">Befehle</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was er macht</th></tr></thead><tbody>
+<tr><td><code>/durchsage &lt;Text&gt;</code></td><td>Server-Nachricht an alle mit Glocke. <code>/durchsage titel &lt;Text&gt;</code> zeigt sie auch groß an. Farben: <code>&amp;a</code> grün, <code>&amp;6</code> gold, <code>&amp;c</code> rot, <code>&amp;l</code> fett.</td></tr>
+<tr><td><code>/whitelist add &lt;Name&gt;</code></td><td>Freund freischalten, <code>remove</code> nimmt ihn wieder raus</td></tr>
+<tr><td><code>/ban &lt;Spieler&gt; &lt;Grund&gt;</code></td><td>Sperren, <code>/pardon</code> entsperrt</td></tr>
+<tr><td><code>/lg rollback player:NAME range:30 after:2h</code></td><td>Schaden zurückdrehen, Blöcke und Kisteninhalte</td></tr>
+<tr><td><code>/lg restore …</code></td><td>Ein Rollback rückgängig machen</td></tr>
+<tr><td><code>/gamemode spectator</code></td><td>Zuschauen, <code>/gamemode survival</code> zurück</td></tr>
+<tr><td><code>/time set day</code> · <code>/weather clear</code></td><td>Tag und schönes Wetter</td></tr>
+<tr><td><code>/spark tps</code></td><td>Läuft der Server flüssig? 20 ist perfekt.</td></tr>
+</tbody></table></div>
+<aside class="p-callout" data-p-tone="danger" aria-labelledby="t-rollback"><span class="p-callout__icon" aria-hidden="true">!</span><div class="p-callout__content"><strong id="t-rollback">Rollback immer eingrenzen</strong><p>Ohne <code>player:</code> und <code>range:</code> trifft ein Rollback die ganze Welt. Vorher mit <code>/lg search</code> und denselben Angaben prüfen.</p></div></aside>
+<h2 id="vorgenerieren">Umgebung vorgenerieren</h2>
+<p>Die Umgebung nur um den Platz vorab erzeugen, nachts. Die Welt ist schon riesig, also <strong>keine kleine Weltgrenze</strong> setzen und nie die ganze Welt vorgenerieren.</p>
+<div class="p-code-block" data-p-code-block><div class="p-code-block__header"><span>Chat, in der Platzmitte</span><button class="p-button p-button--ghost p-button--sm" type="button" data-p-copy-code>Code kopieren</button></div><pre><code>/chunky center
+/chunky radius 2000
+/chunky start</code></pre></div>
+</section>
+
+
+<section data-page="rollen" data-gruppe="Owner" data-titel="Rollen vergeben">
+<h1>Owner: Rollen und Rechte</h1>
+<p>Es gibt drei Rollen, eingerichtet mit <strong>LuckPerms</strong>. Sie bauen aufeinander auf: ein Admin darf alles, was ein Moderator darf, ein Owner alles, was ein Admin darf. Der Titel erscheint von selbst in Chat und Tab-Liste.</p>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Rolle</th><th scope="col">Darf</th></tr></thead><tbody>
+<tr><td><strong>[Mod]</strong></td><td>Stumm schalten und freigeben, kicken, sofort zu Spielern teleportieren, nachsehen wer einen Block verändert hat, Creeper-Löcher heilen, Events, Projekte und Angel-Wettbewerb leiten. Wird vom Spam-Schutz nie gebremst.</td></tr>
+<tr><td><strong>[Admin]</strong></td><td>Dazu: Durchsagen, sperren und entsperren, Whitelist, Spielmodus, Items geben, Effekte, Zeit, Wetter, Spawnpunkt, Schäden zurückdrehen (Rollback), alle Grundstücke verwalten, Welt vorgenerieren, Leistung messen.</td></tr>
+<tr><td><strong>[Owner]</strong></td><td>Alles: Rollen vergeben, op, <code>/reload</code>, <code>/stop</code>, Einstellungen der eigenen Mods neu laden</td></tr>
+</tbody></table></div>
+<h2 id="vergeben">Rolle vergeben</h2>
+<p>In der <strong>Nitrado-Konsole</strong>, ohne <code>/</code> und <strong>eine Zeile pro Eingabe</strong>. Als Owner geht es auch im Spiel mit <code>/</code> davor. Die Rolle wirkt sofort.</p>
+<div class="p-code-block" data-p-code-block><div class="p-code-block__header"><span>Konsole</span><button class="p-button p-button--ghost p-button--sm" type="button" data-p-copy-code>Code kopieren</button></div><pre><code>lp user NAME parent add moderator</code></pre></div>
+<div class="p-code-block" data-p-code-block><div class="p-code-block__header"><span>Konsole</span><button class="p-button p-button--ghost p-button--sm" type="button" data-p-copy-code>Code kopieren</button></div><pre><code>lp user NAME parent remove moderator</code></pre></div>
+<p>Statt <code>moderator</code> geht auch <code>admin</code> oder <code>owner</code>.</p>
+<h2 id="nachsehen">Nachsehen und anpassen</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was er macht</th></tr></thead><tbody>
+<tr><td><code>lp user NAME info</code></td><td>Welche Rolle hat jemand?</td></tr>
+<tr><td><code>lp group moderator listmembers</code></td><td>Wer hat diese Rolle?</td></tr>
+<tr><td><code>lp group moderator permission info</code></td><td>Was darf diese Rolle?</td></tr>
+<tr><td><code>lp group moderator permission set RECHT true</code></td><td>Der Rolle ein Recht dazugeben</td></tr>
+<tr><td><code>lp group moderator permission unset RECHT</code></td><td>Recht wieder wegnehmen</td></tr>
+</tbody></table></div>
+<aside class="p-callout" data-p-tone="warning" aria-labelledby="t-lp"><span class="p-callout__icon" aria-hidden="true">!</span><div class="p-callout__content"><strong id="t-lp">LuckPerms-Befehle nie als Funktion</strong><p>Viele LuckPerms-Befehle auf einmal blockt der Spam-Schutz. Die Rollen wurden einmalig Zeile für Zeile mit <code>server/rollen-einrichten.txt</code> angelegt.</p></div></aside>
+<h2 id="teamhilfe">Team-Hilfe im Spiel</h2>
+<p><code>/teamhilfe</code> (englisch <code>/teamhelp</code>) zeigt die Übersicht „Wer darf was?“ mit Knöpfen zu den Seiten <code>moderator</code>, <code>admin</code>, <code>owner</code> und <code>rollen</code>. Jede Seite zeigt nur die Befehle, die man mit seiner Rolle wirklich benutzen darf, zum Anklicken.</p>
+<h2 id="befehle">Server-Befehle</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Befehl</th><th scope="col">Was er macht</th></tr></thead><tbody>
+<tr><td><code>/reload</code></td><td>Datapack neu laden, nach dem Hochladen von <code>Fischteich.zip</code></td></tr>
+<tr><td><code>/schutz neu_laden</code> · <code>/heilung neu_laden</code></td><td>Einstellungen der eigenen Mods neu einlesen</td></tr>
+</tbody></table></div>
+<h2 id="spawn">Spawn setzen</h2>
+<p>Geht nur mit Operator-Rechten (Stufe 4), also für den Owner.</p>
+<div class="p-code-block" data-p-code-block><div class="p-code-block__header"><span>Chat, an der neuen Stelle</span><button class="p-button p-button--ghost p-button--sm" type="button" data-p-copy-code>Code kopieren</button></div><pre><code>/spawn set
+/function fischteich:admin/spawn_hier</code></pre></div>
+</section>
+
+<section data-page="hochladen" data-gruppe="Owner" data-titel="Hochladen">
+<h1>Dateien hochladen</h1>
+<p>Hochgeladen wird mit FileZilla auf den Nitrado-Server. Vorher immer ein <strong>Backup</strong> ziehen.</p>
+<h2 id="neustart">Neustart oder reicht reload?</h2>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Was</th><th scope="col">Danach</th></tr></thead><tbody>
+<tr><td><code>Fischteich.zip</code> nach <code>Der Fischteich/datapacks</code></td><td><code>/reload</code>, kein Neustart</td></tr>
+<tr><td><code>config/fischteich-*.json</code></td><td><code>/schutz neu_laden</code> bzw. <code>/heilung neu_laden</code></td></tr>
+<tr><td>Styled Chat / Styled Player List</td><td><code>/styledchat reload</code> · <code>/styledplayerlist reload</code></td></tr>
+<tr><td>Mods (<code>.jar</code>) nach <code>mods</code></td><td><strong>Neustart</strong>, wenn niemand online ist</td></tr>
+<tr><td><code>EssentialCommands.properties</code>, <code>server.properties</code></td><td><strong>Neustart</strong></td></tr>
+</tbody></table></div>
+<h2 id="mods-tauschen">Mods tauschen</h2>
+<ol>
+<li>Nitrado: Server <strong>stoppen</strong>, niemand online.</li>
+<li>Die neuen <code>.jar</code>-Dateien in <code>mods</code> ziehen und überschreiben. Nie zwei Versionen derselben Mod nebeneinander.</li>
+<li>Nitrado: Server <strong>starten</strong>. In <code>mods</code> liegen 32 Dateien.</li>
+<li>Kurz prüfen: <code>/teamhilfe</code>, <code>/stats</code>, <code>/trigger hilfe</code>.</li>
+</ol>
+</section>
+
+<section data-page="mods" data-gruppe="Owner" data-titel="Eigene Mods &amp; Werkzeuge">
+<h1>Eigene Mods und Werkzeuge</h1>
+<p>Drei Mods sind extra für den Fischteich geschrieben. Sie laufen nur auf dem Server.</p>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Mod</th><th scope="col">Was sie macht</th></tr></thead><tbody>
+<tr><td><strong>Creeper-Heilung</strong></td><td>Creeper-Löcher wachsen nach 1 Minute wieder zu, Kisten mit Inhalt. Einstellungen: <code>config/fischteich-heilung.json</code></td></tr>
+<tr><td><strong>Fischteich-Schutz</strong></td><td>Spam-Schutz, <code>/durchsage</code>, <code>/teamhilfe</code>. Einstellungen: <code>config/fischteich-schutz.json</code></td></tr>
+<tr><td><strong>Fischteich-Statistik</strong></td><td><code>/stats</code> und <code>/top</code>, liest auch Spieler, die gerade offline sind</td></tr>
+</tbody></table></div>
+<aside class="p-callout" aria-labelledby="t-top"><span class="p-callout__icon" aria-hidden="true">i</span><div class="p-callout__content"><strong id="t-top">/top und Essential Commands</strong><p>Essential Commands hat ein eigenes <code>/top</code>. Damit unseres funktioniert, steht in <code>config/EssentialCommands.properties</code> die Zeile <code>excluded_top_level_commands=[top]</code>.</p></div></aside>
+<h2 id="inventar">Inventar aus dem Backup zurückholen</h2>
+<p>Zum Beispiel nach einem versehentlichen <code>/clear</code>:</p>
+<ol>
+<li>Aus dem Backup die Datei <code>Der Fischteich/players/data/&lt;uuid&gt;.dat</code> des Spielers holen.</li>
+<li><code>python tools/inventar_zurueck.py &lt;Datei&gt; &lt;Spielername&gt;</code> baut <code>build/Fischteich_Inventar.zip</code>.</li>
+<li>Die Zip nach <code>Der Fischteich/datapacks</code> hochladen. Spieler online, Inventar am besten leer, dann <code>/reload</code> und <code>/function fischteich_inventar:zurueck</code>.</li>
+<li>Zip wieder löschen und noch einmal <code>/reload</code>.</li>
+</ol>
+</section>
+
+<section data-page="probleme" data-gruppe="Owner" data-titel="Wenn etwas hakt">
+<h1>Wenn etwas nicht klappt</h1>
+<div class="p-table-wrap docs-table-wrap"><table class="p-table"><thead><tr><th scope="col">Problem</th><th scope="col">Lösung</th></tr></thead><tbody>
+<tr><td>Server startet nicht</td><td><code>logs/latest.log</code> öffnen und die roten Zeilen ansehen. Notfall: zuletzt getauschte Mods wieder aus <code>mods</code> nehmen.</td></tr>
+<tr><td>Absturz mit <code>NoSuchMethodError … permissions</code></td><td>Eine eigene Mod wurde gegen eine zu neue Permissions-API gebaut. Gegen Version 0.7.0 neu bauen.</td></tr>
+<tr><td>Rote Zeilen <code>Couldn't parse data file 'flan:…'</code></td><td>Harmlos: Flan-Einstellungen für Mods, die wir nicht haben</td></tr>
+<tr><td><code>/top</code> teleportiert nach oben</td><td>Das ist das <code>/top</code> von Essential Commands, siehe Eigene Mods &amp; Werkzeuge</td></tr>
+<tr><td>Team-Titel fehlt</td><td><code>lp user NAME info</code>: Hat der Spieler die Rolle?</td></tr>
+<tr><td>Hilfe oder Rangliste fehlt</td><td><code>/datapack list</code>: ist <code>file/Fischteich.zip</code> aktiv? Dann <code>/reload</code>.</td></tr>
+<tr><td>Alles kaputt</td><td>Das Backup von vor dem Hochladen zurückspielen</td></tr>
+</tbody></table></div>
+</section>
