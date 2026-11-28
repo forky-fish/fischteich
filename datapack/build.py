@@ -313,6 +313,8 @@ def build_functions():
           "# Server-Projekte: Schilder aktualisieren, Mitbauern danken",
           f"function {NS}:projekte_update",
           f"execute as @a run function {NS}:unter_setzen",
+          "# Seitenleiste: grosse Zahlen kurz (K, M, G)",
+          f"execute as @a run function {NS}:kurz_alle",
           f"schedule function {NS}:update 100t replace"]
     fn("update", z)
 
@@ -877,6 +879,83 @@ def build_functions():
                 f"function {NS}:zeit_anzeige with storage {NS}:tmp"])
     F["zeit_anzeige"] = ('$scoreboard players display numberformat @s zeit fixed '
                          '{"text":"$(h),$(z) h","color":"yellow"}\n')
+
+    # ---------------- Seitenleiste: grosse Zahlen kurz (950 · 8,21 K · 65,6 K · 187 K · 1,25 M · 2,1 G)
+    # Wie /stats: 3 Stellen, gerundet. Feste Anzeige pro Spieler und Wert; bleibt gespeichert, auch offline.
+    k = f"{NS}:kurz"
+    kurz_objs = [o for o in SEITEN if o not in ("EVENT", "PROJEKT", "zeit")]
+    kurz_objs += ["st_fische", "st_platziert", "ft_event"] + [f"pj{n}" for n in PROJEKTE]
+    kurz_objs = list(dict.fromkeys(kurz_objs))
+    z = []
+    for o in kurz_objs:
+        z.append(f'execute if score @s {o} matches 1000.. run function {NS}:kurz {{o:"{o}"}}')
+        z.append(f"execute if score @s {o} matches ..999 run scoreboard players display numberformat @s {o}")
+    fn("kurz_alle", z)
+    # Admin: alle kurzen Anzahlen entfernen (vor dem Zuruecksetzen auf ein altes Datapack ausfuehren)
+    fn("admin/kurz_aus", [f"scoreboard players display numberformat * {o}" for o in kurz_objs] +
+       ['tellraw @s {"text":"Kurze Zahlen in der Seitenleiste entfernt (bis zum naechsten Update in 5 s).","color":"gray"}'])
+    F["kurz"] = "\n".join([
+        "$scoreboard players operation #v ft_konst = @s $(o)",
+        f'$data modify storage {k} o set value "$(o)"',
+        f'data modify storage {k} sep set value ","', f'data modify storage {k} n set value ""',
+        "# 999,5 K -> 1,00 M (statt 1000 K), 999,5 M -> 1,00 G",
+        "execute if score #v ft_konst matches 999500..999999 run scoreboard players set #v ft_konst 1000000",
+        "execute if score #v ft_konst matches 999500000..999999999 run scoreboard players set #v ft_konst 1000000000",
+        "execute if score #v ft_konst matches ..999999 run scoreboard players set #q ft_konst 10",
+        "execute if score #v ft_konst matches 1000000..999999999 run scoreboard players set #q ft_konst 10000",
+        "execute if score #v ft_konst matches 1000000000.. run scoreboard players set #q ft_konst 10000000",
+        f'execute if score #v ft_konst matches ..999999 run data modify storage {k} suf set value " K"',
+        f'execute if score #v ft_konst matches 1000000..999999999 run data modify storage {k} suf set value " M"',
+        f'execute if score #v ft_konst matches 1000000000.. run data modify storage {k} suf set value " G"',
+        "# #n = Hundertstel der Einheit, gerundet",
+        "scoreboard players operation #n ft_konst = #v ft_konst",
+        "scoreboard players operation #n ft_konst /= #q ft_konst",
+        "scoreboard players operation #r ft_konst = #v ft_konst",
+        "scoreboard players operation #r ft_konst %= #q ft_konst",
+        "scoreboard players operation #r ft_konst += #r ft_konst",
+        "execute if score #r ft_konst >= #q ft_konst run scoreboard players add #n ft_konst 1",
+        "# ab 100: ohne Komma, direkt aus #v gerundet: (#v + 50q) / 100q",
+        "scoreboard players set #50 ft_konst 50", "scoreboard players set #5 ft_konst 5",
+        f"execute if score #n ft_konst matches 10000.. run function {NS}:kurz_0",
+        f"execute if score #n ft_konst matches 10000.. run return run function {NS}:kurz_zeigen with storage {k}",
+        "# 10 bis 99,9: eine Stelle, direkt aus #v gerundet: (#v + 5q) / 10q",
+        f"execute if score #n ft_konst matches 1000.. run function {NS}:kurz_1",
+        f"execute if score #n ft_konst matches 1000.. run return run function {NS}:kurz_zeigen with storage {k}",
+        "# 1 bis 9,99: zwei Stellen",
+        "scoreboard players operation #a ft_konst = #n ft_konst",
+        "scoreboard players operation #a ft_konst /= #100 ft_konst",
+        "scoreboard players operation #b ft_konst = #n ft_konst",
+        "scoreboard players operation #b ft_konst %= #100 ft_konst",
+        f'execute if score #b ft_konst matches ..9 run data modify storage {k} n set value "0"',
+        f"execute store result storage {k} a int 1 run scoreboard players get #a ft_konst",
+        f"execute store result storage {k} b int 1 run scoreboard players get #b ft_konst",
+        f"function {NS}:kurz_zeigen with storage {k}"]) + "\n"
+    fn("kurz_0", ["scoreboard players operation #h ft_konst = #q ft_konst",
+                  "scoreboard players operation #h ft_konst *= #50 ft_konst",
+                  "scoreboard players operation #a ft_konst = #v ft_konst",
+                  "scoreboard players operation #a ft_konst += #h ft_konst",
+                  "scoreboard players operation #h ft_konst = #q ft_konst",
+                  "scoreboard players operation #h ft_konst *= #100 ft_konst",
+                  "scoreboard players operation #a ft_konst /= #h ft_konst",
+                  f'data modify storage {k} sep set value ""', f'data modify storage {k} b set value ""',
+                  f"execute store result storage {k} a int 1 run scoreboard players get #a ft_konst"])
+    fn("kurz_1", ["scoreboard players operation #h ft_konst = #q ft_konst",
+                  "scoreboard players operation #h ft_konst *= #5 ft_konst",
+                  "scoreboard players operation #t ft_konst = #v ft_konst",
+                  "scoreboard players operation #t ft_konst += #h ft_konst",
+                  "scoreboard players operation #h ft_konst = #q ft_konst",
+                  "scoreboard players operation #h ft_konst *= #10 ft_konst",
+                  "scoreboard players operation #t ft_konst /= #h ft_konst",
+                  "# 99,95 rundet auf 100 -> ohne Komma",
+                  f"execute if score #t ft_konst matches 1000.. run return run function {NS}:kurz_0",
+                  "scoreboard players operation #a ft_konst = #t ft_konst",
+                  "scoreboard players operation #a ft_konst /= #10 ft_konst",
+                  "scoreboard players operation #b ft_konst = #t ft_konst",
+                  "scoreboard players operation #b ft_konst %= #10 ft_konst",
+                  f"execute store result storage {k} a int 1 run scoreboard players get #a ft_konst",
+                  f"execute store result storage {k} b int 1 run scoreboard players get #b ft_konst"])
+    F["kurz_zeigen"] = ('$scoreboard players display numberformat @s $(o) fixed '
+                        '{"text":"$(a)$(sep)$(n)$(b)$(suf)","color":"red"}\n')
 
     # ---------------- Bloecke abgebaut: alle 30 s ueber alle Blocksorten summieren
     fn("abbau", [f"execute as @a run function {NS}:abbau_summe",
