@@ -5,6 +5,9 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 ## Unveröffentlicht
 
 ### Für Spieler
+- **Chat-Icons**: `:herz:` ❤, `:stern:` ★, `:fisch:` 🐟, `:krone:` 👑, `:ja:` ✔ … überall im Satz, `:` + Tab zeigt alle (Styled Chat, nichts herunterzuladen)
+- **Seitenleiste**: große Zahlen kurz wie bei `/stats` (65,6 K · 1,25 M), für alle Einträge – auch für Spieler, die gerade offline sind
+- **Amboss**: Umbenennen kostet keine Level mehr – auch nicht, wenn man dabei repariert (dann zahlt man nur das Reparieren)
 - **Sprache automatisch**: wer Minecraft nicht auf Deutsch spielt, bekommt beim ersten Beitreten einmal Englisch (danach zählt nur `/trigger sprache`)
 - `/trigger stats` zeigt zusätzlich „Deine ganze Statistik: /stats“; kein doppeltes „ist jetzt AFK“ mehr beim Umschalten im AFK
 - **Server-Projekte** (z. B. Hauptplatz, Brücke): Leiste oben auf der Baufläche mit Status und Fortschritt,

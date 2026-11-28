@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "fischteich_spass",
+	"version": "${version}",
+	"name": "Fischteich-Spass",
+	"description": "Streiche (/streich) und Spuk (/spuk) fuer Admins: Steuerung rueckwaerts, Kamera, Hotbar-Chaos, Herobrine, leuchtende Augen, Schritte. Alles nur fuer den betroffenen Spieler sichtbar, nichts geht kaputt. Nur auf dem Server noetig.",
+	"authors": ["forky-fish"],
+	"contact": {
+		"sources": "https://github.com/forky-fish/fischteich"
+	},
+	"license": "MIT",
+	"environment": "server",
+	"entrypoints": {
+		"main": ["de.fischteich.spass.Spass"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-permissions-api-v0": "*"
+	}
+}

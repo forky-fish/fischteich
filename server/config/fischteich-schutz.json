@@ -19,5 +19,6 @@
     "statistik"
   ],
   "verstoesseBisStumm": 5,
-  "stummSekunden": 60
+  "stummSekunden": 60,
+  "ambossUmbenennenGratis": true
 }

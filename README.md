@@ -34,7 +34,7 @@ Alle eigenen Befehle gibt es auf Deutsch und Englisch:
 | [`handbuch/`](handbuch/) | **Texte des Handbuchs** – hier kann jeder mitschreiben ([Anleitung](handbuch/LIESMICH.md)) |
 | [`datapack/`](datapack/) | Erzeugt das Datapack `Fischteich.zip` |
 | [`server/`](server/) | Mod-Liste (`mods.json`), Mod-Einstellungen, Server-Icon, Begrüßungstext |
-| [`mods/`](mods/) | Eigene Fabric-Mods: [`creeper-heilung`](mods/creeper-heilung/), [`fischteich-schutz`](mods/fischteich-schutz/) (Spam), [`fischteich-statistik`](mods/fischteich-statistik/) (`/stats`, `/top`) |
+| [`mods/`](mods/) | Eigene Fabric-Mods: [`creeper-heilung`](mods/creeper-heilung/), [`fischteich-schutz`](mods/fischteich-schutz/) (Spam), [`fischteich-statistik`](mods/fischteich-statistik/) (`/stats`, `/top`, kurze Zahlen in der Seitenleiste), [`fischteich-spass`](mods/fischteich-spass/) (`/streich`, `/spuk` für Admins) |
 | [`tools/`](tools/) | Mods laden, alte Statistiken importieren, Server-Icon zeichnen |
 | [`docs/`](docs/) | Gesamtanleitung für Admins ([HTML](docs/ANLEITUNG.html)) |
 

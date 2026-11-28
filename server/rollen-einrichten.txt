@@ -23,6 +23,7 @@ lp group moderator permission set fischteich.schutz true
 lp group moderator permission set fischteich.schutz.ausgenommen true
 lp group moderator permission set fischteich.heilung true
 lp group admin permission set fischteich.durchsage true
+lp group admin permission set fischteich.spass true
 lp group admin permission set minecraft.command.ban true
 lp group admin permission set minecraft.command.ban-ip true
 lp group admin permission set minecraft.command.pardon true
