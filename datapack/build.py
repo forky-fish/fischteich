@@ -538,7 +538,13 @@ def build_functions():
     fn("sprache", z)
 
     # ---------------- Seitenleiste pro Spieler
-    z = ["execute if entity @s[team=st_aus] run tag @s add st_war_aus",
+    # /trigger stats schaltet nur die Rangliste rechts um; viele meinen eigentlich /stats -> Hinweis zum Anklicken
+    statistik_hinweis = say(["", {"text": "Deine ganze Statistik mit Platz: ", "color": "dark_gray"}, cmd("/stats", "/stats")],
+                            ["", {"text": "All your stats with rank: ", "color": "dark_gray"}, cmd("/stats", "/stats")])
+    # Wer gerade AFK ist (Team ft_afk), bleibt im AFK-Team; gemerkt wird die Wahl im Tag ft_afk_aus
+    # (afk_aus setzt danach das richtige Team). Sonst gaebe es kurz danach ein zweites "ist jetzt AFK".
+    z = ["execute if entity @s[team=ft_afk] run return run function fischteich:statistik_umschalten_afk",
+         "execute if entity @s[team=st_aus] run tag @s add st_war_aus",
          "execute if entity @s[tag=st_war_aus] run team leave @s",
          "execute unless entity @s[tag=st_war_aus] run team join st_aus @s"]
     z += [f"execute if entity @s[tag=st_war_aus] run {l}" for l in say(
@@ -547,7 +553,20 @@ def build_functions():
         {"text": "Statistik ausgeblendet - mit /trigger statistik wieder an", "color": "gray"},
         {"text": "Sidebar hidden - /trigger stats to show it again", "color": "gray"})]
     z.append("tag @s remove st_war_aus")
+    z += statistik_hinweis
     fn("statistik_umschalten", z)
+    z = ["execute if entity @s[tag=ft_afk_aus] run tag @s add st_war_aus",
+         "execute if entity @s[tag=st_war_aus] run tag @s remove ft_afk_aus",
+         "execute unless entity @s[tag=st_war_aus] run tag @s add ft_afk_aus"]
+    z += [f"execute if entity @s[tag=st_war_aus] run {l}" for l in say(
+        {"text": "Statistik eingeblendet (sobald du dich bewegst)", "color": "green"},
+        {"text": "Sidebar shown (as soon as you move)", "color": "green"})]
+    z += [f"execute unless entity @s[tag=st_war_aus] run {l}" for l in say(
+        {"text": "Statistik ausgeblendet - mit /trigger statistik wieder an", "color": "gray"},
+        {"text": "Sidebar hidden - /trigger stats to show it again", "color": "gray"})]
+    z.append("tag @s remove st_war_aus")
+    z += statistik_hinweis
+    fn("statistik_umschalten_afk", z)
 
     # ---------------- Spawn
     z = [f"execute if score @s ft_cd matches 1.. run {l}" for l in say(

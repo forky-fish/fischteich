@@ -5,6 +5,8 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 ## Unveröffentlicht
 
 ### Für Spieler
+- **Sprache automatisch**: wer Minecraft nicht auf Deutsch spielt, bekommt beim ersten Beitreten einmal Englisch (danach zählt nur `/trigger sprache`)
+- `/trigger stats` zeigt zusätzlich „Deine ganze Statistik: /stats“; kein doppeltes „ist jetzt AFK“ mehr beim Umschalten im AFK
 - **Server-Projekte** (z. B. Hauptplatz, Brücke): Leiste oben auf der Baufläche mit Status und Fortschritt,
   schwebendes Schild, `/trigger projekte` / `projects` (Stand, eigene Blöcke, hinbringen), Bauliste in der Seitenleiste,
   Einweihung mit Countdown, Feuerwerk und Dank an alle Mitbauer

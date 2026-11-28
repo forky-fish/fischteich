@@ -1,7 +1,7 @@
 # Fischteich-Schutz
 
 Eigene Fabric-Mod für den Fischteich (Minecraft 26.3). **Nur auf dem Server nötig**, Spieler brauchen nichts.
-Sie enthält drei Dinge: den **Spam-Schutz**, die **Durchsage** und die **Team-Hilfe**.
+Sie enthält vier Dinge: den **Spam-Schutz**, die **Durchsage**, die **Team-Hilfe** und die **automatische Sprachwahl**.
 Alle Meldungen gibt es auf Deutsch und Englisch – sie folgen der Sprache aus `/trigger sprache` / `language`.
 
 ## Spam-Schutz
@@ -33,6 +33,11 @@ Ohne LuckPerms gilt statt des Rechts die Operator-Stufe 2.
 - `/teamhilfe rollen` (`/teamhelp roles`) – alle Rollen genau erklärt und wie man sie vergibt
 
 Die Texte stehen in `Teamhilfe.java` (eine `Zeile` = Recht, Operator-Stufe, Befehl + Erklärung auf Deutsch und Englisch).
+
+## Automatische Sprachwahl
+Beim ersten Beitreten liest die Mod die Sprache aus dem Minecraft des Spielers. Ist sie nicht Deutsch, setzt sie die
+Datapack-Sprache (`ft_lang`) einmal auf Englisch und zeigt einen `[Deutsch]`-Knopf. Merker: Tag `ft_lang_auto`.
+Danach entscheidet nur noch `/trigger sprache` / `language`. Von Englisch auf Deutsch wird nie automatisch umgestellt.
 
 ## Durchsage
 Farben mit `&`-Codes: `&a` grün, `&6` gold, `&c` rot, `&b` hellblau, `&e` gelb, `&l` fett, `&o` kursiv, `&r` normal.
