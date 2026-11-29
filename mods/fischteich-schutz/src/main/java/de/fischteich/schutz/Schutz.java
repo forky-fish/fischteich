@@ -33,12 +33,12 @@ public class Schutz implements ModInitializer {
 				Commands.literal(wort)
 						.requires(Permissions.require("fischteich.schutz", 2))
 						.executes(ctx -> {
-							ctx.getSource().sendSuccess(() -> Component.literal(stand()), false);
+							ctx.getSource().sendSuccess(() -> Component.literal(stand(ctx.getSource())), false);
 							return 1;
 						})
 						.then(Commands.literal(wort.equals("schutz") ? "neu_laden" : "reload").executes(ctx -> {
 							Waechter.einstellungen = Einstellungen.laden();
-							ctx.getSource().sendSuccess(() -> Component.literal("Einstellungen neu geladen. " + stand()), true);
+							ctx.getSource().sendSuccess(() -> Component.literal(Sprache.t(ctx.getSource(), "Einstellungen neu geladen. ", "Settings reloaded. ") + stand(ctx.getSource())), true);
 							return 1;
 						}))
 						.then(Commands.literal(wort.equals("schutz") ? "stumm" : "mute").then(Commands.argument("spieler", EntityArgument.player())
@@ -62,10 +62,14 @@ public class Schutz implements ModInitializer {
 		return 1;
 	}
 
-	private static String stand() {
+	private static String stand(net.minecraft.commands.CommandSourceStack q) {
 		Einstellungen e = Waechter.einstellungen;
-		return "Fischteich-Schutz " + (e.aktiv ? "an" : "aus") + " · Chat " + e.chatMax + "/" + e.chatSekunden + " s · Befehle "
-				+ e.befehleMax + "/" + e.befehleSekunden + " s · stumm nach " + e.verstoesseBisStumm + " Verstößen für "
-				+ e.stummSekunden + " s" + (e.opsAusgenommen ? " · Ops ausgenommen" : "");
+		return Sprache.t(q,
+				"Fischteich-Schutz " + (e.aktiv ? "an" : "aus") + " · Chat " + e.chatMax + "/" + e.chatSekunden + " s · Befehle "
+						+ e.befehleMax + "/" + e.befehleSekunden + " s · stumm nach " + e.verstoesseBisStumm + " Verstößen für "
+						+ e.stummSekunden + " s" + (e.opsAusgenommen ? " · Ops ausgenommen" : ""),
+				"Fishpond protection " + (e.aktiv ? "on" : "off") + " · chat " + e.chatMax + "/" + e.chatSekunden + " s · commands "
+						+ e.befehleMax + "/" + e.befehleSekunden + " s · muted after " + e.verstoesseBisStumm + " violations for "
+						+ e.stummSekunden + " s" + (e.opsAusgenommen ? " · ops exempt" : ""));
 	}
 }

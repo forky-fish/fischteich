@@ -43,35 +43,47 @@ final class Spuk {
 	private Spuk() {}
 
 	enum Art {
-		HEROBRINE("herobrine", "steht weit weg am Rand des Blickfelds - schaut man hin oder kommt naeher, ist er weg"),
-		AUGEN("augen", "zwei leuchtende Augen in der Naehe, die zurueckstarren und dann verschwinden"),
-		SCHRITTE("schritte", "Schritte hinter dem Spieler, die naeher kommen"),
-		FLUESTERN("fluestern", "Hoehlen-Gerausch und kurz Dunkelheit"),
-		NACHT("nacht", "alles gemischt, in Abstaenden");
+		HEROBRINE("herobrine", "steht weit weg am Rand des Blickfelds – schaut man hin oder kommt näher, ist er weg",
+				"herobrine", "stands far away at the edge of view – look at him or come closer and he is gone"),
+		AUGEN("augen", "zwei leuchtende Augen in der Nähe, die zurückstarren und dann verschwinden",
+				"eyes", "two glowing eyes nearby that stare back and then vanish"),
+		SCHRITTE("schritte", "Schritte hinter dem Spieler, die näher kommen", "steps", "footsteps behind the player, coming closer"),
+		FLUESTERN("fluestern", "Höhlengeräusch und kurz Dunkelheit", "whisper", "cave sound and a moment of darkness"),
+		NACHT("nacht", "alles gemischt, in Abständen", "night", "everything mixed, now and then");
 
 		final String name;
 		final String text;
+		final String nameEn;
+		final String textEn;
 
-		Art(String name, String text) {
+		Art(String name, String text, String nameEn, String textEn) {
 			this.name = name;
 			this.text = text;
+			this.nameEn = nameEn;
+			this.textEn = textEn;
+		}
+
+		String name(boolean en) {
+			return en ? nameEn : name;
+		}
+
+		String text(boolean en) {
+			return en ? textEn : text;
 		}
 
 		static Art finden(String n) {
-			for (Art a : values()) if (a.name.equals(n) || a.name().equalsIgnoreCase(n)) return a;
+			for (Art a : values()) if (a.name.equals(n) || a.nameEn.equals(n) || a.name().equalsIgnoreCase(n)) return a;
 			return switch (n) {
-				case "eyes" -> AUGEN;
-				case "steps", "footsteps" -> SCHRITTE;
-				case "whisper" -> FLUESTERN;
-				case "night", "all" -> NACHT;
+				case "footsteps" -> SCHRITTE;
+				case "all" -> NACHT;
 				default -> null;
 			};
 		}
 	}
 
-	static List<String> namen() {
+	static List<String> namen(boolean en) {
 		List<String> l = new ArrayList<>();
-		for (Art a : Art.values()) l.add(a.name);
+		for (Art a : Art.values()) l.add(a.name(en));
 		return l;
 	}
 

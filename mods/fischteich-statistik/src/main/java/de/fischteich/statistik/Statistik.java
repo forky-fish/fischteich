@@ -110,7 +110,7 @@ public class Statistik implements ModInitializer {
 		boolean en = englisch(q);
 		if (name == null) {
 			if (!(q.getEntity() instanceof ServerPlayer p)) {
-				q.sendFailure(Component.literal("/stats <Spieler>"));
+				q.sendFailure(Component.literal(en ? "/stats <player>" : "/stats <Spieler>"));
 				return 0;
 			}
 			name = p.getScoreboardName();

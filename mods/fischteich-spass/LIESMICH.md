@@ -3,8 +3,10 @@
 Eigene Fabric-Mod (Minecraft 26.3), **nur auf dem Server nötig** – Spieler laden nichts herunter.
 Streiche und Grusel für **Admin und Owner** (Recht `fischteich.spass`, ohne LuckPerms: Operator-Stufe 3).
 Geht auch auf sich selbst (`@s`). Nichts davon verändert die Welt oder macht Schaden.
+Alle Meldungen auf Deutsch und Englisch (englisch bei `/prank`/`/haunt` oder wenn der Spieler Englisch gewählt hat).
+Englische Namen: backwards, camera, hotbar, hands, moon, tiny, drunk · herobrine, eyes, steps, whisper, night · stop.
 
-## `/streich <Spieler> <Effekt> [Sekunden]` · `/prank`
+## `/streich <Spieler> <Effekt> [Sekunden]` · englisch `/prank <player> <effect> [seconds]`
 Standard 20 s, höchstens 300 s. `/streich <Spieler> stopp` beendet alles sofort.
 
 | Effekt | Was passiert | Wie (ohne Client-Mod) |
@@ -20,7 +22,7 @@ Standard 20 s, höchstens 300 s. `/streich <Spieler> stopp` beendet alles sofort
 Linke/rechte Maustaste vertauschen geht serverseitig nicht (dafür bräuchte es eine Client-Mod).
 Alle Werte sind „vorübergehend“ (nicht gespeichert): Abmelden oder Neustart setzt alles zurück.
 
-## `/spuk <Spieler> <Art> [Sekunden]` · `/haunt`
+## `/spuk <Spieler> <Art> [Sekunden]` · englisch `/haunt <player> <kind> [seconds]`
 Standard 60 s, höchstens 30 min. Nur der Spieler selbst sieht und hört es – die Figuren werden **nur an ihn
 geschickt**, stehen nicht in der Welt, haben keine Hitbox. `/spuk <Spieler> stopp` beendet.
 

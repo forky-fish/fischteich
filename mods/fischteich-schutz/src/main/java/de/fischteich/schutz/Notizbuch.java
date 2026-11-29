@@ -44,12 +44,15 @@ public final class Notizbuch {
 	private static final String VERSION = "fischteich_notizbuch_v";
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 	private static final DateTimeFormatter ZEIT = DateTimeFormatter.ofPattern("dd.MM. HH:mm");
+	/** Schreibt ein anderer innerhalb dieser Zeit, gibt es einen Hinweis (moeglicherweise ueberschrieben). */
+	private static final long KONFLIKT_MS = 5 * 60 * 1000;
 
 	/** Gespeicherter Stand. */
 	static final class Stand {
 		int version = 0;
 		List<String> seiten = new ArrayList<>();
 		String zuletzt = "";
+		long zeitMs = 0;
 		List<Fassung> verlauf = new ArrayList<>();
 	}
 
@@ -127,17 +130,26 @@ public final class Notizbuch {
 			return;
 		}
 		String name = p.getName().getString();
-		boolean zwischendurch = alteVersion != stand.version && !stand.zuletzt.isEmpty() && !stand.zuletzt.equals(name);
-		if (zwischendurch) {
+		// Ob jemand das Buch schon offen hatte, als ein anderer gespeichert hat, sieht der Server nicht (Oeffnen passiert
+		// nur im Client). Darum: hat in den letzten Minuten ein ANDERER geschrieben, immer warnen - sein Stand bleibt im Verlauf.
+		boolean andererKuerzlich = !stand.zuletzt.isEmpty() && !stand.zuletzt.equals(name)
+				&& (alteVersion != stand.version || System.currentTimeMillis() - stand.zeitMs < KONFLIKT_MS);
+		if (andererKuerzlich) {
 			p.sendSystemMessage(Component.literal(Sprache.t(p,
-					"Achtung: " + stand.zuletzt + " hat zwischendurch auch ins Notizbuch geschrieben. Dein Text gilt jetzt, "
-							+ "der Stand davor ist aufgehoben (Team: /notizbuch verlauf).",
-					"Note: " + stand.zuletzt + " also wrote in the notebook meanwhile. Your text counts now, "
-							+ "the previous state is kept (team: /notebook history).")).withStyle(ChatFormatting.YELLOW));
+					"Achtung: " + stand.zuletzt + " hat gerade auch ins Notizbuch geschrieben. Dein Text gilt jetzt. "
+							+ "Fehlt etwas von " + stand.zuletzt + ", kann das Team den Stand davor zurückholen (/notizbuch verlauf).",
+					"Note: " + stand.zuletzt + " also wrote in the notebook just now. Your text counts now. "
+							+ "If something from " + stand.zuletzt + " is missing, the team can bring back the previous state (/notebook history)."))
+					.withStyle(ChatFormatting.YELLOW));
+			ServerPlayer anderer = p.level().getServer().getPlayerList().getPlayerByName(stand.zuletzt);
+			if (anderer != null) anderer.sendSystemMessage(Component.literal(Sprache.t(anderer,
+					name + " hat das Notizbuch gleich nach dir geändert – schau nach, ob dein Text noch drin ist.",
+					name + " changed the notebook right after you – check that your text is still in it.")).withStyle(ChatFormatting.YELLOW));
 		}
 		merken(stand.zuletzt.isEmpty() ? "?" : stand.zuletzt);
 		stand.seiten = neu;
 		stand.zuletzt = name;
+		stand.zeitMs = System.currentTimeMillis();
 		stand.version++;
 		speichern();
 		setzen(stack);

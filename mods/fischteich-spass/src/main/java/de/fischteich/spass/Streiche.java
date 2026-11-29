@@ -33,20 +33,35 @@ final class Streiche {
 	private Streiche() {}
 
 	enum Effekt {
-		RUECKWAERTS("rueckwaerts", "W/S und A/D vertauscht (der Server schiebt in die Gegenrichtung)"),
-		KAMERA("kamera", "Blick dreht und wackelt"),
-		HOTBAR("hotbar", "Hotbar-Slot springt wild hin und her"),
-		HAENDE("haende", "Haende kaputt: nichts abbauen, nichts benutzen, nichts anklicken"),
-		MOND("mond", "Mondschwerkraft: hohe, langsame Spruenge, kein Fallschaden"),
-		WINZIG("winzig", "Spieler wird winzig"),
-		BETRUNKEN("betrunken", "Uebelkeit und leichtes Torkeln");
+		RUECKWAERTS("rueckwaerts", "W/S und A/D vertauscht (der Server schiebt in die Gegenrichtung)",
+				"backwards", "W/S and A/D swapped (the server pushes the other way)"),
+		KAMERA("kamera", "Blick dreht und wackelt", "camera", "view turns and shakes"),
+		HOTBAR("hotbar", "Hotbar-Slot springt wild hin und her", "hotbar", "hotbar slot jumps around wildly"),
+		HAENDE("haende", "Hände kaputt: nichts abbauen, nichts benutzen, nichts anklicken",
+				"hands", "broken hands: no mining, no using, no clicking"),
+		MOND("mond", "Mondschwerkraft: hohe, langsame Sprünge, kein Fallschaden",
+				"moon", "moon gravity: high, slow jumps, no fall damage"),
+		WINZIG("winzig", "Spieler wird winzig", "tiny", "player becomes tiny"),
+		BETRUNKEN("betrunken", "Übelkeit und leichtes Torkeln", "drunk", "nausea and a little staggering");
 
 		final String name;
 		final String text;
+		final String nameEn;
+		final String textEn;
 
-		Effekt(String name, String text) {
+		Effekt(String name, String text, String nameEn, String textEn) {
 			this.name = name;
 			this.text = text;
+			this.nameEn = nameEn;
+			this.textEn = textEn;
+		}
+
+		String name(boolean en) {
+			return en ? nameEn : name;
+		}
+
+		String text(boolean en) {
+			return en ? textEn : text;
 		}
 
 		Identifier id() {
@@ -54,22 +69,14 @@ final class Streiche {
 		}
 
 		static Effekt finden(String n) {
-			for (Effekt e : values()) if (e.name.equals(n) || e.name().equalsIgnoreCase(n)) return e;
-			return switch (n) {
-				case "backwards", "reverse" -> RUECKWAERTS;
-				case "camera" -> KAMERA;
-				case "hands" -> HAENDE;
-				case "moon" -> MOND;
-				case "tiny" -> WINZIG;
-				case "drunk" -> BETRUNKEN;
-				default -> null;
-			};
+			for (Effekt e : values()) if (e.name.equals(n) || e.nameEn.equals(n) || e.name().equalsIgnoreCase(n)) return e;
+			return n.equals("reverse") ? RUECKWAERTS : null;
 		}
 	}
 
-	static List<String> namen() {
+	static List<String> namen(boolean en) {
 		List<String> l = new ArrayList<>();
-		for (Effekt e : Effekt.values()) l.add(e.name);
+		for (Effekt e : Effekt.values()) l.add(e.name(en));
 		return l;
 	}
 

@@ -15,6 +15,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import handbuch  # noqa: E402  (liest den Ordner handbuch/)
+import sprachpruefung  # noqa: E402  (Deutsch + Englisch pruefen)
 
 FORMAT = 121
 NS = "fischteich"
@@ -1497,6 +1498,9 @@ def main():
             "criteria": {"block": {"trigger": "minecraft:placed_block"}},
             "rewards": {"function": f"{NS}:platziert"}}, indent=2),
     }
+    for name in F:
+        F[name] = sprachpruefung.uebersetzen(F[name])
+    sprachfehler = sprachpruefung.pruefen(F)
     for name, text in F.items():
         files[f"data/{NS}/function/{name}.mcfunction"] = text
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -1505,8 +1509,13 @@ def main():
             z.writestr(path, text.encode("utf-8"))
     for w in BUCH_WARNUNGEN:
         print("WARNUNG Handbuch:", w)
+    for name, nr, zeile in sprachfehler:
+        print(f"WARNUNG Sprache: {name}.mcfunction Zeile {nr} nur in einer Sprache: {zeile}")
     if BUCH_WARNUNGEN and "--streng" in sys.argv:
         raise SystemExit("Abbruch: Handbuch-Seiten zu lang (siehe Warnungen oben)")
+    if sprachfehler and "--streng" in sys.argv:
+        raise SystemExit("Abbruch: Texte nur in einer Sprache (siehe Warnungen oben) - Englisch in say() oder "
+                         "datapack/sprachpruefung.py UEBERSETZUNG eintragen")
     print(f"fertig: {OUT} (Version {VERSION}, {len(F)} Funktionen, Buecher: {sorted(BUECHER)})")
 
 
