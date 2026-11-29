@@ -1,0 +1,38 @@
+# Notizbuch
+Ein Buch für *alle*: was du hineinschreibst, sehen alle anderen.
+
+[/trigger notizbuch|Notizbuch holen]
+
+Schreiben, *Fertig* drücken, nach 1 s haben alle den Text.
+
+Signieren geht nicht.
+---
+# Chat-Icons
+Mit Doppelpunkten, irgendwo im Satz:
+
+*:herz:* wird ❤
+*:stern:* wird ★
+*:fisch:* wird 🐟
+
+[/trigger icons|Alle Icons zeigen]
+---
+# Chat kopieren
+Klick auf eine Nachricht = Text ist kopiert.
+
+Dann mit *STRG+V* einfügen, z. B. Koordinaten.
+---
+# Amboss
+*Umbenennen* kostet keine Level mehr.
+
+Beim Reparieren zahlst du nur das Reparieren.
+
+# Bett
+Die Nacht ist vorbei, wenn *20 %* der Spieler schlafen.
+---
+# Seitenleiste
+Große Zahlen sind kurz:
+
+*65,6 K* = 65.600
+*1,25 M* = 1,25 Mio.
+
+Das gilt auch für Spieler, die gerade nicht online sind.

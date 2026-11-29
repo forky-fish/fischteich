@@ -4,9 +4,31 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 
 ## Unveröffentlicht
 
+## [1.2] – unveröffentlicht
+
 ### Für Spieler
-- **Chat-Icons**: `:herz:` ❤, `:stern:` ★, `:fisch:` 🐟, `:krone:` 👑, `:ja:` ✔ … überall im Satz, `:` + Tab zeigt alle (Styled Chat, nichts herunterzuladen)
-- **Seitenleiste**: große Zahlen kurz wie bei `/stats` (65,6 K · 1,25 M), für alle Einträge – auch für Spieler, die gerade offline sind
+- **Gemeinsames Notizbuch**: `/trigger notizbuch` / `notebook` – ein Buch für alle, was einer hineinschreibt, haben nach ca. 1 s alle
+  (auch in der Endertruhe); nicht signierbar; schreiben zwei gleichzeitig, bekommen beide einen Hinweis
+- **Chat kopieren**: Klick auf eine Chat-Nachricht kopiert ihren Text (z. B. Koordinaten)
+- **Chat-Icons**: `:herz:` ❤, `:stern:` ★, `:fisch:` 🐟, `:krone:` 👑, `:ja:` ✔ … überall im Satz; `/trigger icons` zeigt alle zum Anklicken
+- **Seitenleiste**: kurze Zahlen jetzt auch für Spieler, die gerade offline sind
+- Handbuch 1.2 mit Seiten „Neu in 1.2“ (Notizbuch, Icons, Kopieren, Amboss, Bett, Seitenleiste) – kommt beim nächsten Beitreten automatisch
+- Hilfe-Seite 3 heißt jetzt „Neu in 1.2“
+- Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler
+- Alles auf Deutsch und Englisch, auch die Admin-Meldungen (Projekte, Spawn, Seitenleiste, Spam-Schutz-Stand)
+
+### Server
+- **`/streich`** (`/prank`) und **`/spuk`** (`/haunt`) für Admin und Owner (eigene Mod fischteich-spass, Recht `fischteich.spass`):
+  Steuerung vertauscht, Kamera, Hotbar, Hände, Mond, winzig, betrunken · Herobrine, Augen, Schritte, Flüstern – nur für den Betroffenen, ohne Schaden
+- `/notizbuch verlauf` / `zurueck <Nr>` (Team ab Mod, Recht `fischteich.notizbuch`): die letzten 30 Fassungen des Notizbuchs
+- `/teamhilfe` zeigt `/streich`, `/spuk` und `/notizbuch`
+- **Automatischer Testlauf** `tests/testlauf.py` (Deutsch + Englisch, Grenzfälle) – vor jedem Upload
+- `datapack/build.py --streng` bricht ab, wenn ein Text nur in einer Sprache da ist
+
+## [1.1] – 2026-11-27 (Nachträge bis 28.11.)
+
+### Für Spieler
+- **Seitenleiste**: große Zahlen kurz wie bei `/stats` (65,6 K · 1,25 M)
 - **Amboss**: Umbenennen kostet keine Level mehr – auch nicht, wenn man dabei repariert (dann zahlt man nur das Reparieren)
 - **Sprache automatisch**: wer Minecraft nicht auf Deutsch spielt, bekommt beim ersten Beitreten einmal Englisch (danach zählt nur `/trigger sprache`)
 - `/trigger stats` zeigt zusätzlich „Deine ganze Statistik: /stats“; kein doppeltes „ist jetzt AFK“ mehr beim Umschalten im AFK

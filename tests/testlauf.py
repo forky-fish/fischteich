@@ -156,7 +156,7 @@ def pruefe_fall(fall, zeilen):
 
 # Sprache jeder Nachricht an die Testspieler
 DEUTSCH = re.compile(r"[äöüÄÖÜß]|\b(und|der|die|das|nicht|ist|dein|deine|deinen|für|mit|oder|jetzt|noch|schon|Spieler|"
-                     r"Sekunden|wurde|hier|alle|Seite|zum|zur|kein|keine|hat|wer|was|wie|heute|auch|nur|ein|eine|zu|im|"
+                     r"Sekunden|wurde|hier|alle|Seite|zum|zur|kein|keine|hat|wer|wie|heute|auch|nur|ein|eine|zu|im|"
                      r"auf|von|bei|sich|sind|kann|darf|nach|wieder|aus|ein|du|dich|dir|euch|bitte|danke)\b")
 ENGLISCH = re.compile(r"\b(the|and|your|you|is|not|with|player|players|seconds|now|already|here|page|were|all)\b")
 SONDE = re.compile(r"SONDE system an (\w+): (.*)$")

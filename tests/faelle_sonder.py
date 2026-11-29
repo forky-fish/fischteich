@@ -81,3 +81,23 @@ FAELLE = [
     Fall("reload_im_betrieb", ["reload", "SLEEP6", "execute as FtTestEn run trigger help", "execute as Testi run trigger hilfe"],
          ja=[an("FtTestEn", "The Fishpond · Help"), an("Testi", "Der Fischteich · Hilfe")], warten=2),
 ]
+
+# ---------------- Versionswechsel 1.1 -> 1.2 (Spieler hatte das Buch 1.1)
+FAELLE += [
+    Fall("version_update_buch", ["clear Testi", "clear FtTestEn",
+                                 "scoreboard players set Testi ft_buchv 101", "scoreboard players set FtTestEn ft_buchv 101",
+                                 "scoreboard players set Testi ft_join 1", "scoreboard players set FtTestEn ft_join 1", "SLEEP2",
+                                 "data get entity Testi Inventory[0].components.\"minecraft:written_book_content\".pages",
+                                 "data get entity FtTestEn Inventory[0].components.\"minecraft:written_book_content\".pages",
+                                 "scoreboard players get Testi ft_buchv"],
+         ja=[an("Testi", r"Neue Server-Version 1\.2"), an("FtTestEn", r"New server version 1\.2"),
+             r"Testi has the following entity data: .*Neu in 1\.1.*Neu in 1\.2.*Notizbuch",
+             r"FtTestEn has the following entity data: .*New in 1\.1.*New in 1\.2.*Notebook",
+             r"Testi has 102 \[ft_buchv\]"]),
+    Fall("version_kein_zweites_buch", ["clear Testi", "scoreboard players set Testi ft_join 1", "SLEEP2",
+                                       "execute if items entity Testi container.* minecraft:written_book run say ZWEITES_BUCH"],
+         nein=[r"ZWEITES_BUCH", an("Testi", "Neue Server-Version")]),
+    Fall("hilfe_neu_in_12", ["execute as Testi run trigger hilfe set 3", "execute as FtTestEn run trigger help set 3"],
+         ja=[an("Testi", r"Neu in 1\.2"), an("FtTestEn", r"New in 1\.2"), an("Testi", "/trigger notizbuch"),
+             an("FtTestEn", "Copy chat"), an("Testi", r"Was in 1\.1 neu war")]),
+]

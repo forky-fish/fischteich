@@ -28,7 +28,7 @@ VERSION = f"{VERSION_MAJOR}.{VERSION_MINOR}"
 # Ausgabe des Handbuchs innerhalb einer Version: hochzaehlen, wenn sich Handbuch-Texte aendern,
 # ohne dass es eine neue Version gibt. Wer eine aeltere Ausgabe hat, bekommt beim Beitreten die neue.
 # Bei einer neuen Version wieder auf 1 setzen.
-BUCH_AUSGABE = 3
+BUCH_AUSGABE = 1
 BUCH_WARNUNGEN = []
 BUECHER = handbuch.buecher(BUCH_WARNUNGEN)
 
@@ -425,29 +425,21 @@ def build_functions():
               "All commands also work in German: hilfe, statistik, angeln, buch, projekte, unterm_namen, sprache, notizbuch", False),
     ]
     neu = [
-        zeile("Projekte", "große Bauten (z. B. Hauptplatz) bauen wir zusammen. Auf der Baufläche zeigt oben eine Leiste "
-              "Name, Status und Fortschritt.", "we build big things together (e.g. the main square). On the build site "
-              "a bar at the top shows name, status and progress.", False, befehl_en="Projects"),
-        zeile("", "Jeder Block, den du dort setzt, zählt für die Bauliste rechts. Zur Einweihung: Countdown, Feuerwerk "
-              "und Dank an alle Mitbauer.", "Every block you place there counts for the builder list on the right. "
-              "The opening has a countdown, fireworks and thanks to every builder.", False),
-        zeile("/trigger projekte", "alle Projekte: Stand, deine Blöcke, hinbringen",
-              "all projects: status, your blocks, teleport", befehl_en="/trigger projects"),
-        zeile("/stats", "jede Zahl anklicken = Rangliste dazu · 8,21 K = 8.210 · 1,25 M = 1,25 Mio. (genaue Zahl beim Draufzeigen)",
-              "click any number = its ranking · 8.21 K = 8,210 · 1.25 M = 1.25 million (exact number on hover)"),
-        zeile("/top", "Farben: dunkelgrün = Platz 1, hellgrün = Platz 2, orange/rot = ganz hinten (bei Toden umgekehrt)",
-              "colors: dark green = 1st, light green = 2nd, orange/red = last places (the other way round for deaths)"),
-        zeile("/trigger unterm_namen", "Tode, Kills, Spielzeit, Abgebaut, Diamanten, km, Fische … – alle sehen es",
-              "deaths, kills, playtime, mined, diamonds, km, fish … – everyone sees it", befehl_en="/trigger belowname"),
-        zeile("Creeper", "keine Items fliegen herum: nach 1 Minute wächst das Loch Block für Block wieder zu, "
-              "Kisten mit Inhalt. Was du vorher hineinbaust, bleibt stehen.",
-              "no items fly around: after 1 minute the hole grows back block by block, chests with their content. "
-              "Anything you build into it first stays.", False),
-        zeile("Rezeptbuch", "nicht im Sekundentakt durchklicken – wird gebremst, damit der Server flüssig bleibt",
-              "don't click through it every second – it is slowed down to keep the server smooth", False,
-              befehl_en="Recipe book"),
-        zeile("", "Sitzen, Leiter, Laub: siehe Seite 2 · Spam-Regeln und Team: Seite 4",
-              "Sitting, ladders, leaves: see page 2 · spam rules and team: page 4", False),
+        zeile("/trigger notizbuch", "das gemeinsame Notizbuch: was du hineinschreibst, sehen alle (nach ca. 1 s, auch in der "
+              "Endertruhe). Signieren geht nicht.", "the shared notebook: whatever you write, everyone sees it (after about 1 s, "
+              "in the ender chest too). It can't be signed.", befehl_en="/trigger notebook"),
+        zeile("/trigger icons", "alle Chat-Icons: :herz: wird ❤, :stern: ★, :fisch: 🐟 – irgendwo im Satz",
+              "all chat icons: :herz: becomes ❤, :stern: ★, :fisch: 🐟 – anywhere in a message"),
+        zeile("Chat kopieren", "Klick auf eine Nachricht kopiert ihren Text, z. B. Koordinaten (einfügen mit STRG+V)",
+              "click a message to copy its text, e.g. coordinates (paste with CTRL+V)", False, befehl_en="Copy chat"),
+        zeile("Amboss", "Umbenennen kostet keine Level mehr – beim Reparieren zahlst du nur das Reparieren",
+              "renaming costs no levels any more – when repairing you only pay for the repair", False, befehl_en="Anvil"),
+        zeile("Bett", "die Nacht ist vorbei, wenn 20 % der Spieler schlafen", "the night ends when 20 % of the players sleep",
+              False, befehl_en="Bed"),
+        zeile("Seitenleiste", "große Zahlen kurz (65,6 K · 1,25 M), auch für Spieler, die gerade offline sind",
+              "big numbers short (65,6 K · 1,25 M), also for players who are offline", False, befehl_en="Sidebar"),
+        zeile("", "Was in 1.1 neu war (Projekte, /stats, /top, Unterm Namen, Creeper-Heilung …) steht im Handbuch: /trigger buch",
+              "What was new in 1.1 (projects, /stats, /top, below name, creeper healing …) is in the handbook: /trigger book", False),
     ]
     regeln = [
         zeile("Chat", "höchstens 5 Nachrichten in 10 Sekunden, dieselbe Nachricht erst nach 30 s wieder",
@@ -481,8 +473,8 @@ def build_functions():
           "color": "yellow"}),
     ]
 
-    seiten_de = ["Befehle", "Tipps", "Neu in 1.1", "Regeln & Team"]
-    seiten_en = ["Commands", "Tips", "New in 1.1", "Rules & team"]
+    seiten_de = ["Befehle", "Tipps", f"Neu in {VERSION}", "Regeln & Team"]
+    seiten_en = ["Commands", "Tips", f"New in {VERSION}", "Rules & team"]
 
     def navi(aktiv):
         """Fusszeile mit allen Seiten, die aktuelle ist nicht anklickbar."""
@@ -522,7 +514,7 @@ def build_functions():
     z += navi(2)
     fn("hilfe_tipps", z)
 
-    z = titel("Neu in 1.1", "New in 1.1")
+    z = titel(f"Neu in {VERSION}", f"New in {VERSION}")
     for de, en in neu:
         z += say(de, en)
     z += navi(3)
@@ -737,7 +729,7 @@ def build_functions():
     z = say(["", {"text": f"★ Neue Server-Version {VERSION}! ", "color": "gold"},
              {"text": "Dein Handbuch wurde aktualisiert – die Neuerungen stehen auf den letzten Seiten.", "color": "yellow"}],
             ["", {"text": f"★ New server version {VERSION}! ", "color": "gold"},
-             {"text": "Your handbook was updated – the news are on the last pages.", "color": "yellow"}])
+             {"text": "Your handbook was updated – the new pages are at the back.", "color": "yellow"}])
     z.append(f"function {NS}:buch_geben")
     fn("buch_neu", z)
 
