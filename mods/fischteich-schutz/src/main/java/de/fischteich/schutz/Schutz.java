@@ -25,6 +25,9 @@ public class Schutz implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> Durchsage.registrieren(d));
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> Teamhilfe.registrieren(d));
 		Sprachwahl.registrieren();
+		ChatKopieren.registrieren();
+		Notizbuch.registrieren();
+		CommandRegistrationCallback.EVENT.register((d, r, u) -> Notizbuch.befehle(d));
 		if (Selbsttest.an()) CommandRegistrationCallback.EVENT.register((d, r, u) -> Selbsttest.registrieren(d));
 		for (String wort : new String[]{"schutz", "antispam"}) CommandRegistrationCallback.EVENT.register((dispatcher, registry, umgebung) -> dispatcher.register(
 				Commands.literal(wort)

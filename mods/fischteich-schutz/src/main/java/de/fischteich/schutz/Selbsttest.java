@@ -65,6 +65,43 @@ final class Selbsttest {
 							String text = amboss(p, StringArgumentType.getString(ctx, "modus"));
 							ctx.getSource().sendSuccess(() -> Component.literal("schutztest amboss: " + text), false);
 							return 1;
+						}))))
+				// Notizbuch: echtes Buch-Paket wie vom Client (slot, Text; "signieren" = mit Titel)
+				.then(Commands.literal("notizbuch").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("slot", IntegerArgumentType.integer(0, 40))
+								.then(Commands.argument("text", StringArgumentType.greedyString()).executes(ctx -> {
+									ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+									String text = StringArgumentType.getString(ctx, "text");
+									boolean sign = text.startsWith("signieren ");
+									java.util.List<String> seiten = java.util.List.of((sign ? text.substring(10) : text).split("[|]"));
+									p.connection.handleEditBook(new net.minecraft.network.protocol.game.ServerboundEditBookPacket(
+											IntegerArgumentType.getInteger(ctx, "slot"), seiten,
+											sign ? java.util.Optional.of("Titel") : java.util.Optional.empty()));
+									ctx.getSource().sendSuccess(() -> Component.literal("schutztest notizbuch: Paket geschickt"), false);
+									return 1;
+								})))))
+				.then(Commands.literal("notizbuchstand").executes(ctx -> {
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest notizbuchstand: " + Notizbuch.standText()), false);
+					return 1;
+				}))
+				// Ganzer Chat-Weg wie handleChat: dekorieren + an alle senden (die SONDE im Log zeigt, was ankommt)
+				.then(Commands.literal("vollchat").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("text", StringArgumentType.greedyString()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							p.connection.handleChat(new net.minecraft.network.protocol.game.ServerboundChatPacket(
+									StringArgumentType.getString(ctx, "text"), java.time.Instant.now(), 0L, java.util.Optional.empty(),
+									new net.minecraft.network.chat.LastSeenMessages.Update(0, new java.util.BitSet(), (byte) 0)));
+							return 1;
+						}))))
+				// Chat kopieren: Nachricht durch alle Chat-Dekorierer (Styled Chat + unserer) schicken und Ergebnis zeigen
+				.then(Commands.literal("kopieren").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("text", StringArgumentType.greedyString()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							Component c = ctx.getSource().getServer().getChatDecorator().decorate(p,
+									Component.literal(StringArgumentType.getString(ctx, "text")));
+							Schutz.LOG.info("schutztest kopieren: {}", c);
+							ctx.getSource().sendSuccess(() -> Component.literal("schutztest kopieren: getString=" + c.getString()), false);
+							return 1;
 						})))));
 	}
 

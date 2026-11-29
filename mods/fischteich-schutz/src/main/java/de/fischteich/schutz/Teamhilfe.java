@@ -55,6 +55,8 @@ final class Teamhilfe {
 					"/creeperheal", "how many creeper holes are waiting?"),
 			new Zeile("fischteich.heilung", 2, "/heilung jetzt", "alle Creeper-Löcher sofort heilen",
 					"/creeperheal now", "heal all creeper holes right now"),
+			new Zeile("fischteich.notizbuch", 2, "/notizbuch verlauf", "alte Fassungen des gemeinsamen Notizbuchs · /notizbuch zurueck <Nr> holt eine zurück",
+					"/notebook history", "old versions of the shared notebook · /notebook restore <no> brings one back"),
 			new Zeile("minecraft.command.function", 2, F + "projekte_hilfe", "Server-Projekte (alles zum Anklicken)",
 					F + "projekte_hilfe", "server projects (all clickable)"),
 			new Zeile("minecraft.command.function", 2, F + "event_hier", "Event-Treffpunkt hier setzen",

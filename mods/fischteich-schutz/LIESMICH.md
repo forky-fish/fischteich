@@ -56,9 +56,23 @@ Wird beim ersten Start angelegt. Danach `/schutz neu_laden` – kein Neustart n�
 }
 ```
 
+## Chat kopieren
+Klick auf eine Chat-Nachricht kopiert ihren Text (ohne Namen, Icons schon ersetzt) in die Zwischenablage.
+Läuft als letzter Chat-Dekorierer (nach Styled Chat). Aus: `"chatKopieren": false`.
+
+## Geteiltes Notizbuch
+`/trigger notizbuch` (Datapack) gibt ein Buch mit Feder mit `custom_data {fischteich_notizbuch:1b}`.
+Was jemand hineinschreibt, übernimmt die Mod (`updateBookContents`) und gibt es jede Sekunde allen Exemplaren
+in Inventar, Endertruhe und Maus. Signieren wird abgelehnt. Speicher: `<Welt>/fischteich-notizbuch.json`,
+die letzten `notizbuchVerlauf` (30) Fassungen bleiben. Team (Recht `fischteich.notizbuch`, sonst Stufe 2):
+`/notizbuch` · `/notizbuch verlauf` · `/notizbuch zurueck <Nr>` (englisch `/notebook history|restore`).
+Aus: `"notizbuch": false`.
+
 ## Testen ohne Client
 Server mit `-Dfischteich.schutz.selbsttest=true` starten, dann
 `/schutztest befehl <Spieler> <Anzahl> <Befehl>` bzw. `/schutztest chat <Spieler> <Anzahl> <Text>`
+`/schutztest vollchat <Spieler> <Text>` (echtes Chat-Paket; im Log zeigt `SONDE`, was ankommt),
+`/schutztest notizbuch <Spieler> <Slot> <Seite1|Seite2>` (echtes Buch-Paket, `signieren ...` = mit Titel), `/schutztest notizbuchstand`
 (der Befehl existiert nur mit dieser Option).
 
 ## Bauen

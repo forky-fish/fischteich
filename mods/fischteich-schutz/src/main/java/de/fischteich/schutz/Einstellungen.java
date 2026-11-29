@@ -43,6 +43,14 @@ public class Einstellungen {
 	/** Nur Umbenennen am Amboss (ohne Reparieren/Verzaubern) kostet keine Level. */
 	public boolean ambossUmbenennenGratis = true;
 
+	/** Klick auf eine Chat-Nachricht kopiert ihren Text in die Zwischenablage. */
+	public boolean chatKopieren = true;
+
+	/** Geteiltes Notizbuch (/trigger notizbuch): alle schreiben in dasselbe Buch. */
+	public boolean notizbuch = true;
+	/** So viele alte Fassungen des Notizbuchs werden aufgehoben (/notizbuch verlauf). */
+	public int notizbuchVerlauf = 30;
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public static Einstellungen laden() {

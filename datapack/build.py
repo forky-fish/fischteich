@@ -132,7 +132,7 @@ BLOECKE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 
 TRIGGER = ["hilfe", "help", "spawn", "statistik", "stats", "sprache", "language", "angeln", "fishing",
            "event", "buch", "book", "buchversion", "bookversion", "projekte", "projects",
-           "unterm_namen", "belowname", "icons"]
+           "unterm_namen", "belowname", "icons", "notizbuch", "notebook"]
 EVENT_ERINNERUNG_TICKS = 36000  # alle 30 Minuten an das laufende Event erinnern
 
 # Fertiges Event: Hauptplatz-Bau am Wochenende
@@ -270,6 +270,8 @@ def build_functions():
          f"execute as @a[scores={{angeln=1..}}] run function {NS}:angeln_stand",
          f"execute as @a[scores={{fishing=1..}}] run function {NS}:angeln_stand",
          f"execute as @a[scores={{icons=1..}}] run function {NS}:icons",
+         f"execute as @a[scores={{notizbuch=1..}}] run function {NS}:notizbuch",
+         f"execute as @a[scores={{notebook=1..}}] run function {NS}:notizbuch",
          f"execute as @a[scores={{event=1..}}] run function {NS}:event_tp",
          f"execute as @a[scores={{buch=1..}}] run function {NS}:buch_geben",
          f"execute as @a[scores={{book=1..}}] run function {NS}:buch_geben",
@@ -393,6 +395,8 @@ def build_functions():
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger icons", "alle Chat-Icons wie :herz: zum Anklicken", "all chat icons like :heart: to click"),
+        zeile("/trigger notizbuch", "das gemeinsame Notizbuch: alle schreiben in dasselbe Buch",
+              "the shared notebook: everyone writes in the same book", befehl_en="/trigger notebook"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
     ]
     tipps = [
@@ -416,8 +420,8 @@ def build_functions():
               "after 3 min without moving your name turns gray [AFK] (display only, no protection!)", False),
         zeile("Chat", "**fett** schreiben · :herz: wird ❤ (alle: /trigger icons) · Kopf + ☠ in Todesnachrichten",
               "write **bold** · :heart: becomes ❤ (all: /trigger icons) · head + ☠ in death messages", False),
-        zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, projects, belowname, language",
-              "All commands also work in German: hilfe, statistik, angeln, buch, projekte, unterm_namen, sprache", False),
+        zeile("", "Alle Befehle gehen auch auf Englisch: help, stats, fishing, book, projects, belowname, language, notebook",
+              "All commands also work in German: hilfe, statistik, angeln, buch, projekte, unterm_namen, sprache, notizbuch", False),
     ]
     neu = [
         zeile("Projekte", "große Bauten (z. B. Hauptplatz) bauen wir zusammen. Auf der Baufläche zeigt oben eine Leiste "
@@ -712,6 +716,7 @@ def build_functions():
         {"text": "≈ There is no fishing contest running right now.", "color": "gray"})]
     fn("angeln_stand", z)
     icons_bauen()
+    notizbuch_bauen()
 
     # ---------------- Spieler-Handbuch als Minecraft-Buch
     # Hauptversion = eigenes Buch, Minor-Versionen haengen Seiten "Neu in x.y" an (siehe handbuch.py)
@@ -1061,6 +1066,33 @@ def icons_bauen():
               "color": "dark_gray", "italic": True})
     z += ["scoreboard players set @s icons 0"]
     fn("icons", z)
+
+
+# ---------------- /trigger notizbuch: gemeinsames Buch (Inhalt haelt die Mod fischteich-schutz gleich)
+NOTIZBUCH_ITEM = ("minecraft:writable_book[custom_data={fischteich_notizbuch:1b},enchantment_glint_override=true,"
+                  "item_name={text:\"Notizbuch des Fischteichs\",color:\"aqua\"},"
+                  "lore=[{text:\"Alle schreiben in dasselbe Buch\",color:\"gray\",italic:false},"
+                  "{text:\"Everyone writes in the same book\",color:\"dark_gray\",italic:false}]]")
+
+
+def notizbuch_bauen():
+    hat = "items entity @s container.* minecraft:writable_book[custom_data~{fischteich_notizbuch:1b}]"
+    z = [f"execute if {hat} run return run function {NS}:notizbuch_schon",
+         f"give @s {NOTIZBUCH_ITEM}"]
+    z += say(["", {"text": "📖 ", "color": "aqua"}, {"text": "Das Notizbuch des Fischteichs! ", "color": "aqua"},
+              {"text": "Was du hineinschreibst, sehen alle (nach dem Schließen, in ca. 1 s). Signieren geht nicht.",
+               "color": "gray"}],
+             ["", {"text": "📖 ", "color": "aqua"}, {"text": "The Fishpond notebook! ", "color": "aqua"},
+              {"text": "Whatever you write, everyone sees it (after closing, in about 1 s). It can't be signed.",
+               "color": "gray"}])
+    z.append("scoreboard players set @s notizbuch 0")
+    z.append("scoreboard players set @s notebook 0")
+    fn("notizbuch", z)
+    z = say({"text": "Du hast das Notizbuch schon im Inventar.", "color": "gray"},
+            {"text": "You already have the notebook in your inventory.", "color": "gray"})
+    z.append("scoreboard players set @s notizbuch 0")
+    z.append("scoreboard players set @s notebook 0")
+    fn("notizbuch_schon", z)
 
 
 def unter_bauen():
