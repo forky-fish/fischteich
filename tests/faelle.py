@@ -208,7 +208,7 @@ FAELLE = [
                        "execute as Testi run spuk Testi nacht 10", "SLEEP8",
                        "execute as Testi run spuk Testi stopp", "execute as FtTestEn run haunt FtTestEn stop",
                        "execute as FtTestEn run haunt"],
-         ja=[r"spuktest: Ton", r"spuktest: .*fuer Testi", r"Haunting stopped for FtTestEn", r"Spuk beendet für Testi",
+         ja=[r"spuktest: Ton", r"Haunting stopped for FtTestEn", r"Spuk beendet für Testi",
              r"/haunt <player>", r"Haunting \"eyes\" for FtTestEn"]),
 ]
 

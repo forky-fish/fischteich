@@ -13,6 +13,8 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - **Chat-Icons**: `:herz:` ❤, `:stern:` ★, `:fisch:` 🐟, `:krone:` 👑, `:ja:` ✔ … überall im Satz; `/trigger icons` zeigt alle zum Anklicken
 - **Seitenleiste**: kurze Zahlen jetzt auch für Spieler, die gerade offline sind
 - Handbuch 1.2 mit Seiten „Neu in 1.2“ (Notizbuch, Icons, Kopieren, Amboss, Bett, Seitenleiste) – kommt beim nächsten Beitreten automatisch
+- **Willkommensnachricht** zeigt alles, was gerade läuft: Event (mit [hinbringen]), Angel-Wettbewerb (deine Fische, Restzeit), Server-Projekte im Bau – und nach einem Update einmal, was neu ist
+- **Handbuch nur noch bei einer neuen Version** (und für neue Spieler) – nicht mehr bei Ergänzungen; dann kommt nur ein Hinweis auf `/trigger buch`
 - Hilfe-Seite 3 heißt jetzt „Neu in 1.2“
 - Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler
 - Alles auf Deutsch und Englisch, auch die Admin-Meldungen (Projekte, Spawn, Seitenleiste, Spam-Schutz-Stand)

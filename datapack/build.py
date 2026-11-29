@@ -347,19 +347,70 @@ def build_functions():
                   {"text": "  ·  English: ", "color": "gray"}, cmd("/trigger language", "/trigger language", "green")]
     hinweis_en = ["", {"text": "All commands & tips: ", "color": "gray"}, cmd("/trigger help", "/trigger help"),
                   {"text": "  ·  Deutsch: ", "color": "gray"}, cmd("/trigger sprache", "/trigger sprache", "green")]
-    z = ["# Neu auf dem Server? (weniger als 30 Sekunden Spielzeit)"]
+    # Was ist neu in dieser Version? (Ueberschriften der Handbuch-Seiten "Neu in x.y")
+    def neu_kurz(sp):
+        datei = os.path.join(ROOT, "handbuch", "aenderungen", f"{VERSION}.{sp}.txt")
+        if not os.path.exists(datei):
+            return ""
+        titel = [z[2:].strip() for z in open(datei, encoding="utf-8").read().splitlines() if z.startswith("# ")]
+        return " · ".join(titel)
+
+    ev, ps = f"{NS}:event", f"{NS}:projekt"
+    rahmen = {"text": "━━━━━━━━━━━━━━━━━━━━━━━━━━", "color": "dark_aqua"}
+    z = ["# Neu auf dem Server? (weniger als 30 Sekunden Spielzeit) -> alle begruessen"]
     z += [f"execute if entity @s[tag=!ft_da] unless score @s spielzeit matches 600.. run {l}" for l in alle(
         ["", {"text": "✦ ", "color": "gold"}, NAME, {"text": " ist zum ersten Mal am Fischteich - herzlich willkommen!", "color": "gold"}],
         ["", {"text": "✦ ", "color": "gold"}, NAME, {"text": " joined the Fishpond for the first time - welcome!", "color": "gold"}])]
-    z += say(willkommen_de, willkommen_en)
-    z += say(hinweis_de, hinweis_en)
-    z.append(f"execute if score #event ft_konst matches 1 run function {NS}:event_info")
     z.append("# Wer das Buch schon vor der Versionierung bekommen hat, hat Version 1.0")
     z.append("execute if entity @s[tag=ft_buch] unless score @s ft_buchv matches 1.. run scoreboard players set @s ft_buchv 100")
+    z.append("# Neue Version fuer diesen Spieler? (merken, bevor das Buch die Nummer hochsetzt)")
+    z.append("tag @s remove ft_neuversion")
+    z.append("execute if score @s ft_buchv matches 1.. unless score @s ft_buchv = #version ft_konst run tag @s add ft_neuversion")
+    z += say(rahmen, rahmen)
+    z += say(willkommen_de, willkommen_en)
+    # neue Version: was ist neu (nur beim ersten Beitreten nach dem Update)
+    kurz_de, kurz_en = neu_kurz("de"), neu_kurz("en")
+    z += [f"execute if entity @s[tag=ft_neuversion] run {l}" for l in say(
+        ["", {"text": f" ★ Neu in {VERSION}: ", "color": "gold", "bold": True}, {"text": kurz_de, "color": "yellow"},
+         {"text": " – steht hinten im Handbuch", "color": "gray"}],
+        ["", {"text": f" ★ New in {VERSION}: ", "color": "gold", "bold": True}, {"text": kurz_en, "color": "yellow"},
+         {"text": " – see the back of your handbook", "color": "gray"}])]
+    # laufendes Event
+    z += [f"execute if score #event ft_konst matches 1 run {l}" for l in say(
+        ["", {"text": " ★ Event: ", "color": "gold"}, {"storage": ev, "nbt": "titel_de", "interpret": True, "color": "gold", "bold": True},
+         {"text": "  ", "color": "gray"}, cmd("[hinbringen]", "/trigger event", "green")],
+        ["", {"text": " ★ Event: ", "color": "gold"}, {"storage": ev, "nbt": "titel_en", "interpret": True, "color": "gold", "bold": True},
+         {"text": "  ", "color": "gray"}, cmd("[take me there]", "/trigger event", "green")])]
+    # Angel-Wettbewerb
+    z += ["execute if score #angeln ft_konst matches 1 run scoreboard players operation #h ft_konst = #angeln_rest ft_konst",
+          "execute if score #angeln ft_konst matches 1 run scoreboard players operation #h ft_konst /= #3600 ft_konst",
+          "scoreboard players add @s ft_event 0"]
+    rest = {"score": {"name": "#h", "objective": "ft_konst"}, "color": "yellow"}
+    z += [f"execute if score #angeln ft_konst matches 1 run {l}" for l in say(
+        ["", {"text": " ≈ Angel-Wettbewerb läuft: ", "color": "aqua"}, {"text": "du hast ", "color": "gray"}, score("ft_event", "yellow"),
+         {"text": " Fische · noch ca. ", "color": "gray"}, rest, {"text": " Std.  ", "color": "gray"}, cmd("[Stand]", "/trigger angeln", "green")],
+        ["", {"text": " ≈ Fishing contest running: ", "color": "aqua"}, {"text": "you have ", "color": "gray"}, score("ft_event", "yellow"),
+         {"text": " fish · about ", "color": "gray"}, rest, {"text": " h left  ", "color": "gray"}, cmd("[status]", "/trigger fishing", "green")])]
+    # Server-Projekte, die geplant oder im Bau sind
+    for n in PROJEKTE:
+        z += [f"execute if score #p{n} ft_konst matches 1..2 run {l}" for l in say(
+            ["", {"text": " ⚒ Projekt: ", "color": "gold"}, {"storage": ps, "nbt": f"p{n}.name", "interpret": True, "color": "yellow", "bold": True},
+             {"text": " · ", "color": "gray"}, {"score": {"name": f"#p{n}_proz", "objective": "ft_konst"}, "color": "white"},
+             {"text": " % · Mitbauen zählt!  ", "color": "gray"}, cmd("[ansehen]", "/trigger projekte", "green")],
+            ["", {"text": " ⚒ Project: ", "color": "gold"}, {"storage": ps, "nbt": f"p{n}.name", "interpret": True, "color": "yellow", "bold": True},
+             {"text": " · ", "color": "gray"}, {"score": {"name": f"#p{n}_proz", "objective": "ft_konst"}, "color": "white"},
+             {"text": " % · every block counts!  ", "color": "gray"}, cmd("[view]", "/trigger projects", "green")])]
+    # Handbuch nur ergaenzt (gleiche Version): KEIN neues Buch, nur ein Hinweis
+    z += [f"execute if entity @s[tag=!ft_neuversion] if score @s ft_buchv = #version ft_konst unless score @s ft_buchausg = #ausgabe ft_konst run {l}"
+          for l in say(["", {"text": " ✎ Das Handbuch wurde ergänzt – neues Exemplar: ", "color": "gray"}, cmd("/trigger buch", "/trigger buch", "green")],
+                       ["", {"text": " ✎ The handbook was extended – new copy: ", "color": "gray"}, cmd("/trigger book", "/trigger book", "green")])]
+    z.append("execute if score @s ft_buchv = #version ft_konst run scoreboard players operation @s ft_buchausg = #ausgabe ft_konst")
+    z += say(hinweis_de, hinweis_en)
+    z += say(rahmen, rahmen)
+    z.append("# Buch NUR fuer neue Spieler und bei einer neuen Version (1.1 -> 1.2), nie bei jedem Beitreten")
     z.append(f"execute unless score @s ft_buchv matches 1.. run function {NS}:buch_geben")
-    z.append(f"execute if score @s ft_buchv matches 1.. unless score @s ft_buchv = #version ft_konst run function {NS}:buch_neu")
-    z.append(f"execute if score @s ft_buchv = #version ft_konst unless score @s ft_buchausg = #ausgabe ft_konst run function {NS}:buch_ergaenzt")
-    z += ["tag @s add ft_da", "scoreboard players set @s ft_join 0"]
+    z.append(f"execute if entity @s[tag=ft_neuversion] run function {NS}:buch_neu")
+    z += ["tag @s remove ft_neuversion", "tag @s add ft_da", "scoreboard players set @s ft_join 0"]
     fn("begruessung", z)
 
     # ---------------- Hilfe
@@ -725,13 +776,8 @@ def build_functions():
              ["", {"text": f"You received the player handbook {VERSION}. ✔", "color": "green"}])
     fn("buch_geben", z)
 
-    # Neues Buch beim Beitreten, wenn sich die Version geaendert hat
-    z = say(["", {"text": f"★ Neue Server-Version {VERSION}! ", "color": "gold"},
-             {"text": "Dein Handbuch wurde aktualisiert – die Neuerungen stehen auf den letzten Seiten.", "color": "yellow"}],
-            ["", {"text": f"★ New server version {VERSION}! ", "color": "gold"},
-             {"text": "Your handbook was updated – the new pages are at the back.", "color": "yellow"}])
-    z.append(f"function {NS}:buch_geben")
-    fn("buch_neu", z)
+    # Neues Buch beim Beitreten, wenn sich die Version geaendert hat (was neu ist, sagt die Begruessung)
+    fn("buch_neu", [f"function {NS}:buch_geben"])
 
     # Gleiche Version, aber das Handbuch wurde ergaenzt (BUCH_AUSGABE)
     z = say(["", {"text": "★ Dein Handbuch wurde ergänzt! ", "color": "gold"},
