@@ -149,7 +149,8 @@ HAUPTPLATZ = {
 }
 
 DUMMIES = ["ft_lang", "ft_konst", "ft_cd", "ft_afk", "ft_msv", "ft_buchv", "ft_buchausg",
-           "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz", "ft_rev", "ft_unter", "ft_unterwahl"]
+           "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz", "ft_rev", "ft_unter", "ft_unterwahl",
+           "ft_tpsperre"]  # ft_tpsperre setzt die Schutz-Mod: 1 = Teleport gesperrt, #rest = Restminuten
 
 # Server-Projekte (Hauptplatz, Bruecke ...): feste Plaetze 1..8
 PROJEKTE = range(1, 9)
@@ -447,6 +448,8 @@ def build_functions():
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger icons", "alle Chat-Icons wie :herz: zum Anklicken", "all chat icons like :heart: to click"),
+        zeile("/chatverlauf", "nachlesen, was im Chat stand (Seite 1 = das Neueste)", "read what was in the chat (page 1 = newest)",
+              befehl_en="/chathistory"),
         zeile("/trigger notizbuch", "das gemeinsame Notizbuch: alle schreiben in dasselbe Buch",
               "the shared notebook: everyone writes in the same book", befehl_en="/trigger notebook"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
@@ -487,6 +490,14 @@ def build_functions():
               "renaming costs no levels any more – when repairing you only pay for the repair", False, befehl_en="Anvil"),
         zeile("Bett", "die Nacht ist vorbei, wenn 20 % der Spieler schlafen", "the night ends when 20 % of the players sleep",
               False, befehl_en="Bed"),
+        zeile("/chatverlauf", "alles nachlesen, was im Chat stand (Seite 1 = das Neueste, Knöpfe zum Blättern) – der Chat wird "
+              "gespeichert, private Nachrichten (/msg) sehen nur Absender und Empfänger",
+              "read everything that was in the chat (page 1 = newest, buttons to scroll) – the chat is saved, "
+              "private messages (/msg) are only shown to sender and receiver", befehl_en="/chathistory"),
+        zeile("Teleport", "/tpa, /tpahere, /home und /back zusammen 2× in 10 Minuten (Mod 5×, Admin 10×) – /spawn geht immer. "
+              "Bei Events kann der Owner Teleports eine Zeit lang sperren (Enderperlen gehen)",
+              "/tpa, /tpahere, /home and /back together 2× in 10 minutes (mod 5×, admin 10×) – /spawn always works. "
+              "During events the owner can block teleports for a while (ender pearls work)", False),
         zeile("Seitenleiste", "große Zahlen kurz (65,6 K · 1,25 M), auch für Spieler, die gerade offline sind",
               "big numbers short (65,6 K · 1,25 M), also for players who are offline", False, befehl_en="Sidebar"),
         zeile("", "Was in 1.1 neu war (Projekte, /stats, /top, Unterm Namen, Creeper-Heilung …) steht im Handbuch: /trigger buch",
@@ -500,6 +511,10 @@ def build_functions():
               befehl_en="Commands"),
         zeile("Stumm", "wer trotzdem weiter spammt (5× gebremst in 1 Minute), ist 60 Sekunden stumm",
               "keep spamming (slowed down 5× in 1 minute) and you are muted for 60 seconds", False, befehl_en="Muted"),
+        zeile("Teleport", "/tpa, /tpahere, /home, /back zusammen höchstens 2× in 10 Minuten (Mod 5×, Admin 10×), "
+              "gezählt wird nur ein echter Teleport · /spawn ist frei · bei einer TP-Sperre (Event) geht gar kein Teleport",
+              "/tpa, /tpahere, /home, /back together at most 2× in 10 minutes (mod 5×, admin 10×), only real teleports "
+              "count · /spawn is free · during a TP block (event) no teleport works", False),
         zeile("Fair bleiben", "nichts von anderen abbauen oder aus fremden Kisten nehmen – der Server merkt sich, "
               "wer welchen Block verändert hat", "don't break other people's builds or take from their chests – the server "
               "remembers who changed which block", False, befehl_en="Be fair"),
@@ -571,7 +586,7 @@ def build_functions():
     z += navi(3)
     fn("hilfe_neu", z)
 
-    z = titel("Regeln: Spam-Schutz", "Rules: spam protection")
+    z = titel("Regeln: Spam-Schutz und Teleport", "Rules: spam protection and teleport")
     for de, en in regeln:
         z += say(de, en)
     z += titel("Das Team (Titel im Chat und in der Tab-Liste)", "The team (title in chat and tab list)")
@@ -621,8 +636,17 @@ def build_functions():
     z += statistik_hinweis
     fn("statistik_umschalten_afk", z)
 
+    # ---------------- TP-Sperre (Schutz-Mod setzt ft_tpsperre, nur der Owner ist ausgenommen)
+    rest = {"score": {"name": "#rest", "objective": "ft_tpsperre"}, "color": "yellow"}
+    fn("tpsperre_meldung", say(
+        ["", {"text": "Teleportieren ist gerade gesperrt (Event) – noch ", "color": "red"}, rest,
+         {"text": " Min. Enderperlen gehen.", "color": "red"}],
+        ["", {"text": "Teleporting is blocked right now (event) – ", "color": "red"}, rest,
+         {"text": " min left. Ender pearls still work.", "color": "red"}]))
+    tp_sperre = f"execute if score @s ft_tpsperre matches 1 run return run function {NS}:tpsperre_meldung"
+
     # ---------------- Spawn
-    z = [f"execute if score @s ft_cd matches 1.. run {l}" for l in say(
+    z = [tp_sperre] + [f"execute if score @s ft_cd matches 1.. run {l}" for l in say(
         ["", {"text": "Bitte warte noch ", "color": "red"}, score("ft_cd", "yellow"), {"text": " Sekunden.", "color": "red"}],
         ["", {"text": "Please wait ", "color": "red"}, score("ft_cd", "yellow"), {"text": " more seconds.", "color": "red"}])]
     z += [f"execute unless score @s ft_cd matches 1.. unless data storage {NS}:spawn x run {l}" for l in say(
@@ -864,6 +888,7 @@ def build_functions():
     z = [f"execute unless score #event ft_konst matches 1 run {l}" for l in say(
         {"text": "Gerade läuft kein Event.", "color": "gray"}, {"text": "There is no event right now.", "color": "gray"})]
     z.append(f"execute unless score #event ft_konst matches 1 run return 0")
+    z.append(tp_sperre)
     z += [f"execute unless data storage {pos} x run {l}" for l in say(
         {"text": "Der Treffpunkt ist noch nicht festgelegt.", "color": "gray"},
         {"text": "The meeting point has not been set yet.", "color": "gray"})]
@@ -1377,7 +1402,8 @@ def projekte_bauen():
                  {"text": " blocks  ", "color": "gray"}, cmd("[take me there]", f"/trigger projects set {10 + n}", "green")])]
         fn(f"p_zeile{n}", z)
 
-        z = [f"function {NS}:p_tp_ziel with storage {PS} p{n}",
+        z = [f"execute if score @s ft_tpsperre matches 1 run return run function {NS}:tpsperre_meldung",
+             f"function {NS}:p_tp_ziel with storage {PS} p{n}",
              f"scoreboard players set @s ft_cd {SPAWN_ABKLINGZEIT}",
              "execute at @s run playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 0.6"]
         z += say(["", {"text": "⚒ Willkommen beim Projekt ", "color": "gold"}, pname(f"p{n}.name", color="yellow", bold=True)],

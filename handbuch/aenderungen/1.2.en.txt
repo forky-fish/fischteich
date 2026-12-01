@@ -36,3 +36,20 @@ Big numbers are short:
 *1,25 M* = 1.25 million
 
 This also works for players who are offline.
+---
+# Teleport
+/tpa, /tpahere, /home, /back: together *2× in 10 min* (mod 5×, admin 10×).
+
+Only real teleports count. */spawn* always works.
+---
+# TP block
+During events the owner can block teleports.
+
+Ender pearls still work.
+---
+# Chat history
+*/chathistory* shows what was in the chat.
+
+Page 1 = newest, scroll with the buttons.
+
+The chat is saved. Private messages (/msg) are only shown to sender and receiver.

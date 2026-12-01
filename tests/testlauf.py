@@ -113,7 +113,7 @@ class Server:
             self.p.kill()
 
 
-MARKE = re.compile(r"\[Server\] ##FALL (\S+)")
+MARKE = re.compile(r"System chat: \[Server\] ##FALL (\S+)$")  # nur die echte Ansage, nicht die Wiederholung im Chat-Verlauf
 
 
 def ausfuehren(s, fall):
@@ -178,6 +178,9 @@ def sprachfehler(log, faelle_liste):
             continue
         text = m.group(2)
         if text.startswith("[client-uebersetzt] "):
+            continue
+        # Zeilen aus dem Chat-Verlauf ("01.12. 21:34 Name: ...") zeigen Spieler-Text, wie er geschrieben wurde
+        if re.match(r"\d\d\.\d\d\. \d\d:\d\d ", text):
             continue
         # Rueckmeldungen von Befehlen an Operatoren ("[FtTestEn: ...]", "[Server: ...]") sind in der Sprache des Ausloesers
         if re.match(r"\[(Server|Testi|FtTestEn|Spammi|Rcon): ", text):

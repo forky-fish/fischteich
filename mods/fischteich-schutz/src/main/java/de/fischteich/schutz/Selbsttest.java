@@ -80,6 +80,19 @@ final class Selbsttest {
 									ctx.getSource().sendSuccess(() -> Component.literal("schutztest notizbuch: Paket geschickt"), false);
 									return 1;
 								})))))
+				.then(Commands.literal("tpreset").then(Commands.argument("spieler", EntityArgument.player()).executes(ctx -> {
+					ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+					Teleport.zuruecksetzen(p.getUUID());
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest tpreset: " + p.getName().getString()), false);
+					return 1;
+				})))
+				.then(Commands.literal("tpzaehler").then(Commands.argument("spieler", EntityArgument.player()).executes(ctx -> {
+					ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+					int n = Teleport.zeiten(p.getUUID()).size();
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest tpzaehler: " + p.getName().getString() + " = " + n
+							+ ", limit " + Teleport.limit(p)), false);
+					return n;
+				})))
 				.then(Commands.literal("notizbuchstand").executes(ctx -> {
 					ctx.getSource().sendSuccess(() -> Component.literal("schutztest notizbuchstand: " + Notizbuch.standText()), false);
 					return 1;

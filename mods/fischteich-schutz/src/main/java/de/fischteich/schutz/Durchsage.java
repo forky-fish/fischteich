@@ -53,6 +53,7 @@ final class Durchsage {
 			p.connection.send(new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_BELL, SoundSource.MASTER,
 					p.getX(), p.getY(), p.getZ(), 0.8f, 1.2f, p.getRandom().nextLong()));
 		}
+		ChatVerlauf.durchsage(q.getTextName(), inhalt.getString());
 		Schutz.LOG.info("Durchsage von {}: {}", q.getTextName(), text);
 		return 1;
 	}

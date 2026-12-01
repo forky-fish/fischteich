@@ -103,6 +103,10 @@ final class Teamhilfe {
 			List.of("Rollback only with player: and range: – otherwise it hits the whole world. Check with /lg search first."));
 
 	private static final Abschnitt OWNER = new Abschnitt("owner", "Owner", "Owner", ChatFormatting.GOLD, List.of(
+			new Zeile("fischteich.tpsperre", 4, "/tpsperre <Minuten>", "Teleports für alle außer dir sperren (Event), höchstens 1440 = 24 Std. · /tpsperre aus · /tpsperre stand",
+					"/tpblock <minutes>", "block teleports for everyone but you (event), at most 1440 = 24 h · /tpblock off · /tpblock status"),
+			new Zeile("fischteich.tpsperre", 4, "/tpsperre", "Schalter: sperrt für 1 Stunde (danach von selbst wieder frei), nochmal = aus",
+					"/tpblock", "toggle: blocks for 1 hour (then free again by itself), again = off"),
 			new Zeile("luckperms.user.parent.add", 4, "/lp user <Name> parent add moderator", "Rolle geben (moderator / admin / owner)",
 					"/lp user <name> parent add moderator", "give a role (moderator / admin / owner)"),
 			new Zeile("luckperms.user.parent.remove", 4, "/lp user <Name> parent remove moderator", "Rolle wegnehmen",

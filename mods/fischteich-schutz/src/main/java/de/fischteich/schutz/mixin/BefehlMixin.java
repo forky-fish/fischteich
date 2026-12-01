@@ -1,5 +1,6 @@
 package de.fischteich.schutz.mixin;
 
+import de.fischteich.schutz.ChatVerlauf;
 import de.fischteich.schutz.Waechter;
 import net.minecraft.network.chat.LastSeenMessages;
 import net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket;
@@ -19,10 +20,12 @@ public abstract class BefehlMixin {
 	@Inject(method = "performUnsignedChatCommand", at = @At("HEAD"), cancellable = true)
 	private void fischteich$befehl(String befehl, CallbackInfo ci) {
 		if (!Waechter.erlaubeBefehl(player, befehl)) ci.cancel();
+		else ChatVerlauf.befehl(player, befehl);
 	}
 
 	@Inject(method = "performSignedChatCommand", at = @At("HEAD"), cancellable = true)
 	private void fischteich$befehlSigniert(ServerboundChatCommandSignedPacket paket, LastSeenMessages gesehen, CallbackInfo ci) {
 		if (!Waechter.erlaubeBefehl(player, paket.command())) ci.cancel();
+		else ChatVerlauf.befehl(player, paket.command());
 	}
 }

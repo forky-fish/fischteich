@@ -28,7 +28,8 @@ public abstract class ChatSondeMixin {
 	@Inject(method = "sendChatMessage", at = @At("HEAD"))
 	private void fischteich$sondeChat(OutgoingChatMessage nachricht, boolean gefiltert, ChatType.Bound art, CallbackInfo ci) {
 		if (Boolean.getBoolean("fischteich.schutz.selbsttest"))
-			Schutz.LOG.info("SONDE chat an {}: {}", ((ServerPlayer) (Object) this).getScoreboardName(), nachricht.content());
+			Schutz.LOG.info("SONDE chat an {}: {} [art={}]", ((ServerPlayer) (Object) this).getScoreboardName(), nachricht.content(),
+					art.chatType().unwrapKey().map(k -> k.identifier().toString()).orElse("?"));
 	}
 
 	private static boolean fischteich$uebersetzt(Component c) {

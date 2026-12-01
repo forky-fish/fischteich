@@ -36,3 +36,20 @@ Große Zahlen sind kurz:
 *1,25 M* = 1,25 Mio.
 
 Das gilt auch für Spieler, die gerade nicht online sind.
+---
+# Teleport
+/tpa, /tpahere, /home, /back: zusammen *2× in 10 Min.* (Mod 5×, Admin 10×).
+
+Nur echte Teleports zählen. */spawn* geht immer.
+---
+# TP-Sperre
+Bei Events kann der Owner Teleports sperren.
+
+Enderperlen gehen trotzdem.
+---
+# Chat-Verlauf
+*/chatverlauf* zeigt, was im Chat stand.
+
+Seite 1 = das Neueste, mit Knöpfen blättern.
+
+Der Chat wird gespeichert. Private Nachrichten (/msg) sehen nur Absender und Empfänger.

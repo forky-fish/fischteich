@@ -16,6 +16,16 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - **Willkommensnachricht** zeigt alles, was gerade läuft: Event (mit [hinbringen]), Angel-Wettbewerb (deine Fische, Restzeit), Server-Projekte im Bau – und nach einem Update einmal, was neu ist
 - **Handbuch nur noch bei einer neuen Version** (und für neue Spieler) – nicht mehr bei Ergänzungen; dann kommt nur ein Hinweis auf `/trigger buch`
 - Hilfe-Seite 3 heißt jetzt „Neu in 1.2“
+- **Teleport-Limit**: `/tpa`, `/tpahere`, `/home` und `/back` zusammen höchstens **2× in 10 Minuten** (Mod 5×, Admin 10×, Owner
+  unbegrenzt); gezählt wird nur ein echter Teleport (abgelehnte Anfragen nicht), `/spawn` ist frei, `/home set`/`list` gehen immer
+- **TP-Sperre für Events**: der Owner kann Teleports für eine Zeit sperren (`/tpsperre <Minuten>`, höchstens 24 Std., oder
+  `/tpsperre` als Schalter für 1 Stunde) – dann geht für alle außer dem Owner kein `/tpa`, `/home`, `/back`, `/spawn`, `/warp`,
+  `/tp` und kein `/trigger spawn`/`event`/Projekt-Teleport; Enderperlen gehen weiter. Meldung mit Restzeit, auch beim Beitreten
+- Hilfe-Seite 4 „Regeln: Spam-Schutz und Teleport“, Handbuch 1.2 mit Seiten „Teleport“ und „TP-Sperre“
+- **Chat-Verlauf**: `/chatverlauf [Seite] [Zeilen]` (`/chathistory`) zeigt alles, was im Chat stand – Seite 1 = das Neueste,
+  Knöpfe zum Blättern, bis 100 Zeilen pro Seite. Gespeichert werden Chat, Durchsagen (`/durchsage`, `/say`, `/me`) und private
+  Nachrichten (`/msg`, `/tell`, `/w` – die sieht nur, wer sie geschrieben oder bekommen hat). Der Chat wird für immer aufgehoben
+  (steht in Hilfe und Handbuch)
 - Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler
 - Alles auf Deutsch und Englisch, auch die Admin-Meldungen (Projekte, Spawn, Seitenleiste, Spam-Schutz-Stand)
 
@@ -24,6 +34,10 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   Steuerung vertauscht, Kamera, Hotbar, Hände, Mond, winzig, betrunken · Herobrine, Augen, Schritte, Flüstern – nur für den Betroffenen, ohne Schaden
 - `/notizbuch verlauf` / `zurueck <Nr>` (Team ab Mod, Recht `fischteich.notizbuch`): die letzten 30 Fassungen des Notizbuchs
 - `/teamhilfe` zeigt `/streich`, `/spuk` und `/notizbuch`
+- `/tpsperre` (`/tpblock`) nur Owner (Recht `fischteich.tpsperre`); Rechte `fischteich.tplimit.mod` / `.admin` / `.unbegrenzt`,
+  `fischteich.tpsperre.ausgenommen`; Zahlen und Befehlslisten in `config/fischteich-schutz.json` (`tpLimit…`, `tpSperre…`);
+  die Sperre steht in `fischteich-tpsperre.json` in der Welt und überlebt einen Neustart
+- Chat-Verlauf in `fischteich-chat.jsonl` in der Welt (eine Zeile pro Nachricht); abschalten mit `"chatVerlauf": false`
 - **Automatischer Testlauf** `tests/testlauf.py` (Deutsch + Englisch, Grenzfälle) – vor jedem Upload
 - `datapack/build.py --streng` bricht ab, wenn ein Text nur in einer Sprache da ist
 

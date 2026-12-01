@@ -16,3 +16,6 @@ server.properties
 world/
 Der Fischteich/
 logs/
+
+# Server-Backups mit Spielerdaten - nie ins oeffentliche Repo
+server/backup/

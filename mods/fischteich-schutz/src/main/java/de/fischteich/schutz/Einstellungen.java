@@ -51,6 +51,31 @@ public class Einstellungen {
 	/** So viele alte Fassungen des Notizbuchs werden aufgehoben (/notizbuch verlauf). */
 	public int notizbuchVerlauf = 30;
 
+	/** TP-Limit: /tpa, /tpahere, /home, /back ... zusammen hoechstens so oft im Zeitfenster (Owner unbegrenzt). */
+	public boolean tpLimitAn = true;
+	public int tpLimitSekunden = 600;
+	public int tpLimitSpieler = 2;
+	public int tpLimitMod = 5;
+	public int tpLimitAdmin = 10;
+	/** Teleports nach diesen Befehlen zaehlen nicht (z. B. /spawn). */
+	public List<String> tpLimitFrei = List.of("spawn");
+	/** Bei diesen Befehlen wird der Befehlsgeber selbst teleportiert: schon beim Eintippen pruefen, ob noch Teleports frei sind. */
+	public List<String> tpLimitVorab = List.of("tpa", "tpask", "home", "back", "warp", "rtp");
+	/** Teleports aus Klassen, deren Name das enthaelt, zaehlen (Essential Commands). */
+	public String tpErkennung = "essentialcommands";
+	/** Waehrend der TP-Sperre verboten (fuer alle ausser dem Owner); die Teleports von Essential Commands werden zusaetzlich abgefangen. */
+	public List<String> tpSperreBefehle = List.of("tpa", "tpask", "tpahere", "tpaskhere", "tpaccept", "home", "back", "spawn", "warp",
+			"rtp", "tp", "teleport");
+	/** Unterbefehle, die nicht teleportieren (/home set, /home list, /warp list ...). */
+	public List<String> tpOhneTeleport = List.of("set", "list", "delete", "remove", "add");
+	/** /tpsperre ohne Zahl: so viele Minuten, danach von selbst wieder aus. */
+	public int tpSchalterMinuten = 60;
+
+	/** Chat-Verlauf: Chat, Durchsagen und private Nachrichten in der Welt speichern, /chatverlauf zeigt sie. */
+	public boolean chatVerlauf = true;
+	/** So viele Zeilen pro Seite, wenn man keine Zahl angibt. */
+	public int chatVerlaufZeilen = 10;
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public static Einstellungen laden() {
@@ -65,6 +90,13 @@ public class Einstellungen {
 			}
 			if (e.langsameBefehle == null) e.langsameBefehle = Map.of();
 			if (e.freieBefehle == null) e.freieBefehle = List.of();
+			if (e.tpLimitFrei == null) e.tpLimitFrei = List.of();
+			if (e.tpLimitVorab == null) e.tpLimitVorab = List.of();
+			if (e.tpSperreBefehle == null) e.tpSperreBefehle = List.of();
+			if (e.tpOhneTeleport == null) e.tpOhneTeleport = List.of();
+			if (e.tpErkennung == null) e.tpErkennung = "";
+			if (e.tpLimitSekunden < 60) e.tpLimitSekunden = 60;
+			if (e.chatVerlaufZeilen < 5 || e.chatVerlaufZeilen > 100) e.chatVerlaufZeilen = 10;
 			try (Writer w = Files.newBufferedWriter(datei, StandardCharsets.UTF_8)) {
 				GSON.toJson(e, w);
 			}

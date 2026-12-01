@@ -63,13 +63,17 @@ public final class Waechter {
 
 	public static boolean erlaubeBefehl(ServerPlayer p, String befehl) {
 		if (Selbsttest.an()) Schutz.LOG.info("[Selbsttest] Befehl von {}: {}", p.getName().getString(), befehl);
-		if (ausgenommen(p)) return true;
 		String name = befehl.trim();
 		if (name.startsWith("/")) name = name.substring(1);
 		int leer = name.indexOf(' ');
+		String argumente = leer >= 0 ? name.substring(leer + 1) : "";
 		if (leer >= 0) name = name.substring(0, leer);
 		name = name.toLowerCase(Locale.ROOT);
-		if (name.startsWith("minecraft:")) name = name.substring("minecraft:".length());
+		int doppelpunkt = name.indexOf(':');
+		if (doppelpunkt >= 0) name = name.substring(doppelpunkt + 1);  // minecraft:tp, essential_commands:home ...
+		// TP-Sperre und TP-Limit gelten auch fuer das Team (nur der Owner ist frei) - darum vor "ausgenommen"
+		if (einstellungen.aktiv && !Teleport.erlaubeBefehl(p, name, argumente)) return false;
+		if (ausgenommen(p)) return true;
 		if (einstellungen.freieBefehle.contains(name)) return true;
 		Konto k = konto(p);
 		long jetzt = System.currentTimeMillis();

@@ -216,3 +216,13 @@ FAELLE = [
 import faelle_sonder  # noqa: E402
 
 FAELLE += faelle_sonder.FAELLE
+
+# TP-Limit und TP-Sperre stehen in faelle_teleport.py
+import faelle_teleport  # noqa: E402
+
+FAELLE += faelle_teleport.FAELLE
+
+# Chat-Verlauf steht in faelle_chatverlauf.py
+import faelle_chatverlauf  # noqa: E402
+
+FAELLE += faelle_chatverlauf.FAELLE
