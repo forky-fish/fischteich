@@ -6,7 +6,7 @@ Aufruf (Git Bash, im Repo):   python -I tests/testlauf.py            -> alle Fae
 
 Vorher bauen: python datapack/build.py --streng  und  ./gradlew.bat build  in jeder Mod.
 Der Lauf
-  - kopiert unsere Jars, das Datapack und die Styled-Chat-Config in den Testserver,
+  - kopiert unsere Jars, das Datapack sowie die Configs von Styled Chat und Mc2Discord in den Testserver,
   - nimmt LuckPerms/vanilla-permissions fuer die Dauer heraus (sonst haben die Carpet-Testspieler keine Rechte)
     und legt dafuer die permissions-api 0.7.0 hin - danach wird alles wieder zurueckgelegt,
   - startet mit frischer Welt und allen Selbsttest-Schaltern,
@@ -48,6 +48,7 @@ def vorbereiten():
         else:
             print(f"WARNUNG: {quelle} fehlt (nicht gebaut?) - es wird die alte Jar im Testserver benutzt")
     shutil.copy(os.path.join(REPO, "server", "config", "styled-chat.json"), os.path.join(SERVER, "config"))
+    shutil.copy(os.path.join(REPO, "server", "config", "mc2discord.toml"), os.path.join(SERVER, "config"))
     beiseite = os.path.join(SERVER, "mods-weg")
     os.makedirs(beiseite, exist_ok=True)
     for jar in WEG:
@@ -202,6 +203,25 @@ EIGENE_FEHLER = re.compile(r"(?i)(exception|error).*(fischteich|de\.fischteich)|
                            r"Couldn't load function|Whilst parsing command")
 
 
+def discord_pruefen(log):
+    """Mc2Discord (ohne Token im Test): Config gelesen und nicht umgeschrieben, keine Ausnahme aus dem Mod."""
+    fehler = []
+    if not any("mc2discord" in z for z in log):
+        return ["Mc2Discord nicht geladen (Jar fehlt im Testserver?)"]
+    if not any("Invalid Discord bot token" in z for z in log):
+        fehler.append("Mc2Discord: erwartete Meldung 'Invalid Discord bot token' fehlt (Config nicht gelesen?)")
+    for z in log:
+        if re.search(r"(?i)(exception|caused by|stacktrace).*(mc2discord|denisd3d)|(mc2discord|denisd3d).*exception", z):
+            fehler.append("Mc2Discord: " + z[:200])
+    with open(os.path.join(SERVER, "config", "mc2discord.toml"), encoding="utf-8") as f:
+        cfg = f.read()
+    for muss in ['broadcast_commands = ["say", "me"]', 'slash_command = false', 'allowed_mention = ["USER"]',
+                 '"player_death", "chat"]', 'Der Fischteich ist online', '${color_start|#5865F2}[Discord]']:
+        if muss not in cfg:
+            fehler.append(f"Mc2Discord hat die Config veraendert, fehlt: {muss}")
+    return fehler
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     auswahl = sys.argv[1:]
@@ -245,6 +265,7 @@ def main():
             gut += 1
             print(f"ok      {f.name}")
     allgemein = [z for z in s.log if EIGENE_FEHLER.search(z) and 'SONDE ' not in z and 'System chat:' not in z]
+    allgemein += discord_pruefen(s.log)
     sprache = sprachfehler(s.log, liste)
     if allgemein:
         print("FEHLER  Log enthaelt Fehler unserer Mods/des Datapacks:")

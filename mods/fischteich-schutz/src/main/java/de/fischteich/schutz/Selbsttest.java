@@ -27,6 +27,26 @@ import net.minecraft.world.item.Items;
 final class Selbsttest {
 	private Selbsttest() {}
 
+	/** Rechtsklick mit dem Item in der Hand auf eine Blockseite, wie vom Client (UseBlockCallback laeuft mit). */
+	private static int benutze(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, boolean schleichen)
+			throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+		var pos = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+		var seite = net.minecraft.core.Direction.byName(StringArgumentType.getString(ctx, "seite"));
+		if (seite == null) seite = net.minecraft.core.Direction.UP;
+		var treffer = new net.minecraft.world.phys.BlockHitResult(
+				net.minecraft.world.phys.Vec3.atCenterOf(pos).relative(seite, 0.5), seite, pos, false);
+		p.setShiftKeyDown(schleichen);
+		var r = p.gameMode.useItemOn(p, p.level(), p.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND, treffer);
+		p.setShiftKeyDown(false);
+		String menue = p.containerMenu.getClass().getSimpleName();
+		p.closeContainer();
+		String ziel = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(pos.relative(seite)).getBlock()).getPath();
+		ctx.getSource().sendSuccess(() -> Component.literal("schutztest benutze: " + r.getClass().getSimpleName()
+				+ " menue=" + menue + " daneben=" + ziel), false);
+		return 1;
+	}
+
 	static boolean an() {
 		return Boolean.getBoolean("fischteich.schutz.selbsttest");
 	}
@@ -122,6 +142,77 @@ final class Selbsttest {
 					ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopstand: " + r), false);
 					return 1;
 				})))
+				// Shop-Kiste: Besitzer setzen, Rechtsklick / Abbauen auf dem echten Weg (Fabric-Ereignisse laufen mit)
+				.then(Commands.literal("shopbesitzer").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							String r;
+							try {
+								var be = ctx.getSource().getLevel().getBlockEntity(BlockPosArgument.getLoadedBlockPos(ctx, "pos"));
+								be.getClass().getField("owner").set(be, new net.minecraft.server.players.NameAndId(p.getUUID(), p.getName().getString()));
+								r = "Besitzer " + p.getName().getString();
+							} catch (Throwable t) {
+								r = "Fehler " + t;
+							}
+							String text = r;
+							ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopbesitzer: " + text), false);
+							return 1;
+						}))))
+				.then(Commands.literal("shopanzahl").then(Commands.argument("pos", BlockPosArgument.blockPos())
+						.then(Commands.argument("anzahl", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
+							String r;
+							try {
+								var be = ctx.getSource().getLevel().getBlockEntity(BlockPosArgument.getLoadedBlockPos(ctx, "pos"));
+								Object ware = be.getClass().getField("stockHandler").get(be);
+								((ItemStack) ware.getClass().getField("value").get(ware)).setCount(IntegerArgumentType.getInteger(ctx, "anzahl"));
+								be.setChanged();
+								r = "Ware jetzt " + IntegerArgumentType.getInteger(ctx, "anzahl");
+							} catch (Throwable t) {
+								r = "Fehler " + t;
+							}
+							String text = r;
+							ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopanzahl: " + text), false);
+							return 1;
+						}))))
+				// Kauf-Menue oeffnen (Rechtsklick auf den Shop-Kopf) und "Kaufen" anklicken - als echtes Klick-Paket
+				.then(Commands.literal("shopkaufen").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("pos", BlockPosArgument.blockPos()).then(Commands.argument("art", StringArgumentType.word()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							var pos = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+							boolean shift = StringArgumentType.getString(ctx, "art").equals("shift");
+							p.gameMode.useItemOn(p, p.level(), p.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND,
+									new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+											net.minecraft.core.Direction.UP, pos, false));
+							var m = p.containerMenu;
+							String menue = m.getClass().getSimpleName();
+							p.connection.handleContainerClick(new net.minecraft.network.protocol.game.ServerboundContainerClickPacket(
+									m.containerId, m.getStateId(), (short) 15, (byte) 0, shift ? ContainerInput.QUICK_MOVE : ContainerInput.PICKUP,
+									it.unimi.dsi.fastutil.ints.Int2ObjectMaps.emptyMap(), net.minecraft.network.HashedStack.EMPTY));
+							ItemStack zeiger = p.containerMenu.getCarried().copy();
+							p.closeContainer();
+							int traenke = 0, diamanten = 0, kabeljau = 0;
+							for (ItemStack s : p.getInventory().getNonEquipmentItems()) {
+								if (s.is(Items.POTION)) traenke += s.getCount();
+								if (s.is(Items.DIAMOND)) diamanten += s.getCount();
+								if (s.is(Items.COD)) kabeljau += s.getCount();
+							}
+							String text = menue + " Zeiger=" + zeiger.getCount() + "x Inventar: Traenke=" + traenke + " Kabeljau=" + kabeljau + " Diamanten=" + diamanten;
+							ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopkaufen: " + text), false);
+							return 1;
+						})))))
+				.then(Commands.literal("benutze").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("pos", BlockPosArgument.blockPos()).then(Commands.argument("seite", StringArgumentType.word())
+								.executes(ctx -> benutze(ctx, false))
+								.then(Commands.literal("schleichen").executes(ctx -> benutze(ctx, true)))))))
+				.then(Commands.literal("abbauen").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							var pos = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+							boolean ok = p.gameMode.destroyBlock(pos);
+							String jetzt = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(pos).getBlock()).getPath();
+							ctx.getSource().sendSuccess(() -> Component.literal("schutztest abbauen: " + (ok ? "abgebaut" : "nicht abgebaut") + ", dort jetzt " + jetzt), false);
+							return 1;
+						}))))
 				.then(Commands.literal("notizbuchstand").executes(ctx -> {
 					ctx.getSource().sendSuccess(() -> Component.literal("schutztest notizbuchstand: " + Notizbuch.standText()), false);
 					return 1;

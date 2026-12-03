@@ -62,3 +62,8 @@ In the shop menu, on an item in your inventory:
 Name and count matter.
 
 Stock into the chest at the shop – done.
+---
+# Shop chest
+The chest at your shop is yours only: others cannot open it, break it or empty it from below.
+
+Several potions per purchase? Set the count with *+* in the item menu. Buyers get them in their inventory.

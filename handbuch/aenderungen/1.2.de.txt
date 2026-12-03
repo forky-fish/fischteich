@@ -62,3 +62,8 @@ Im Shop-Menü auf ein Item im Inventar:
 Name und Anzahl zählen mit.
 
 Ware in die Kiste am Shop – fertig.
+---
+# Shop-Kiste
+Die Kiste am Shop ist nur für dich: andere können sie nicht öffnen, abbauen oder von unten leeren.
+
+Mehrere Tränke pro Kauf? Im Item-Menü mit *+* die Anzahl einstellen. Käufer bekommen sie ins Inventar.

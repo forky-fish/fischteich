@@ -231,3 +231,13 @@ FAELLE += faelle_chatverlauf.FAELLE
 import faelle_shop  # noqa: E402
 
 FAELLE += faelle_shop.FAELLE
+
+# Discord-Bruecke (Mc2Discord) steht in faelle_discord.py
+import faelle_discord  # noqa: E402
+
+FAELLE += faelle_discord.FAELLE
+
+# Shop-Kiste sperren (Universal Shops) steht in faelle_shopkiste.py
+import faelle_shopkiste  # noqa: E402
+
+FAELLE += faelle_shopkiste.FAELLE

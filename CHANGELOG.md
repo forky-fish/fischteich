@@ -29,6 +29,16 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
 - **Shop einrichten per Shift-Klick**: im Menü „Shop-Einstellungen“ (Universal Shops) setzt Shift+Linksklick auf ein Item im
   eigenen Inventar die Ware, Shift+Rechtsklick den Preis – mit Name, Verzauberungen und Anzahl; das Item bleibt im Inventar.
   Benannte Items gelten nur genau so (ein „Glücksfisch“ ist kein normaler Kabeljau). Handbuch 1.2 mit Seite „Shop einrichten“
+- **Shop-Kiste gesperrt**: die Kiste am Shop (Warenlager) können nur der Besitzer und Admins öffnen und abbauen; darunter
+  bauen (Trichter, Schienen), eine Kiste daneben, die sich verbinden würde, und ein fremder Shop-Kopf an derselben Kiste
+  gehen nicht – gilt auch außerhalb von Claims. Schalter `shopKisteSperren`
+- **Mehrere Tränke pro Kauf**: Ware, die nicht auf ein Feld passt (z.B. 3 Tränke für 1 Diamant), geht beim Klick auf
+  „Kaufen“ direkt ins Inventar – vorher scheiterte der Kauf, weil nur 1 Trank auf den Mauszeiger passt. Schalter
+  `shopMehrereKaufen`. Handbuch 1.2 mit Seite „Shop-Kiste“
+- **Discord-Brücke** (Mod Mc2Discord 4.4.0, Config `server/config/mc2discord.toml`): Chat in beide Richtungen, im Kanal
+  mit Spielerkopf; dazu Server online/offline, Beitreten/Verlassen und Tode. Keine Erfolge, keine Datapack-Meldungen
+  (`tellraw` wird nicht gespiegelt), keine Befehle aus Discord, aus dem Spiel keine Rollen- oder @everyone-Erwähnungen.
+  Token und Kanal-ID stehen nur auf dem Server, nicht im Repo
 - Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler
 - Alles auf Deutsch und Englisch, auch die Admin-Meldungen (Projekte, Spawn, Seitenleiste, Spam-Schutz-Stand)
 

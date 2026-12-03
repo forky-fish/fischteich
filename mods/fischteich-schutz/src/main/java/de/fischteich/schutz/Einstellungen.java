@@ -79,6 +79,12 @@ public class Einstellungen {
 	/** Universal Shops: Shift-Klick im Inventar setzt Ware (links) bzw. Preis (rechts) in den Shop-Einstellungen. */
 	public boolean shopShiftKlick = true;
 
+	/** Universal Shops: die Kiste am Shop (Warenlager) nur fuer Besitzer und Admins - oeffnen, abbauen, darunter bauen, verbinden. */
+	public boolean shopKisteSperren = true;
+
+	/** Universal Shops: Ware, die nicht auf ein Feld passt (z.B. 3 Traenke), geht beim Kaufen direkt ins Inventar. */
+	public boolean shopMehrereKaufen = true;
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public static Einstellungen laden() {

@@ -85,6 +85,42 @@ public final class ShopShift {
 		}
 	}
 
+	private static final String KAUFEN = "eu.pb4.universalshops.gui.selling.SingleItemShopGui";
+	/** Feld "Kaufen" im Kauf-Menue (9x3, Reihe 2, Spalte 7 = 1*9+6). */
+	private static final int KAUF_SLOT = 15;
+	private static boolean kaufFehlerGemeldet = false;
+
+	/**
+	 * Kauf-Menue: normaler Klick auf "Kaufen" bei einer Ware, die nicht auf ein Feld passt (Anzahl > Stapelgroesse,
+	 * z.B. 3 Traenke) -> als Shift-Klick weitergeben, damit die Ware ins Inventar geht statt auf den Mauszeiger.
+	 */
+	public static net.minecraft.network.protocol.game.ServerboundContainerClickPacket kaufKlick(ServerPlayer p,
+			net.minecraft.network.protocol.game.ServerboundContainerClickPacket k) {
+		try {
+			Einstellungen e = Waechter.einstellungen;
+			if (e != null && !e.shopMehrereKaufen) return k;
+			if (k.slotNum() != KAUF_SLOT || k.containerInput() != net.minecraft.world.inventory.ContainerInput.PICKUP || k.buttonNum() > 1) return k;
+			AbstractContainerMenu m = p.containerMenu;
+			if (m.containerId != k.containerId() || !istKlasse(m.getClass(), MENUE)) return k;
+			Object gui = aufrufen(m, "getBackingGui");
+			if (gui == null || !gui.getClass().getName().equals(KAUFEN)) return k;
+			Object be = gui.getClass().getField("be").get(gui);
+			Object ware = be.getClass().getField("stockHandler").get(be);
+			ItemStack stueck = (ItemStack) ware.getClass().getField("value").get(ware);
+			if (stueck.isEmpty() || stueck.getCount() <= stueck.getMaxStackSize()) return k;
+			Schutz.LOG.info("Shop-Kauf: {} kauft {}x {} (passt nicht auf ein Feld) -> direkt ins Inventar",
+					p.getName().getString(), stueck.getCount(), stueck.getHoverName().getString());
+			return new net.minecraft.network.protocol.game.ServerboundContainerClickPacket(k.containerId(), k.stateId(),
+					k.slotNum(), (byte) 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, k.changedSlots(), k.carriedItem());
+		} catch (Throwable t) {
+			if (!kaufFehlerGemeldet) {
+				kaufFehlerGemeldet = true;
+				Schutz.LOG.warn("Shop-Kauf mehrere Stueck geht nicht (Universal Shops geaendert?): {}", t.toString());
+			}
+			return k;
+		}
+	}
+
 	private static Component meldung(ServerPlayer p, boolean preis, ItemStack item) {
 		MutableComponent name = Component.empty().append(item.getHoverName()).withStyle(ChatFormatting.YELLOW);
 		boolean umbenannt = item.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
@@ -93,6 +129,10 @@ public final class ShopShift {
 		if (umbenannt) {
 			text.append(Component.literal(Sprache.t(p, " (nur genau dieses Item mit diesem Namen)",
 					" (only exactly this item with this name)")).withStyle(ChatFormatting.GRAY));
+		}
+		if (item.getMaxStackSize() == 1) {
+			text.append(Component.literal(Sprache.t(p, " · Mehrere pro Kauf: das Item im Menü anklicken, dann +",
+					" · Several per purchase: click the item in the menu, then +")).withStyle(ChatFormatting.GRAY));
 		}
 		text.append(Component.literal(Sprache.t(p,
 				preis ? " · Shift+Linksklick = Ware" : " · Shift+Rechtsklick = Preis",

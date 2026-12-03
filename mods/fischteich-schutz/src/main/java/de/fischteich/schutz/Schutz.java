@@ -29,6 +29,7 @@ public class Schutz implements ModInitializer {
 		Notizbuch.registrieren();
 		Teleport.registrieren();
 		ChatVerlauf.registrieren();
+		ShopKiste.registrieren();
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> ChatVerlauf.befehle(d));
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> Teleport.befehle(d));
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> Notizbuch.befehle(d));
