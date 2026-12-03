@@ -226,3 +226,8 @@ FAELLE += faelle_teleport.FAELLE
 import faelle_chatverlauf  # noqa: E402
 
 FAELLE += faelle_chatverlauf.FAELLE
+
+# Shop Shift-Klick (Universal Shops) steht in faelle_shop.py
+import faelle_shop  # noqa: E402
+
+FAELLE += faelle_shop.FAELLE

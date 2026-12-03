@@ -76,6 +76,9 @@ public class Einstellungen {
 	/** So viele Zeilen pro Seite, wenn man keine Zahl angibt. */
 	public int chatVerlaufZeilen = 10;
 
+	/** Universal Shops: Shift-Klick im Inventar setzt Ware (links) bzw. Preis (rechts) in den Shop-Einstellungen. */
+	public boolean shopShiftKlick = true;
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public static Einstellungen laden() {

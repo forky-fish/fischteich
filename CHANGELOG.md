@@ -26,6 +26,9 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   Knöpfe zum Blättern, bis 100 Zeilen pro Seite. Gespeichert werden Chat, Durchsagen (`/durchsage`, `/say`, `/me`) und private
   Nachrichten (`/msg`, `/tell`, `/w` – die sieht nur, wer sie geschrieben oder bekommen hat). Der Chat wird für immer aufgehoben
   (steht in Hilfe und Handbuch)
+- **Shop einrichten per Shift-Klick**: im Menü „Shop-Einstellungen“ (Universal Shops) setzt Shift+Linksklick auf ein Item im
+  eigenen Inventar die Ware, Shift+Rechtsklick den Preis – mit Name, Verzauberungen und Anzahl; das Item bleibt im Inventar.
+  Benannte Items gelten nur genau so (ein „Glücksfisch“ ist kein normaler Kabeljau). Handbuch 1.2 mit Seite „Shop einrichten“
 - Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler
 - Alles auf Deutsch und Englisch, auch die Admin-Meldungen (Projekte, Spawn, Seitenleiste, Spam-Schutz-Stand)
 

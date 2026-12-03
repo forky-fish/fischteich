@@ -53,3 +53,12 @@ Ender pearls still work.
 Page 1 = newest, scroll with the buttons.
 
 The chat is saved. Private messages (/msg) are only shown to sender and receiver.
+---
+# Setting up a shop
+In the shop menu, on an item in your inventory:
+*Shift+left* = item for sale
+*Shift+right* = price
+
+Name and count matter.
+
+Stock into the chest at the shop – done.

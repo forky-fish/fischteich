@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.ChatType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.PlayerChatMessage;
@@ -92,6 +93,34 @@ final class Selbsttest {
 					ctx.getSource().sendSuccess(() -> Component.literal("schutztest tpzaehler: " + p.getName().getString() + " = " + n
 							+ ", limit " + Teleport.limit(p)), false);
 					return n;
+				})))
+				.then(Commands.literal("shopoeffnen").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
+							ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+							String r = ShopShift.oeffnen(p, BlockPosArgument.getLoadedBlockPos(ctx, "pos"));
+							ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopoeffnen: " + r), false);
+							return 1;
+						}))))
+				.then(Commands.literal("shopklick").then(Commands.argument("spieler", EntityArgument.player())
+						.then(Commands.argument("slot", IntegerArgumentType.integer(0)).then(Commands.argument("knopf", IntegerArgumentType.integer(0, 1))
+								.executes(ctx -> {
+									ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+									int slot = IntegerArgumentType.getInteger(ctx, "slot");
+									p.containerMenu.clicked(slot, IntegerArgumentType.getInteger(ctx, "knopf"), ContainerInput.QUICK_MOVE, p);
+									String rest = slot < p.containerMenu.slots.size() ? p.containerMenu.slots.get(slot).getItem().getCount() + "x" : "-";
+									ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopklick: Slot " + slot + " danach " + rest), false);
+									return 1;
+								})))))
+				.then(Commands.literal("shopzu").then(Commands.argument("spieler", EntityArgument.player()).executes(ctx -> {
+					ServerPlayer p = EntityArgument.getPlayer(ctx, "spieler");
+					p.closeContainer();
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopzu: " + p.containerMenu.getClass().getSimpleName()), false);
+					return 1;
+				})))
+				.then(Commands.literal("shopstand").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
+					String r = ShopShift.stand(ctx.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(ctx, "pos"));
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopstand: " + r), false);
+					return 1;
 				})))
 				.then(Commands.literal("notizbuchstand").executes(ctx -> {
 					ctx.getSource().sendSuccess(() -> Component.literal("schutztest notizbuchstand: " + Notizbuch.standText()), false);

@@ -53,3 +53,12 @@ Enderperlen gehen trotzdem.
 Seite 1 = das Neueste, mit Knöpfen blättern.
 
 Der Chat wird gespeichert. Private Nachrichten (/msg) sehen nur Absender und Empfänger.
+---
+# Shop einrichten
+Im Shop-Menü auf ein Item im Inventar:
+*Shift+Links* = Ware
+*Shift+Rechts* = Preis
+
+Name und Anzahl zählen mit.
+
+Ware in die Kiste am Shop – fertig.
