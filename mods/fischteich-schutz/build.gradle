@@ -3,6 +3,7 @@ plugins {
 }
 
 repositories {
+	mavenCentral()   // LuckPerms-API (nur zum Bauen, kommt auf dem Server von LuckPerms selbst)
 	maven {
 		name = 'Modrinth'
 		url = 'https://api.modrinth.com/maven'
@@ -19,6 +20,8 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	// Rechte-Knoten (LuckPerms usw.); ohne Rechte-Mod gilt die Operator-Stufe
 	compileOnly "maven.modrinth:fabric-permissions-api:0.7.0"   // dieselbe Version, die LuckPerms mitbringt
+	// N5 Rollen-Umschalter: Gruppen vorübergehend tauschen (LuckPerms 5.5.85 bringt die API 5.x mit)
+	compileOnly "net.luckperms:api:5.4"
 }
 
 processResources {

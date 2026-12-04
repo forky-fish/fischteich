@@ -130,7 +130,7 @@ public final class ShopShift {
 			text.append(Component.literal(Sprache.t(p, " (nur genau dieses Item mit diesem Namen)",
 					" (only exactly this item with this name)")).withStyle(ChatFormatting.GRAY));
 		}
-		if (item.getMaxStackSize() == 1) {
+		if (item.getMaxStackSize() < 64) {   // Traenke (1), Enderperlen (16) ...: mehrere pro Kauf ueber das Menue
 			text.append(Component.literal(Sprache.t(p, " · Mehrere pro Kauf: das Item im Menü anklicken, dann +",
 					" · Several per purchase: click the item in the menu, then +")).withStyle(ChatFormatting.GRAY));
 		}

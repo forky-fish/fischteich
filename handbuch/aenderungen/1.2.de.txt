@@ -67,3 +67,19 @@ Ware in die Kiste am Shop – fertig.
 Die Kiste am Shop ist nur für dich: andere können sie nicht öffnen, abbauen oder von unten leeren.
 
 Mehrere Tränke pro Kauf? Im Item-Menü mit *+* die Anzahl einstellen. Käufer bekommen sie ins Inventar.
+---
+# Umfragen
+*/umfrage neu Pizza? | Ja | Nein*
+
+Abstimmen: Antwort anklicken. Ändern geht.
+
+Läuft 30 Min. Länger: *20:30* oder *2h* vor die Frage.
+
+[/umfrage hilfe|Mehr: anonym, mehrfach]
+---
+# Kistentum
+Kisten setzen = *Kistentum*, Trichter setzen = *J-Hopper*.
+
+Vom Ablasszahler bis zum *Papst* – oder bis zum *Großen Trichterpropheten*.
+
+[/top glaube|Wer glaubt was?]

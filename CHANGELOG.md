@@ -40,12 +40,28 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   (`tellraw` wird nicht gespiegelt), aus dem Spiel keine Rollen- oder @everyone-Erwähnungen. Zweiter, privater
   Kanal als Konsole: Server-Log (stumm) und Befehle per `/mc` – nur für die eine eingetragene Discord-ID des Owners.
   Token und Kanal-ID stehen nur auf dem Server, nicht im Repo
+- **Umfragen**: `/umfrage neu Frage? | A | B` (`/poll new`) für alle – Glocke, abstimmen per Klick (`/abstimmen`, `/vote`),
+  Stimme ändern/zurücknehmen, Dauer 30 Min. bis 72 Std. (`20:30`, `05.12. 18:00`, `45`, `90m`, `2h`, `1h30`, `3d`), `anonym`,
+  `mehrfach`, Ergebnis an alle, beenden/abbrechen durch Ersteller oder Team, höchstens 2 offene pro Spieler, Hinweis beim Beitreten
+- **Kistentum gegen J-Hopper**: Kisten setzen = Kistentum, Trichter setzen = Zeugen J-Hoppers (Abbauen halb für die andere Seite,
+  Trichter-Faktor = Median), alte Werte zählen mit; Titel Ablasszahler/Priester/Bischof/Papst bzw. Sünder/Ketzer/Missionar/
+  Großer Trichterprophet (EN Chestianity, Pope … / Jehopper's Witnesses, Great Hopper Prophet …) – Seitenleiste (in der
+  eigenen Sprache), `/stats` („Glaube“), `/top glaube`
+- **Chat-Icons**: jedes Icon hat einen englischen Namen = Name des Discord-Emojis (`:heart:`, `:crown:`, `:skull_crossbones:` …);
+  `/trigger icons` zeigt Englischen nur die englischen Namen
+- Shop: Hinweis „mehrere pro Kauf“ für alles, was nicht 64 stapelt (z. B. Enderperlen)
+- Handbuch 1.2 mit Seiten „Umfragen“ und „Kistentum“
 - Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler
 - Alles auf Deutsch und Englisch, auch die Admin-Meldungen (Projekte, Spawn, Seitenleiste, Spam-Schutz-Stand)
 
 ### Server
 - **`/streich`** (`/prank`) und **`/spuk`** (`/haunt`) für Admin und Owner (eigene Mod fischteich-spass, Recht `fischteich.spass`):
   Steuerung vertauscht, Kamera, Hotbar, Hände, Mond, winzig, betrunken · Herobrine, Augen, Schritte, Flüstern – nur für den Betroffenen, ohne Schaden
+- **`/rolle`** (`/role`) für Owner und Admins: vorübergehend Admin/Moderator/Spieler mit echten Rechten (LuckPerms-Gruppen
+  getauscht, Operator kurz weg), nach 1 Std. von selbst zurück (`/rolle verlaengern`), `/rolle` nochmal = sofort zurück;
+  Datei `fischteich-rollen.json`; Schalter `rollenUmschalter`, `rolleMinuten`
+- Umfragen: Datei `fischteich-umfragen.json`, Recht `fischteich.umfrage.team`, Schalter `umfragen`, `umfrageMaxProSpieler`
+- Testlauf: zweiter Durchgang MIT LuckPerms für Fälle mit `mit_lp=True`
 - `/notizbuch verlauf` / `zurueck <Nr>` (Team ab Mod, Recht `fischteich.notizbuch`): die letzten 30 Fassungen des Notizbuchs
 - `/teamhilfe` zeigt `/streich`, `/spuk` und `/notizbuch`
 - `/tpsperre` (`/tpblock`) nur Owner (Recht `fischteich.tpsperre`); Rechte `fischteich.tplimit.mod` / `.admin` / `.unbegrenzt`,

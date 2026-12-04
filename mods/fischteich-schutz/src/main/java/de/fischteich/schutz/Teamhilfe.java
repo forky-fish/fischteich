@@ -95,6 +95,8 @@ final class Teamhilfe {
 					"/spark tps", "is the server running smoothly? (20 = perfect) · /spark profiler: what slows it down?"),
 			new Zeile("chunky.command.pause", 2, "/chunky pause", "Vorgenerieren anhalten · /chunky continue weiter",
 					"/chunky pause", "pause pre-generation · /chunky continue to resume"),
+			new Zeile("group.admin", 4, "/rolle", "vorübergehend eine Rolle tiefer (Moderator/Spieler, echte Rechte, 1 Std.) · nochmal /rolle = zurück",
+					"/role", "temporarily one role lower (moderator/player, real permissions, 1 h) · /role again = back"),
 			new Zeile("fischteich.spass", 3, "/streich <Spieler> <Effekt> [Sekunden]", "Spaß: rueckwaerts, kamera, hotbar, haende, mond, winzig, betrunken · @s = du · stopp",
 					"/prank <player> <effect> [seconds]", "fun: reversed controls, camera, hotbar, hands, moon, tiny, drunk · @s = you · stop"),
 			new Zeile("fischteich.spass", 3, "/spuk <Spieler> <Art> [Sekunden]", "Grusel nur für ihn: herobrine, augen, schritte, fluestern, nacht · stopp",

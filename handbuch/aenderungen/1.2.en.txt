@@ -11,8 +11,9 @@ It can't be signed.
 With colons, anywhere in a message:
 
 *:heart:* becomes ❤
-*:stern:* becomes ★
-*:fisch:* becomes 🐟
+*:star:* becomes ★
+*:fish:* becomes 🐟
+Same names as in Discord.
 
 [/trigger icons|Show all icons]
 ---
@@ -67,3 +68,19 @@ Stock into the chest at the shop – done.
 The chest at your shop is yours only: others cannot open it, break it or empty it from below.
 
 Several potions per purchase? Set the count with *+* in the item menu. Buyers get them in their inventory.
+---
+# Polls
+*/poll new Pizza? | Yes | No*
+
+Vote: click an answer. You can change it.
+
+Runs 30 min. Longer: *20:30* or *2h* before the question.
+
+[/poll help|More: anonymous, multi]
+---
+# Chestianity
+Placing chests = *Chestianity*, placing hoppers = *J-Hopper*.
+
+From Indulgence Payer to *Pope* – or to *Great Hopper Prophet*.
+
+[/top glaube|Who believes what?]

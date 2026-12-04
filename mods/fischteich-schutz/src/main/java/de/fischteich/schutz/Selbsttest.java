@@ -158,6 +158,54 @@ final class Selbsttest {
 							ctx.getSource().sendSuccess(() -> Component.literal("schutztest shopbesitzer: " + text), false);
 							return 1;
 						}))))
+				.then(Commands.literal("umfrageablauf").then(Commands.argument("nr", IntegerArgumentType.integer(1)).executes(ctx -> {
+					String r = Umfrage.ablaufen(IntegerArgumentType.getInteger(ctx, "nr"));
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest umfrageablauf: " + r), false);
+					return 1;
+				})))
+				// Zerlegen von "/umfrage neu ..." mit fester Uhrzeit 04.12.2026 18:00 (Berlin), damit Zeitangaben pruefbar sind
+				.then(Commands.literal("umfragezerlegen").then(Commands.argument("text", StringArgumentType.greedyString()).executes(ctx -> {
+					long jetzt = java.time.ZonedDateTime.of(2026, 12, 4, 18, 0, 0, 0, java.time.ZoneId.of("Europe/Berlin")).toInstant().toEpochMilli();
+					String text = StringArgumentType.getString(ctx, "text");
+					boolean en = text.startsWith("EN ");
+					Umfrage.Plan p = Umfrage.zerlegen(en ? text.substring(3) : text, jetzt, en);
+					String r = p.fehlerDe() != null ? "fehler=" + p.fehlerDe() + " | " + p.fehlerEn()
+							: "ende=" + java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm").format(
+									java.time.Instant.ofEpochMilli(p.ende()).atZone(java.time.ZoneId.of("Europe/Berlin")))
+							+ " gekuerzt=" + p.gekuerzt() + " anonym=" + p.anonym() + " mehrfach=" + p.mehrfach()
+							+ " frage=" + p.frage() + " antworten=" + p.antworten();
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest umfragezerlegen: " + r), false);
+					return 1;
+				})))
+				.then(Commands.literal("umfrageneuladen").executes(ctx -> {
+					String r = Umfrage.neuLaden();
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest umfrageneuladen: " + r), false);
+					return 1;
+				}))
+				.then(Commands.literal("rolleablauf").then(Commands.argument("name", StringArgumentType.word()).executes(ctx -> {
+					String r = Rolle.ablaufen(StringArgumentType.getString(ctx, "name"));
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest rolleablauf: " + r), false);
+					return 1;
+				})))
+				.then(Commands.literal("rollebald").then(Commands.argument("name", StringArgumentType.word()).executes(ctx -> {
+					String r = Rolle.bald(StringArgumentType.getString(ctx, "name"));
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest rollebald: " + r), false);
+					return 1;
+				})))
+				.then(Commands.literal("rollestand").executes(ctx -> {
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest rollestand: " + Rolle.stand()), false);
+					return 1;
+				}))
+				.then(Commands.literal("rolleneuladen").executes(ctx -> {
+					String r = Rolle.neuLaden();
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest rolleneuladen: " + r), false);
+					return 1;
+				}))
+				.then(Commands.literal("umfrageleeren").executes(ctx -> {
+					Umfrage.leeren();
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest umfrageleeren: ok"), false);
+					return 1;
+				}))
 				.then(Commands.literal("shopanzahl").then(Commands.argument("pos", BlockPosArgument.blockPos())
 						.then(Commands.argument("anzahl", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
 							String r;

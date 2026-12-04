@@ -12,8 +12,9 @@ import re
 
 
 class Fall:
-    def __init__(self, name, befehle, ja=(), nein=(), warten=1.5, pruef=None, sprache_egal=False):
+    def __init__(self, name, befehle, ja=(), nein=(), warten=1.5, pruef=None, sprache_egal=False, mit_lp=False):
         self.name, self.befehle, self.ja, self.nein, self.warten = name, befehle, list(ja), list(nein), warten
+        self.mit_lp = mit_lp  # True = laeuft im zweiten Durchgang MIT LuckPerms (testlauf-lp.log)
         self.pruef = pruef
         self.sprache_egal = sprache_egal
 
@@ -70,8 +71,13 @@ FAELLE = [
 
     # ---------------- Icons
     Fall("icons", ["execute as Testi run trigger icons", "execute as FtTestEn run trigger icons"],
-         ja=[an("Testi", "Chat-Icons"), an("FtTestEn", "Chat icons"), an("Testi", ":herz:"), an("FtTestEn", ":herz:"),
-             an("Testi", "Dazu alle englischen Emoji"), an("FtTestEn", "Plus all emoji names")]),
+         ja=[an("Testi", "Chat-Icons"), an("FtTestEn", "Chat icons"), an("Testi", ":herz:"), an("FtTestEn", ":heart:"), an("FtTestEn", ":crown:"), an("Testi", ":krone:"),
+             an("Testi", "Englische Namen gehen auch \\(wie in Discord"), an("FtTestEn", "Same names as in Discord")],
+         nein=[an("FtTestEn", ":herz:   "), an("FtTestEn", ":krone:   "), an("Testi", ":heart:   "), an("Testi", ":crown:   ")]),
+    # Englische Namen (= Discord-Namen) ergeben dasselbe Zeichen wie die deutschen
+    Fall("icons_englische_namen", ["schutztest vollchat FtTestEn E1 :heart: :crown: :skull_crossbones: :thumbsup: :trident:",
+                                   "schutztest vollchat Testi D1 :herz: :krone: :totenkopf: :daumen:", "SLEEP1"],
+         ja=[r"SONDE chat an Testi: .*CopyToClipboard\[value=E1 ❤ 👑 ☠ 👍 🔱\]", r"SONDE chat an FtTestEn: .*CopyToClipboard\[value=D1 ❤ 👑 ☠ 👍\]"]),
 
     # ---------------- Handbuch
     Fall("buch", ["clear Testi", "clear FtTestEn", "execute as Testi run trigger buch", "execute as FtTestEn run trigger book", "SLEEP1",
@@ -241,3 +247,18 @@ FAELLE += faelle_discord.FAELLE
 import faelle_shopkiste  # noqa: E402
 
 FAELLE += faelle_shopkiste.FAELLE
+
+# Kistentum gegen J-Hopper (N2) steht in faelle_glaube.py
+import faelle_glaube  # noqa: E402
+
+FAELLE += faelle_glaube.FAELLE
+
+# Umfragen (N1) stehen in faelle_umfrage.py (ganz am Ende: der Fall "beitreten" laesst Spieler neu beitreten)
+import faelle_umfrage  # noqa: E402
+
+FAELLE += faelle_umfrage.FAELLE
+
+# Rollen-Umschalter (N5) steht in faelle_rolle.py - zweiter Durchgang MIT LuckPerms
+import faelle_rolle  # noqa: E402
+
+FAELLE += faelle_rolle.FAELLE

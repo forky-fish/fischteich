@@ -147,3 +147,12 @@ FAELLE += [
                                          "execute at FtTestEn run setblock ~-3 ~1 ~ air", "clear FtTestEn"],
          ja=[an("FtTestEn", r"Item per purchase: 1× .* · Several per purchase: click the item in the menu, then \+")]),
 ]
+
+# Hinweis "mehrere pro Kauf" auch fuer Stapelgroesse unter 64 (Enderperlen 16), nicht fuer 64er-Stapel (Kabeljau)
+FAELLE += [
+    Fall("shop_hinweis_enderperlen_16", shop_mit("minecraft:ender_pearl 1", '{Slot:0b,id:"minecraft:ender_pearl",count:16}', 1) + ABBAU,
+         ja=[an("Testi", r"Ware pro Kauf: 1× .* · Mehrere pro Kauf: das Item im Menü anklicken, dann \+")]),
+    Fall("shop_kein_hinweis_bei_64er_stapel", shop_mit("minecraft:cod 1", '{Slot:0b,id:"minecraft:cod",count:10}', 1) + ABBAU,
+         ja=[an("Testi", r"Ware pro Kauf: 1× ")],
+         nein=[an("Testi", r"Mehrere pro Kauf")]),
+]

@@ -39,7 +39,7 @@ EIGENE = {"fischteich-schutz-1.0.0.jar": "mods/fischteich-schutz",
           "fischteich-heilung-1.0.0.jar": "mods/creeper-heilung"}
 
 
-def vorbereiten():
+def vorbereiten(mit_lp=False):
     mods = os.path.join(SERVER, "mods")
     for jar, ordner in EIGENE.items():
         quelle = os.path.join(REPO, ordner, "build", "libs", jar)
@@ -51,10 +51,11 @@ def vorbereiten():
     shutil.copy(os.path.join(REPO, "server", "config", "mc2discord.toml"), os.path.join(SERVER, "config"))
     beiseite = os.path.join(SERVER, "mods-weg")
     os.makedirs(beiseite, exist_ok=True)
-    for jar in WEG:
-        if os.path.exists(os.path.join(mods, jar)):
-            shutil.move(os.path.join(mods, jar), os.path.join(beiseite, jar))
-    shutil.copy(PERM_API, mods)
+    if not mit_lp:
+        for jar in WEG:
+            if os.path.exists(os.path.join(mods, jar)):
+                shutil.move(os.path.join(mods, jar), os.path.join(beiseite, jar))
+        shutil.copy(PERM_API, mods)
     welt = os.path.join(SERVER, "testwelt")
     if os.path.exists(welt):
         shutil.rmtree(welt)
@@ -172,7 +173,7 @@ def sprachfehler(log, faelle_liste):
         marke = MARKE.search(zeile)
         if marke:
             fall = marke.group(1)
-        if fall is None or fall in egal:
+        if fall is None or fall in egal or fall == "ENDE":  # nach ENDE: Start des LuckPerms-Durchgangs (Beitreten)
             continue
         m = SONDE.search(zeile)
         if not m or m.group(1) not in erwartet:
@@ -226,17 +227,15 @@ def discord_pruefen(log):
     return fehler
 
 
-def main():
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    auswahl = sys.argv[1:]
-    liste = [f for f in faelle.FAELLE if not auswahl or any(a in f.name for a in auswahl)]
-    vorbereiten()
+def durchgang(liste, mit_lp, logname):
+    """Ein Serverstart mit frischer Welt fuer diese Faelle. Liefert das Log (Liste von Zeilen) oder None."""
+    vorbereiten(mit_lp)
     s = None
     try:
         s = Server()
         if not s.bereit.wait(300):
             print("Server kam nicht hoch")
-            return 2
+            return None
         for b in faelle.START:
             if b.startswith("SLEEP"):
                 time.sleep(float(b[5:]))
@@ -253,8 +252,28 @@ def main():
         aufraeumen()
 
     os.makedirs(os.path.join(SERVER, "logs"), exist_ok=True)
-    with open(os.path.join(SERVER, "logs", "testlauf.log"), "w", encoding="utf-8") as f:
+    with open(os.path.join(SERVER, "logs", logname), "w", encoding="utf-8") as f:
         f.write("\n".join(s.log))
+    return s.log
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    auswahl = sys.argv[1:]
+    liste = [f for f in faelle.FAELLE if not auswahl or any(a in f.name for a in auswahl)]
+    ohne = [f for f in liste if not getattr(f, "mit_lp", False)]
+    mit = [f for f in liste if getattr(f, "mit_lp", False)]
+    log = []
+    for teil, mit_lp, name in ((ohne, False, "testlauf.log"), (mit, True, "testlauf-lp.log")):
+        if not teil:
+            continue
+        if mit_lp:
+            print(f"(zweiter Durchgang mit LuckPerms: {len(teil)} Faelle, Log testlauf-lp.log)")
+        zeilen = durchgang(teil, mit_lp, name)
+        if zeilen is None:
+            return 2
+        log += zeilen
+    s = type("Lauf", (), {"log": log})()
 
     teile = abschnitte(s.log)
     gut = schlecht = 0

@@ -85,6 +85,18 @@ public class Einstellungen {
 	/** Universal Shops: Ware, die nicht auf ein Feld passt (z.B. 3 Traenke), geht beim Kaufen direkt ins Inventar. */
 	public boolean shopMehrereKaufen = true;
 
+	/** N1 Umfragen: /umfrage (/poll) und /abstimmen (/vote). */
+	public boolean umfragen = true;
+
+	/** Hoechstens so viele offene Umfragen pro Spieler (Team: unbegrenzt). */
+	public int umfrageMaxProSpieler = 2;
+
+	/** N5 Rollen-Umschalter: /rolle (/role) fuer Owner und Admins. */
+	public boolean rollenUmschalter = true;
+
+	/** So lange gilt eine vorübergehende Rolle (Minuten), dann automatisch zurueck; /rolle verlaengern = wieder voll. */
+	public int rolleMinuten = 60;
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public static Einstellungen laden() {

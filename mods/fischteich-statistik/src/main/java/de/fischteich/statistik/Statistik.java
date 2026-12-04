@@ -33,6 +33,8 @@ import java.util.Optional;
  * Liest die Werte aus den Scoreboards des Fischteich-Datapacks (auch von Spielern, die gerade offline sind).
  */
 public class Statistik implements ModInitializer {
+	static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("fischteich-statistik");
+	static final boolean SELBSTTEST = Boolean.getBoolean("fischteich.statistik.selbsttest");
 
 	/** Kurzname fuer /top, Objective im Datapack, Art der Anzeige. */
 	private record Stat(String id, String objective, boolean stunden, boolean wenigerBesser) {
@@ -60,7 +62,8 @@ public class Statistik implements ModInitializer {
 			new Stat("schrott", "st_debris", false),
 			new Stat("verzaubert", "st_verzaubert", false),
 			new Stat("schlafen", "st_schlafen", false),
-			new Stat("kuchen", "st_kuchen", false));
+			new Stat("kuchen", "st_kuchen", false),
+			new Stat("glaube", Glaube.OBJ, false));   // Kistentum gegen J-Hopper: eigene Anzeige (Glaube.java)
 
 	private static final int TOP = 10;
 
@@ -68,6 +71,32 @@ public class Statistik implements ModInitializer {
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> registrieren(d));
 		Seitenleiste.registrieren();
+		Glaube.registrieren();
+		if (SELBSTTEST) CommandRegistrationCallback.EVENT.register((d, r, u) -> d.register(Commands.literal("glaubetest")
+				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				// glaubetest setzen <Spieler> <Kisten gesetzt> <Trichter gesetzt> <Kisten abgebaut> <Trichter abgebaut>
+				.then(Commands.literal("setzen").then(Commands.argument("spieler", net.minecraft.commands.arguments.EntityArgument.player())
+						.then(Commands.argument("kg", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0))
+						.then(Commands.argument("tg", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0))
+						.then(Commands.argument("ka", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0))
+						.then(Commands.argument("ta", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0)).executes(ctx -> {
+							ServerPlayer p = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "spieler");
+							Glaube.setzen(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "kg"),
+									com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "tg"),
+									com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "ka"),
+									com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "ta"));
+							ctx.getSource().sendSuccess(() -> Component.literal("glaubetest setzen: " + p.getScoreboardName() + " " + Glaube.live(p)), false);
+							return 1;
+						})))))))
+				// glaubetest neu = alles neu rechnen (mit Faktor) und jeden Spieler ins Log schreiben
+				.then(Commands.literal("neu").executes(ctx -> {
+					Glaube.aktualisieren(ctx.getSource().getServer(), true);
+					ctx.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT, "glaubetest faktor=%.4f spieler=%d", Glaube.faktor, Glaube.stand.size())), false);
+					for (Glaube.Ergebnis e : Glaube.stand.values())
+						ctx.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT, "glaubetest %s K=%.2f T=%.2f prozentK=%d titel=%s/%s",
+								e.name(), e.k(), e.t(), e.prozentK(), Glaube.titel(e, false), Glaube.titel(e, true))), false);
+					return 1;
+				}))));
 		// nur lokaler Testserver (-Dfischteich.statistik.selbsttest=true): zeigt die Anzeige eines Eintrags
 		if (Boolean.getBoolean("fischteich.statistik.selbsttest")) CommandRegistrationCallback.EVENT.register((d, r, u) ->
 				d.register(Commands.literal("seitentest").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
@@ -130,10 +159,14 @@ public class Statistik implements ModInitializer {
 		for (Stat s : STATS) {
 			Objective o = sb.getObjective(s.objective());
 			if (o == null) continue;
+			MutableComponent teil;
+			if (s.id().equals("glaube")) {
+				teil = glaubeTeil(wer, en);
+			} else {
 			List<PlayerScoreEntry> liste = sortiert(sb, o);
 			int wert = wertVon(sb, o, wer);
 			int platz = platz(liste, wert);
-			MutableComponent teil = Component.empty()
+			teil = Component.empty()
 					.append(Component.literal(" ▸ ").withStyle(ChatFormatting.DARK_AQUA))
 					.append(o.getDisplayName().copy())
 					.append(Component.literal(" " + format(s, wert)).withStyle(st -> st.withColor(farbe(liste, wert, s.wenigerBesser()))
@@ -141,6 +174,7 @@ public class Statistik implements ModInitializer {
 					.append(Component.literal(wert > 0 ? "  #" + platz : "").withStyle(farbe(liste, wert, s.wenigerBesser())))
 					.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/rangliste " + s.id()))
 							.withHoverEvent(new HoverEvent.ShowText(Component.literal(en ? "Ranking: /rangliste " + s.id() : "Rangliste: /rangliste " + s.id()))));
+			}
 			if (zeile == null) {
 				zeile = teil;
 			} else {
@@ -169,7 +203,8 @@ public class Statistik implements ModInitializer {
 		for (Stat s : STATS) {
 			Objective o = sb.getObjective(s.objective());
 			if (o == null) continue;
-			zeile.append(Component.empty().append(Component.literal("[")).append(o.getDisplayName().copy()).append(Component.literal("]"))
+			Component name = s.id().equals("glaube") ? Component.literal(en ? "Faith" : "Glaube").withStyle(ChatFormatting.GOLD) : o.getDisplayName().copy();
+			zeile.append(Component.empty().append(Component.literal("[")).append(name).append(Component.literal("]"))
 					.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/rangliste " + s.id()))
 							.withHoverEvent(new HoverEvent.ShowText(Component.literal("/rangliste " + s.id())))));
 			zeile.append(Component.literal(" "));
@@ -202,6 +237,7 @@ public class Statistik implements ModInitializer {
 		}
 		Stat vor = STATS.get((idx + STATS.size() - 1) % STATS.size());
 		Stat nach = STATS.get((idx + 1) % STATS.size());
+		if (s.id().equals("glaube")) return glaubeTop(q, en, vor, nach);
 		q.sendSystemMessage(Component.empty()
 				.append(knopf(" ◀ ", "/rangliste " + vor.id()))
 				.append(Component.literal("━━ ").withStyle(ChatFormatting.DARK_AQUA))
@@ -241,6 +277,74 @@ public class Statistik implements ModInitializer {
 		return liste.size();
 	}
 
+	// ------------------------------------------------------------ Kistentum gegen J-Hopper
+
+	private static MutableComponent glaubeTeil(String wer, boolean en) {
+		Glaube.Ergebnis e = Glaube.stand.get(wer);
+		MutableComponent teil = Component.empty()
+				.append(Component.literal(" ▸ ").withStyle(ChatFormatting.DARK_AQUA))
+				.append(Component.literal(en ? "Faith" : "Glaube"));
+		if (e == null) {
+			teil.append(Component.literal(en ? " none yet" : " noch keiner").withStyle(ChatFormatting.GRAY));
+		} else {
+			teil.append(Component.literal(" " + Glaube.zeichen(e) + " " + Glaube.kurz(e, en)).withStyle(st -> st.withColor(Glaube.farbe(e))
+					.withHoverEvent(new HoverEvent.ShowText(Component.literal(Glaube.details(e, en))))));
+		}
+		return teil.withStyle(st -> st.withClickEvent(new ClickEvent.RunCommand("/rangliste glaube")));
+	}
+
+	private static int glaubeTop(CommandSourceStack q, boolean en, Stat vor, Stat nach) {
+		q.sendSystemMessage(Component.empty()
+				.append(knopf(" ◀ ", "/rangliste " + vor.id()))
+				.append(Component.literal("━━ ").withStyle(ChatFormatting.DARK_AQUA))
+				.append(Component.literal(Glaube.ueberschrift(en)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+				.append(Component.literal(" ━━").withStyle(ChatFormatting.DARK_AQUA))
+				.append(knopf(" ▶ ", "/rangliste " + nach.id())));
+		String ich = q.getEntity() instanceof ServerPlayer p ? p.getScoreboardName() : null;
+		int n = 0;
+		for (int seite : new int[]{1, -1}) {
+			List<Glaube.Ergebnis> liste = new ArrayList<>();
+			for (Glaube.Ergebnis e : Glaube.stand.values()) if (e.seite() == seite) liste.add(e);
+			liste.sort(Comparator.comparingInt(Glaube.Ergebnis::eigene).reversed().thenComparing(Glaube.Ergebnis::name, String.CASE_INSENSITIVE_ORDER));
+			q.sendSystemMessage(Component.literal((seite > 0 ? " ▣ " : " ▼ ") + Glaube.lager(seite, en) + " (" + liste.size() + ")")
+					.withStyle(seite > 0 ? ChatFormatting.GOLD : ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+			if (liste.isEmpty()) q.sendSystemMessage(Component.literal(en ? "   Nobody yet." : "   Noch niemand.").withStyle(ChatFormatting.GRAY));
+			for (int i = 0; i < Math.min(TOP, liste.size()); i++) {
+				Glaube.Ergebnis e = liste.get(i);
+				int platz = 1;
+				for (Glaube.Ergebnis x : liste) if (x.eigene() > e.eigene()) platz++;
+				q.sendSystemMessage(Component.empty()
+						.append(Component.literal(String.format("   %2d. ", platz)).withStyle(Glaube.farbe(e)))
+						.append(Component.literal(e.name()).withStyle(e.name().equals(ich) ? ChatFormatting.YELLOW : ChatFormatting.WHITE))
+						.append(Component.literal("  " + Glaube.kurz(e, en)).withStyle(st -> st.withColor(Glaube.farbe(e))
+								.withHoverEvent(new HoverEvent.ShowText(Component.literal(Glaube.details(e, en)))))));
+				n++;
+			}
+		}
+		List<String> offen = new ArrayList<>();
+		for (Glaube.Ergebnis e : Glaube.stand.values()) if (e.seite() == 0) offen.add(e.name());
+		if (!offen.isEmpty()) q.sendSystemMessage(Component.literal((en ? " ◆ Undecided: " : " ◆ Unentschieden: ") + String.join(", ", offen)).withStyle(ChatFormatting.GRAY));
+		if (ich != null) {
+			Glaube.Ergebnis e = Glaube.stand.get(ich);
+			q.sendSystemMessage(Component.literal(e == null
+					? (en ? " You: no faith yet – place chests or hoppers!" : " Du: noch kein Glaube – setz Kisten oder Trichter!")
+					: (en ? " You: " : " Du: ") + Glaube.kurz(e, en) + (e.seite() == 0 ? "" : " (" + Glaube.lager(e.seite(), en) + ")")).withStyle(ChatFormatting.YELLOW));
+		}
+		q.sendSystemMessage(Component.literal(String.format(en ? Locale.ROOT : Locale.GERMANY, en
+				? " Chests placed = Chestianity, hoppers placed = J-Hopper, mining counts half for the other side · hopper factor %.2f"
+				: " Kisten setzen = Kistentum, Trichter setzen = J-Hopper, Abbauen zählt halb für die andere Seite · Trichter-Faktor %.2f",
+				Glaube.faktor)).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+		q.sendSystemMessage(Component.empty()
+				.append(knopf("[◀ " + (en ? "back" : "zurück") + "]", "/rangliste " + vor.id()))
+				.append(Component.literal("  "))
+				.append(knopf("[" + (en ? "all" : "alle") + "]", "/rangliste"))
+				.append(Component.literal("  "))
+				.append(knopf("[" + (en ? "my stats" : "meine Statistik") + "]", "/stats"))
+				.append(Component.literal("  "))
+				.append(knopf("[" + (en ? "next" : "weiter") + " ▶]", "/rangliste " + nach.id())));
+		return n;
+	}
+
 	// ------------------------------------------------------------ Hilfen
 
 	private static List<String> spieler(ServerScoreboard sb) {
@@ -251,7 +355,7 @@ public class Statistik implements ModInitializer {
 		return namen;
 	}
 
-	private static boolean echt(String name) {
+	static boolean echt(String name) {
 		return !name.isEmpty() && name.charAt(0) != '#' && name.charAt(0) != '$' && !name.contains("-");
 	}
 
@@ -334,7 +438,10 @@ public class Statistik implements ModInitializer {
 	/** Sprache aus dem Datapack: /trigger language setzt ft_lang = 1. */
 	private static boolean englisch(CommandSourceStack q) {
 		if (!(q.getEntity() instanceof ServerPlayer p)) return false;
-		ServerScoreboard sb = q.getServer().getScoreboard();
+		return englisch(q.getServer().getScoreboard(), p);
+	}
+
+	static boolean englisch(ServerScoreboard sb, ServerPlayer p) {
 		Objective o = sb.getObjective("ft_lang");
 		if (o == null) return false;
 		ReadOnlyScoreInfo info = sb.getPlayerScoreInfo(p, o);

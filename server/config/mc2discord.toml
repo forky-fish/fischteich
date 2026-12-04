@@ -94,7 +94,7 @@ lang = "en_us"
 	# Set the format of the player name appearing next to chat message when using webhook mode ("player" and "global" variables are available)
 	webhook_display_name = "${player_display_name}"
 	# URL used to get players head, must be a valid URL to an image ("player" and "global" variables are available)
-	webhook_avatar_api = "https://mc-heads.net/head/${player_uuid}/right"
+	webhook_avatar_api = "https://visage.surgeplay.com/head/128/${player_uuid}?y=70"
 	# Format used for messages sent in minecraft chat. ("${reply}", "${attachments}", "member", "message", "global" and minecraft formatting variables are available)
 	minecraft_chat_format = "${color_start|#5865F2}[Discord]${color_end} ${color_start|top_role}${member_display_name}${color_end}: ${reply}${message} ${attachments}"
 	# Replace ${reply} in minecraft_chat_format if the message has a referenced message. ("member" (author of the referenced message) and "global" variables are available).

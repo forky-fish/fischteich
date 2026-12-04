@@ -121,12 +121,14 @@ BERECHNET = [
     ("st_km", ["Kilometer"], "green"),
     ("st_flugkm", [tr("item.minecraft.elytra"), " (km)"], "white"),
     ("st_schaden", [tr("stat.minecraft.damage_dealt"), " (❤)"], "red"),
+    # Kistentum gegen J-Hopper: Werte + Titel setzt die Statistik-Mod (Titel pro Spieler in seiner Sprache)
+    ("st_glaube", ["Kistentum ⚔ J-Hopper"], "gold"),
 ]
 
 # Seitenleiste: "EVENT" zeigt waehrend eines Angel-Wettbewerbs dessen Rangliste, sonst die Fische
 SEITEN = ["kills", "tode", "zeit", "st_abgebaut", "st_diamanten", "EVENT", "PROJEKT", "st_km",
           "st_flugkm", "st_creeper", "st_spielerkills", "st_handel", "st_spruenge", "st_zuechten",
-          "st_schaden", "st_debris", "EVENT", "st_verzaubert", "st_schlafen", "st_kuchen"]
+          "st_schaden", "st_debris", "EVENT", "st_verzaubert", "st_schlafen", "st_kuchen", "st_glaube"]
 
 # Alle abbaubaren Bloecke (aus dem offiziellen 26.3-Register) fuer "Bloecke abgebaut"
 BLOECKE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bloecke_26.3.json")))["bloecke"]
@@ -448,6 +450,7 @@ def build_functions():
         zeile("/trigger statistik", "Seitenleiste ein-/ausblenden", "show/hide the sidebar", befehl_en="/trigger stats"),
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger icons", "alle Chat-Icons wie :herz: zum Anklicken", "all chat icons like :heart: to click"),
+        zeile("/umfrage", "Umfrage starten oder abstimmen · /umfrage hilfe", "start a poll or vote · /poll help", befehl_en="/poll"),
         zeile("/chatverlauf", "nachlesen, was im Chat stand (Seite 1 = das Neueste)", "read what was in the chat (page 1 = newest)",
               befehl_en="/chathistory"),
         zeile("/trigger notizbuch", "das gemeinsame Notizbuch: alle schreiben in dasselbe Buch",
@@ -483,7 +486,7 @@ def build_functions():
               "Endertruhe). Signieren geht nicht.", "the shared notebook: whatever you write, everyone sees it (after about 1 s, "
               "in the ender chest too). It can't be signed.", befehl_en="/trigger notebook"),
         zeile("/trigger icons", "alle Chat-Icons: :herz: wird ❤, :stern: ★, :fisch: 🐟 – irgendwo im Satz",
-              "all chat icons: :herz: becomes ❤, :stern: ★, :fisch: 🐟 – anywhere in a message"),
+              "all chat icons: :heart: becomes ❤, :star: ★, :fish: 🐟 – anywhere in a message, same names as in Discord"),
         zeile("Chat kopieren", "Klick auf eine Nachricht kopiert ihren Text, z. B. Koordinaten (einfügen mit STRG+V)",
               "click a message to copy its text, e.g. coordinates (paste with CTRL+V)", False, befehl_en="Copy chat"),
         zeile("Amboss", "Umbenennen kostet keine Level mehr – beim Reparieren zahlst du nur das Reparieren",
@@ -498,6 +501,14 @@ def build_functions():
               "Bei Events kann der Owner Teleports eine Zeit lang sperren (Enderperlen gehen)",
               "/tpa, /tpahere, /home and /back together 2× in 10 minutes (mod 5×, admin 10×) – /spawn always works. "
               "During events the owner can block teleports for a while (ender pearls work)", False),
+        zeile("/umfrage", "Umfragen für alle: /umfrage neu Frage? | A | B – abstimmen per Klick, Stimme ändern geht, "
+              "läuft 30 Min. (bis 72 Std., z. B. 20:30 oder 2h), auch anonym oder mit mehreren Antworten",
+              "polls for everyone: /poll new Question? | A | B – vote by clicking, you can change your vote, runs 30 min "
+              "(up to 72 h, e.g. 20:30 or 2h), also anonymous or with several answers", befehl_en="/poll"),
+        zeile("Kistentum", "Kisten setzen = Kistentum, Trichter setzen = Zeugen J-Hoppers: dein Titel (vom Ablasszahler bis "
+              "zum Papst) steht in /stats, /top glaube und der Seitenleiste",
+              "placing chests = Chestianity, placing hoppers = Jehopper's Witnesses: your title (from Indulgence Payer "
+              "to Pope) is shown in /stats, /top glaube and the sidebar", False, befehl_en="Chestianity"),
         zeile("Seitenleiste", "große Zahlen kurz (65,6 K · 1,25 M), auch für Spieler, die gerade offline sind",
               "big numbers short (65,6 K · 1,25 M), also for players who are offline", False, befehl_en="Sidebar"),
         zeile("", "Was in 1.1 neu war (Projekte, /stats, /top, Unterm Namen, Creeper-Heilung …) steht im Handbuch: /trigger buch",
@@ -956,7 +967,7 @@ def build_functions():
     # ---------------- Seitenleiste: grosse Zahlen kurz (950 · 8,21 K · 65,6 K · 187 K · 1,25 M · 2,1 G)
     # Wie /stats: 3 Stellen, gerundet. Feste Anzeige pro Spieler und Wert; bleibt gespeichert, auch offline.
     k = f"{NS}:kurz"
-    kurz_objs = [o for o in SEITEN if o not in ("EVENT", "PROJEKT", "zeit")]
+    kurz_objs = [o for o in SEITEN if o not in ("EVENT", "PROJEKT", "zeit", "st_glaube")]
     kurz_objs += ["st_fische", "st_platziert", "ft_event"] + [f"pj{n}" for n in PROJEKTE]
     kurz_objs = list(dict.fromkeys(kurz_objs))
     z = []
@@ -1095,7 +1106,15 @@ def icon_text(wert):
 def icons_bauen():
     pfad = os.path.join(ROOT, "server", "config", "styled-chat.json")
     emo = json.load(open(pfad, encoding="utf-8"))["default"]["emoticons"]
-    eintraege = [(k, v) for k, v in emo.items() if not k.startswith("$")]
+    # deutscher Name -> englischer Name (= Name des Discord-Emojis), siehe datapack/icons_en.json
+    namen = json.load(open(os.path.join(ROOT, "datapack", "icons_en.json"), encoding="utf-8"))
+    de_en = namen["namen"]
+    besonders = ["shrug", "table", "item", "pos"]
+    for k in list(de_en) + list(de_en.values()) + besonders + namen["nur_englisch"]:
+        if k not in emo:
+            raise SystemExit(f"Abbruch: Icon :{k}: steht in icons_en.json, aber nicht in styled-chat.json")
+    liste_de = [(k, emo[k]) for k in besonders + list(de_en)]
+    liste_en = [(k, emo[k]) for k in besonders + list(de_en.values()) + namen["nur_englisch"]]
 
     def teil(k, v, sprache):
         name = f":{k}:"
@@ -1105,6 +1124,10 @@ def icons_bauen():
             zeichen = icon_text(v)
         hover = ("Klicken: in den Chat schreiben · Shift+Klick: anhängen" if sprache == 0
                  else "Click: write into chat · Shift+click: append")
+        if sprache == 0 and k in de_en:
+            hover += f"\nEnglisch und in Discord: :{de_en[k]}:"
+        elif sprache == 1 and k not in besonders:
+            hover += "\nSame name in Discord"
         return {"text": "", "extra": [zeichen, {"text": f" {name}", "color": "gray"}, {"text": "   "}],
                 "insertion": name + " ",
                 "click_event": {"action": "suggest_command", "command": name + " "},
@@ -1116,18 +1139,14 @@ def icons_bauen():
              {"text": " ━━━━━", "color": "dark_aqua"}])
     z += say({"text": "Irgendwo in die Nachricht schreiben, mit Doppelpunkten:", "color": "yellow"},
              {"text": "Write anywhere in your message, with colons:", "color": "yellow"})
-    # Deutsche zuerst die deutschen Kuerzel, Englische zuerst die englischen; :item:, :pos: usw. dazwischen
-    besonders = [e for e in eintraege if e[0] in ("shrug", "table", "item", "pos")]
-    englisch = [e for e in eintraege[:eintraege.index(besonders[-1])] if e not in besonders]
-    deutsch = [e for e in eintraege if e not in besonders and e not in englisch]
-    liste_de, liste_en = deutsch + besonders + englisch, englisch + besonders + deutsch
-    for i in range(0, len(eintraege), ICON_PRO_ZEILE):
+    # Deutsche sehen die deutschen Namen, Englische die englischen (= Discord-Namen); :item:, :pos: usw. vorne
+    for i in range(0, max(len(liste_de), len(liste_en)), ICON_PRO_ZEILE):
         z += say(["", *[teil(k, v, 0) for k, v in liste_de[i:i + ICON_PRO_ZEILE]]],
                  ["", *[teil(k, v, 1) for k, v in liste_en[i:i + ICON_PRO_ZEILE]]])
-    z += say({"text": "Dazu alle englischen Emoji-Namen (:smile: :fire: :heart: …) · \":\" tippen + TAB zeigt Vorschläge",
-              "color": "dark_gray", "italic": True},
-             {"text": "Plus all emoji names (:smile: :fire: :heart: …) · type \":\" + TAB for suggestions",
-              "color": "dark_gray", "italic": True})
+    z += say({"text": "Englische Namen gehen auch (wie in Discord: :heart: :star: :fire: …) · Maus drauf zeigt sie · "
+                      "\":\" tippen + TAB zeigt Vorschläge", "color": "dark_gray", "italic": True},
+             {"text": "Same names as in Discord · plus all other emoji names (:smile: :rocket: …) · "
+                      "type \":\" + TAB for suggestions", "color": "dark_gray", "italic": True})
     z += ["scoreboard players set @s icons 0"]
     fn("icons", z)
 
