@@ -215,7 +215,11 @@ def discord_pruefen(log):
             fehler.append("Mc2Discord: " + z[:200])
     with open(os.path.join(SERVER, "config", "mc2discord.toml"), encoding="utf-8") as f:
         cfg = f.read()
-    for muss in ['broadcast_commands = ["say", "me"]', 'slash_command = false', 'allowed_mention = ["USER"]',
+    if (len(re.findall(r"(?m)^\s*\[\[Channels\.Channel\]\]", cfg)) != 2
+            or len(re.findall(r"(?m)^\s*\[\[Commands\.Permission\]\]", cfg)) != 2):
+        fehler.append("Mc2Discord hat Kanaele oder Befehls-Rechte aus der Config entfernt")
+    for muss in ['broadcast_commands = ["say", "me"]', 'subscriptions = ["logs", "command"]', 'permission_level = 4',
+                 'permission_level = -1', 'allowed_mention = ["USER"]',
                  '"player_death", "chat"]', 'Der Fischteich ist online', '${color_start|#5865F2}[Discord]']:
         if muss not in cfg:
             fehler.append(f"Mc2Discord hat die Config veraendert, fehlt: {muss}")

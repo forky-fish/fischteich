@@ -31,6 +31,12 @@ lang = "en_us"
 		# If true, messages sent in this channel will not trigger push or desktop notifications (like @silent in the Discord client)
 		silent = false
 
+	[[Channels.Channel]]
+		id = 0
+		subscriptions = ["logs", "command"]
+		mode = "PLAIN_TEXT"
+		silent = true
+
 # Messages content configuration
 # Variables (${xxx}) are replaced by corresponding values (see complete list of variables: https://github.com/DenisD3D/Mc2Discord/wiki/Variables)
 # "global" variables may be used in any field
@@ -55,7 +61,7 @@ lang = "en_us"
 	# If true, commands result are sent in a code block (```result```)
 	use_codeblocks = true
 	# If true, the /mc Discord slash command can be used in the channels subscribed to "command", with autocompletion of the Minecraft commands
-	slash_command = false
+	slash_command = true
 	# Commands permissions configuration.
 	# One [[Commands.Permission]] block should be created per Discord channel you want to setup
 	[[Commands.Permission]]
@@ -64,7 +70,12 @@ lang = "en_us"
 		# Minecraft permission level that will be allowed, all commands up to that level will be available (-1 <=> No commands, 0 <=> all non-op commands, 3 <=> all op commands)
 		permission_level = -1
 		# List of commands that will be allowed in addition of the permission level
-		commands = [""]
+		commands = []
+
+	[[Commands.Permission]]
+		id = 0
+		permission_level = 4
+		commands = []
 
 # Enable additional features
 # Executing "/mc2discord restart" is required to generate feature-related parts of the configuration file

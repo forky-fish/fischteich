@@ -37,7 +37,8 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   `shopMehrereKaufen`. Handbuch 1.2 mit Seite „Shop-Kiste“
 - **Discord-Brücke** (Mod Mc2Discord 4.4.0, Config `server/config/mc2discord.toml`): Chat in beide Richtungen, im Kanal
   mit Spielerkopf; dazu Server online/offline, Beitreten/Verlassen und Tode. Keine Erfolge, keine Datapack-Meldungen
-  (`tellraw` wird nicht gespiegelt), keine Befehle aus Discord, aus dem Spiel keine Rollen- oder @everyone-Erwähnungen.
+  (`tellraw` wird nicht gespiegelt), aus dem Spiel keine Rollen- oder @everyone-Erwähnungen. Zweiter, privater
+  Kanal als Konsole: Server-Log (stumm) und Befehle per `/mc` – nur für die eine eingetragene Discord-ID des Owners.
   Token und Kanal-ID stehen nur auf dem Server, nicht im Repo
 - Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler
 - Alles auf Deutsch und Englisch, auch die Admin-Meldungen (Projekte, Spawn, Seitenleiste, Spam-Schutz-Stand)
