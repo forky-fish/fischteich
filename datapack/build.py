@@ -152,7 +152,7 @@ HAUPTPLATZ = {
 
 DUMMIES = ["ft_lang", "ft_konst", "ft_cd", "ft_afk", "ft_msv", "ft_buchv", "ft_buchausg",
            "ft_px", "ft_pz", "ft_ry", "ft_px0", "ft_pz0", "ft_ry0", "ft_tx", "ft_ty", "ft_tz", "ft_rev", "ft_unter", "ft_unterwahl",
-           "ft_tpsperre"]  # ft_tpsperre setzt die Schutz-Mod: 1 = Teleport gesperrt, #rest = Restminuten
+           "ft_tpsperre", "ft_tprest"]  # setzt die Schutz-Mod: ft_tpsperre 1 = gesperrt fuer alle, 2 = nur dieser Spieler; ft_tprest = seine Restminuten
 
 # Server-Projekte (Hauptplatz, Bruecke ...): feste Plaetze 1..8
 PROJEKTE = range(1, 9)
@@ -327,7 +327,9 @@ def build_functions():
 
     # ---------------- Seitenleiste wechseln
     n = len(SEITEN)
-    z = ["scoreboard players add #seite ft_konst 1",
+    z = ["# Glaubenskrieg (Statistik-Mod setzt #krieg = 1): Seitenleiste zeigt den Kriegsstand, nicht wechseln",
+         f"execute if score #krieg ft_konst matches 1 run return run schedule function {NS}:wechsel {WECHSEL_TICKS}t replace",
+         "scoreboard players add #seite ft_konst 1",
          f"execute if score #seite ft_konst matches {n}.. run scoreboard players set #seite ft_konst 0"]
     for i, obj in enumerate(SEITEN):
         if obj == "PROJEKT":
@@ -451,8 +453,10 @@ def build_functions():
         zeile("/trigger angeln", "Stand im Angel-Wettbewerb", "fishing contest status", befehl_en="/trigger fishing"),
         zeile("/trigger icons", "alle Chat-Icons wie :herz: zum Anklicken", "all chat icons like :heart: to click"),
         zeile("/umfrage", "Umfrage starten oder abstimmen · /umfrage hilfe", "start a poll or vote · /poll help", befehl_en="/poll"),
-        zeile("/chatverlauf", "nachlesen, was im Chat stand (Seite 1 = das Neueste)", "read what was in the chat (page 1 = newest)",
-              befehl_en="/chathistory"),
+        zeile("/chatverlauf", "nachlesen, was im Chat stand (Seite 1 = das Neueste) · suche <Text> · datum <TT.MM.>",
+              "read what was in the chat (page 1 = newest) · search <text> · date <DD.MM.>", befehl_en="/chathistory"),
+        zeile("/glaubenskrieg", "Stand im Glaubenskrieg (Kistentum gegen J-Hopper) · ehrentafel",
+              "holy war status (Chestianity vs J-Hopper) · honours", befehl_en="/holywar"),
         zeile("/trigger notizbuch", "das gemeinsame Notizbuch: alle schreiben in dasselbe Buch",
               "the shared notebook: everyone writes in the same book", befehl_en="/trigger notebook"),
         zeile("/trigger language", "Sprache auf Englisch stellen", "switch to German", befehl_en="/trigger sprache"),
@@ -497,6 +501,12 @@ def build_functions():
               "gespeichert, private Nachrichten (/msg) sehen nur Absender und Empfänger",
               "read everything that was in the chat (page 1 = newest, buttons to scroll) – the chat is saved, "
               "private messages (/msg) are only shown to sender and receiver", befehl_en="/chathistory"),
+        zeile("/chatverlauf suche", "im ganzen Chat suchen · /chatverlauf datum 03.12. springt zu einem Tag",
+              "search the whole chat · /chathistory date 03.12. jumps to a day", befehl_en="/chathistory search"),
+        zeile("/glaubenskrieg", "Glaubenskrieg: Kistentum gegen J-Hopper – nur das andere Lager kann man angreifen, Kills geben Punkte; "
+              "danach wird die Welt zurückgesetzt (Kriegs-Statistik, Chat und Notizbuch bleiben) · /glaubenskrieg ehrentafel",
+              "holy war: Chestianity vs J-Hopper – you can only attack the other camp, kills give points; afterwards the world "
+              "is reset (war stats, chat and notebook stay) · /holywar honours", befehl_en="/holywar"),
         zeile("Teleport", "/tpa, /tpahere, /home und /back zusammen 2× in 10 Minuten (Mod 5×, Admin 10×) – /spawn geht immer. "
               "Bei Events kann der Owner Teleports eine Zeit lang sperren (Enderperlen gehen)",
               "/tpa, /tpahere, /home and /back together 2× in 10 minutes (mod 5×, admin 10×) – /spawn always works. "
@@ -648,13 +658,18 @@ def build_functions():
     fn("statistik_umschalten_afk", z)
 
     # ---------------- TP-Sperre (Schutz-Mod setzt ft_tpsperre, nur der Owner ist ausgenommen)
-    rest = {"score": {"name": "#rest", "objective": "ft_tpsperre"}, "color": "yellow"}
-    fn("tpsperre_meldung", say(
+    rest = score("ft_tprest", "yellow")
+    fn("tpsperre_meldung", [f"execute if score @s ft_tpsperre matches 1 run {l}" for l in say(
         ["", {"text": "Teleportieren ist gerade gesperrt (Event) – noch ", "color": "red"}, rest,
          {"text": " Min. Enderperlen gehen.", "color": "red"}],
         ["", {"text": "Teleporting is blocked right now (event) – ", "color": "red"}, rest,
-         {"text": " min left. Ender pearls still work.", "color": "red"}]))
-    tp_sperre = f"execute if score @s ft_tpsperre matches 1 run return run function {NS}:tpsperre_meldung"
+         {"text": " min left. Ender pearls still work.", "color": "red"}])] +
+       [f"execute if score @s ft_tpsperre matches 2 run {l}" for l in say(
+        ["", {"text": "Teleportieren ist für dich gesperrt – noch ", "color": "red"}, rest,
+         {"text": " Min. Enderperlen gehen.", "color": "red"}],
+        ["", {"text": "Teleporting is blocked for you – ", "color": "red"}, rest,
+         {"text": " min left. Ender pearls still work.", "color": "red"}])])
+    tp_sperre = f"execute if score @s ft_tpsperre matches 1.. run return run function {NS}:tpsperre_meldung"
 
     # ---------------- Spawn
     z = [tp_sperre] + [f"execute if score @s ft_cd matches 1.. run {l}" for l in say(
@@ -1421,7 +1436,7 @@ def projekte_bauen():
                  {"text": " blocks  ", "color": "gray"}, cmd("[take me there]", f"/trigger projects set {10 + n}", "green")])]
         fn(f"p_zeile{n}", z)
 
-        z = [f"execute if score @s ft_tpsperre matches 1 run return run function {NS}:tpsperre_meldung",
+        z = [f"execute if score @s ft_tpsperre matches 1.. run return run function {NS}:tpsperre_meldung",
              f"function {NS}:p_tp_ziel with storage {PS} p{n}",
              f"scoreboard players set @s ft_cd {SPAWN_ABKLINGZEIT}",
              "execute at @s run playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 0.6"]

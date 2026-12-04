@@ -2,6 +2,13 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+repositories {
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+	}
+}
+
 base {
 	archivesName = project.name
 }
@@ -10,6 +17,8 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Rechte-Knoten (LuckPerms), wie in fischteich-schutz; ohne Rechte-Mod gilt die Operator-Stufe
+	compileOnly "maven.modrinth:fabric-permissions-api:0.7.0"
 }
 
 processResources {

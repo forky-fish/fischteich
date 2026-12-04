@@ -52,7 +52,9 @@ Enderperlen gehen trotzdem.
 
 Seite 1 = das Neueste, mit Knöpfen blättern.
 
-Der Chat wird gespeichert. Private Nachrichten (/msg) sehen nur Absender und Empfänger.
+*suche Text* · *datum 03.12.*
+
+/msg sehen nur Absender und Empfänger.
 ---
 # Shop einrichten
 Im Shop-Menü auf ein Item im Inventar:
@@ -83,3 +85,10 @@ Kisten setzen = *Kistentum*, Trichter setzen = *J-Hopper*.
 Vom Ablasszahler bis zum *Papst* – oder bis zum *Großen Trichterpropheten*.
 
 [/top glaube|Wer glaubt was?]
+---
+# Glaubenskrieg
+*Kistentum gegen J-Hopper*: nur das andere Lager angreifen, Kill = 1 Punkt.
+
+Danach wird die Welt zurückgesetzt. Kriegs-Stats, Chat, Notizbuch bleiben.
+
+[/glaubenskrieg ehrentafel|Ehrentafel]

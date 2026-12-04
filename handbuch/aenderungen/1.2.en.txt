@@ -53,7 +53,9 @@ Ender pearls still work.
 
 Page 1 = newest, scroll with the buttons.
 
-The chat is saved. Private messages (/msg) are only shown to sender and receiver.
+*search text* · *date 03.12.*
+
+/msg only for sender and receiver.
 ---
 # Setting up a shop
 In the shop menu, on an item in your inventory:
@@ -84,3 +86,10 @@ Placing chests = *Chestianity*, placing hoppers = *J-Hopper*.
 From Indulgence Payer to *Pope* – or to *Great Hopper Prophet*.
 
 [/top glaube|Who believes what?]
+---
+# Holy war
+*Chestianity vs J-Hopper*: attack only the other camp, kill = 1 point.
+
+Then the world is reset. War stats, chat, notebook stay.
+
+[/holywar honours|Honours]

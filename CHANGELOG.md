@@ -49,6 +49,13 @@ Hier steht, was sich für die Spieler geändert hat. Neue Einträge kommen unter
   eigenen Sprache), `/stats` („Glaube“), `/top glaube`
 - **Chat-Icons**: jedes Icon hat einen englischen Namen = Name des Discord-Emojis (`:heart:`, `:crown:`, `:skull_crossbones:` …);
   `/trigger icons` zeigt Englischen nur die englischen Namen
+- **Glaubenskrieg** (`/glaubenskrieg`, `/holywar`): der Owner startet ihn (vorher Nitrado-Backup, Klick bestätigt), mit Zeit
+  oder bis `ende`; Schaden nur gegen das andere Lager, Kills = Punkte, Keep Inventory an, Claims aus (beides schaltbar),
+  Stand in Seitenleiste und Leiste oben (je Sprache), Warnung 5/1 Min. vor Schluss, Ehrentafel; danach wird die Welt mit dem
+  Backup zurückgesetzt – Kriegs-Statistik, Chat-Verlauf und Notizbuch bleiben (Ordner `fischteich-behalten/`)
+- **TP-Sperre für einzelne Spieler**: `/tpsperre <Spieler> [Minuten|aus]` (gilt auch fürs Team)
+- **Chat-Verlauf**: `/chatverlauf suche <Text>` und `/chatverlauf datum <TT.MM.> [HH:mm]`; im Speicher nur die neuesten 5000,
+  ältere aus der Datei; Datei (und Notizbuch) jetzt in `fischteich-behalten/` statt in der Welt
 - Shop: Hinweis „mehrere pro Kauf“ für alles, was nicht 64 stapelt (z. B. Enderperlen)
 - Handbuch 1.2 mit Seiten „Umfragen“ und „Kistentum“
 - Behoben: Buch und Hilfe sagten „ein Spieler im Bett reicht“ – richtig sind 20 % der Spieler

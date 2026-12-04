@@ -72,6 +72,42 @@ public class Statistik implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((d, r, u) -> registrieren(d));
 		Seitenleiste.registrieren();
 		Glaube.registrieren();
+		Krieg.registrieren();
+		CommandRegistrationCallback.EVENT.register((d, r, u) -> Krieg.befehle(d));
+		if (SELBSTTEST) CommandRegistrationCallback.EVENT.register((d, r, u) -> d.register(Commands.literal("kriegtest")
+				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				// kriegtest schaden|kill <Angreifer> <Opfer>: Treffer wie ein Schlag des Angreifers
+				.then(Commands.argument("art", StringArgumentType.word())
+						.then(Commands.argument("angreifer", net.minecraft.commands.arguments.EntityArgument.player())
+								.then(Commands.argument("opfer", net.minecraft.commands.arguments.EntityArgument.player()).executes(ctx -> {
+									ServerPlayer a = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "angreifer");
+									ServerPlayer o = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "opfer");
+									boolean kill = StringArgumentType.getString(ctx, "art").equals("kill");
+									float vorher = o.getHealth();
+									boolean ok = o.hurtServer((net.minecraft.server.level.ServerLevel) o.level(), o.level().damageSources().playerAttack(a), kill ? 1000f : 2f);
+									float nachher = o.getHealth();
+									ctx.getSource().sendSuccess(() -> Component.literal("kriegtest " + (kill ? "kill" : "schaden") + " " + a.getScoreboardName() + " -> "
+											+ o.getScoreboardName() + ": getroffen=" + ok + " leben " + vorher + " -> " + nachher), false);
+									if (!kill && ok) o.setHealth(o.getMaxHealth());
+									return 1;
+								}))))
+				.then(Commands.literal("ablauf").executes(ctx -> {
+					if (Krieg.daten.aktiv != null) Krieg.daten.aktiv.ende = System.currentTimeMillis() - 1;
+					ctx.getSource().sendSuccess(() -> Component.literal("kriegtest ablauf"), false);
+					return 1;
+				}))
+				.then(Commands.literal("bald").executes(ctx -> {
+					if (Krieg.daten.aktiv != null) Krieg.daten.aktiv.ende = System.currentTimeMillis() + 4 * 60_000L + 30_000L;
+					ctx.getSource().sendSuccess(() -> Component.literal("kriegtest bald"), false);
+					return 1;
+				}))
+				.then(Commands.literal("neuladen").executes(ctx -> {
+					Krieg.laden();
+					ctx.getSource().sendSuccess(() -> Component.literal("kriegtest neuladen: aktiv=" + (Krieg.daten.aktiv != null)
+							+ " kriege=" + Krieg.daten.kriege.size() + " spieler=" + Krieg.daten.spieler.size()
+							+ " keepinventory=" + Krieg.keepInventory(ctx.getSource().getServer())), false);
+					return 1;
+				}))));
 		if (SELBSTTEST) CommandRegistrationCallback.EVENT.register((d, r, u) -> d.register(Commands.literal("glaubetest")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				// glaubetest setzen <Spieler> <Kisten gesetzt> <Trichter gesetzt> <Kisten abgebaut> <Trichter abgebaut>

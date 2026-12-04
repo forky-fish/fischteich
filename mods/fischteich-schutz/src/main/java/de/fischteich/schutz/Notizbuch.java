@@ -178,7 +178,18 @@ public final class Notizbuch {
 	// ---------------- Speichern
 
 	private static void laden(MinecraftServer server) {
-		datei = server.getWorldPath(LevelResource.ROOT).resolve("fischteich-notizbuch.json");
+		// ausserhalb der Welt (fischteich-behalten/), damit das Notizbuch ein Zuruecksetzen der Welt (Glaubenskrieg) ueberlebt
+		Path alt = server.getWorldPath(LevelResource.ROOT).resolve("fischteich-notizbuch.json");
+		datei = ChatVerlauf.ORDNER.resolve("fischteich-notizbuch.json");
+		try {
+			Files.createDirectories(ChatVerlauf.ORDNER);
+			if (Files.exists(alt) && !Files.exists(datei)) {
+				Files.move(alt, datei);
+				Schutz.LOG.info("Notizbuch aus der Welt nach {} verschoben", datei);
+			}
+		} catch (Exception e) {
+			Schutz.LOG.error("Notizbuch: Ordner {} geht nicht: {}", ChatVerlauf.ORDNER, e.toString());
+		}
 		stand = new Stand();
 		try {
 			if (Files.exists(datei)) {

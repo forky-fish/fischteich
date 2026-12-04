@@ -49,3 +49,38 @@ FAELLE = [
          ja=[an("Testi", "/chatverlauf.*nachlesen, was im Chat stand"), an("FtTestEn", "/chathistory.*read what was in the chat"),
              an("Testi", r"private Nachrichten \(/msg\) sehen nur"), an("FtTestEn", r"private messages \(/msg\) are only shown")]),
 ]
+
+# ---------------- Speicher, Datei, Suche, Datum (Owner 05.12.)
+# "schutztest chatarchiv 300 60 Alt" = 300 erfundene Nachrichten "Archiv: Alt0..Alt299", stuendlich ab 01.01.2030 00:00.
+# Mit "chatspeicher 100" liegen nur die neuesten 100 im Speicher, Alt0..Alt~199 muessen aus der Datei kommen.
+FAELLE += [
+    Fall("chatverlauf_alt_aus_datei_und_datum", [
+        "schutz frei Spammi", "SLEEP11", "schutztest chatspeicher 100", "schutztest chatarchiv 300 60 Alt", "SLEEP0.5",
+        sp("Spammi", "chatverlauf datum 01.01.2030 05:00"), sp("FtTestEn", "chathistory date 01.01.2030"),
+        "schutztest chatneuladen", "SLEEP0.5", sp("Testi", "chatverlauf datum 02.01.2030 01:00"),
+        sp("Spammi", "chatverlauf datum 01.01.2031"), sp("Spammi", "chatverlauf datum gestern"), sp("FtTestEn", "chathistory date 99.99.")],
+        ja=[r"chatarchiv: \d+ gesamt, 1[01]\d im Speicher", r"chatneuladen: \d+ gesamt, 100 im Speicher",
+            an("Spammi", "Ab 01\.01\.2030 05:00 \(▶ = erste Nachricht ab dann\):"), an("Spammi", "▶ 01\.01\. 05:00 Archiv: Alt5(?!\\d)"),
+            an("FtTestEn", "From 01\.01\.2030 00:00 \(▶ = first message from then\):"), an("FtTestEn", "▶ 01\.01\. 00:00 Archiv: Alt0(?!\\d)"),
+            an("Testi", "▶ 02\.01\. 01:00 Archiv: Alt25(?!\\d)"),
+            an("Spammi", "Ab 01\.01\.2031 00:00 steht nichts mehr im Chat-Verlauf\."),
+            an("Spammi", "Datum nicht erkannt\. Beispiele: /chatverlauf datum 03\.12\."),
+            an("FtTestEn", "Date not recognised\. Examples: /chathistory date 03\.12\.")],
+        nein=[r"Chat-Verlauf: Nachricht \d+ nicht lesbar"]),
+
+    Fall("chatverlauf_suche", [
+        "schutz frei Spammi", "SLEEP11",
+        sp("Spammi", "chatverlauf suche Alt25"), sp("Spammi", "chatverlauf suchseite 2 Alt25"), sp("FtTestEn", "chathistory search alt29"),
+        sp("Spammi", "chatverlauf suche zzqq"), sp("FtTestEn", "chathistory search zzqq"), sp("Spammi", "chatverlauf suche x"),
+        sp("Spammi", "chatverlauf suche geheim123"), sp("Testi", "chatverlauf suche geheim123"), sp("Spammi", "chatverlauf suchseite 9 Alt25"),
+        "schutztest chatspeicher 5000"],
+        ja=[an("Spammi", "━━ Suche „Alt25“ · 11 Treffer · Seite 1 von 2 ━━"), an("Spammi", "Archiv: Alt259 \[Seite \d+\]"),
+            an("Spammi", "\[« ältere Treffer\]"), an("Spammi", "Seite 2 von 2 ━━"), an("Spammi", "02\.01\. 01:00 Archiv: Alt25 \[Seite \d+\]"),
+            an("Spammi", "\[neuere Treffer »\]"),
+            an("FtTestEn", "━━ Search \"alt29\" · 11 results · page 1 of 2 ━━"), an("FtTestEn", "Archiv: Alt299 \[page \d+\]"),
+            an("Spammi", "Nichts gefunden für „zzqq“\."), an("FtTestEn", "Nothing found for \"zzqq\"\."),
+            an("Spammi", "Bitte mindestens 2 Zeichen suchen\."), an("Spammi", "Nichts gefunden für „geheim123“\."),
+            an("Testi", "1 Treffer · Seite 1 von 1"), an("Testi", "\[privat\] Testi → FtTestEn: geheim123 \[Seite"),
+            an("Spammi", "Es gibt nur 2 Seiten mit Treffern\.")],
+        nein=[an("Spammi", "geheim123 \[")]),
+]

@@ -201,6 +201,28 @@ final class Selbsttest {
 					ctx.getSource().sendSuccess(() -> Component.literal("schutztest rolleneuladen: " + r), false);
 					return 1;
 				}))
+				// Chat-Verlauf: Speichergrenze setzen, n erfundene Nachrichten ab 01.01.2030 00:00 (Abstand Minuten), neu laden, Stand
+				.then(Commands.literal("chatspeicher").then(Commands.argument("n", IntegerArgumentType.integer(1)).executes(ctx -> {
+					Waechter.einstellungen.chatVerlaufSpeicher = IntegerArgumentType.getInteger(ctx, "n");
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest chatspeicher: " + Waechter.einstellungen.chatVerlaufSpeicher), false);
+					return 1;
+				})))
+				.then(Commands.literal("chatarchiv").then(Commands.argument("n", IntegerArgumentType.integer(1, 5000))
+						.then(Commands.argument("abstand", IntegerArgumentType.integer(1))
+								.then(Commands.argument("vorsilbe", StringArgumentType.word()).executes(ctx -> {
+									long start = java.time.ZonedDateTime.of(2030, 1, 1, 0, 0, 0, 0, java.time.ZoneId.of("Europe/Berlin")).toInstant().toEpochMilli();
+									ChatVerlauf.testNachrichten(IntegerArgumentType.getInteger(ctx, "n"), start,
+											IntegerArgumentType.getInteger(ctx, "abstand"), StringArgumentType.getString(ctx, "vorsilbe"));
+									ctx.getSource().sendSuccess(() -> Component.literal("schutztest chatarchiv: " + ChatVerlauf.anzahl()
+											+ " gesamt, " + ChatVerlauf.imSpeicher() + " im Speicher"), false);
+									return 1;
+								})))))
+				.then(Commands.literal("chatneuladen").executes(ctx -> {
+					ChatVerlauf.neuLaden(ctx.getSource().getServer());
+					ctx.getSource().sendSuccess(() -> Component.literal("schutztest chatneuladen: " + ChatVerlauf.anzahl()
+							+ " gesamt, " + ChatVerlauf.imSpeicher() + " im Speicher"), false);
+					return 1;
+				}))
 				.then(Commands.literal("umfrageleeren").executes(ctx -> {
 					Umfrage.leeren();
 					ctx.getSource().sendSuccess(() -> Component.literal("schutztest umfrageleeren: ok"), false);

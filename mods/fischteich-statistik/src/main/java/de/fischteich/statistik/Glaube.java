@@ -213,6 +213,20 @@ final class Glaube {
 		return en ? "undecided" : "unentschieden";
 	}
 
+	private static final java.time.format.DateTimeFormatter UHR = java.time.format.DateTimeFormatter.ofPattern("HH:mm").withZone(ZONE);
+	private static final java.time.format.DateTimeFormatter TAG_UHR = java.time.format.DateTimeFormatter.ofPattern("dd.MM. HH:mm").withZone(ZONE);
+	private static final java.time.format.DateTimeFormatter TAG = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy").withZone(ZONE);
+
+	/** "20:30" (heute) oder "05.12. 20:30". */
+	static String uhr(long ms, boolean en) {
+		var t = java.time.Instant.ofEpochMilli(ms);
+		return t.atZone(ZONE).toLocalDate().equals(LocalDate.now(ZONE)) ? UHR.format(t) : TAG_UHR.format(t);
+	}
+
+	static String datum(long ms, boolean en) {
+		return TAG.format(java.time.Instant.ofEpochMilli(ms));
+	}
+
 	static ChatFormatting farbe(Ergebnis e) {
 		return e.seite() > 0 ? ChatFormatting.GOLD : e.seite() < 0 ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GRAY;
 	}

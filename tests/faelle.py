@@ -258,6 +258,11 @@ import faelle_umfrage  # noqa: E402
 
 FAELLE += faelle_umfrage.FAELLE
 
+# Glaubenskrieg steht in faelle_krieg.py (Faelle bauen aufeinander auf)
+import faelle_krieg  # noqa: E402
+
+FAELLE += faelle_krieg.FAELLE
+
 # Rollen-Umschalter (N5) steht in faelle_rolle.py - zweiter Durchgang MIT LuckPerms
 import faelle_rolle  # noqa: E402
 

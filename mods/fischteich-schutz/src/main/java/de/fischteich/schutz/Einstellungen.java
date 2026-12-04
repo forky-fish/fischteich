@@ -76,6 +76,9 @@ public class Einstellungen {
 	/** So viele Zeilen pro Seite, wenn man keine Zahl angibt. */
 	public int chatVerlaufZeilen = 10;
 
+	/** So viele der neuesten Chat-Nachrichten bleiben im Speicher; aeltere werden bei Bedarf aus der Datei gelesen. */
+	public int chatVerlaufSpeicher = 5000;
+
 	/** Universal Shops: Shift-Klick im Inventar setzt Ware (links) bzw. Preis (rechts) in den Shop-Einstellungen. */
 	public boolean shopShiftKlick = true;
 

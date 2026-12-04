@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,6 +28,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayDeque;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -60,6 +62,14 @@ public final class Teleport {
 	private static final class Sperre {
 		long bis;
 		String von = "";
+		/** Einzelne Spieler (UUID -> Sperre), unabhaengig von der Sperre fuer alle. */
+		Map<String, Einzel> einzeln = new LinkedHashMap<>();
+	}
+
+	private static final class Einzel {
+		String name;
+		long bis;
+		String von = "";
 	}
 
 	private static Sperre sperre = new Sperre();
@@ -91,7 +101,22 @@ public final class Teleport {
 	}
 
 	private static long restMinuten() {
-		return Math.max(1, (sperre.bis - System.currentTimeMillis() + 59999) / 60000);
+		return minutenBis(sperre.bis);
+	}
+
+	private static long minutenBis(long bis) {
+		return Math.max(1, (bis - System.currentTimeMillis() + 59999) / 60000);
+	}
+
+	/** Einzel-Sperre dieses Spielers (null = keine). Gilt auch fuer Team-Mitglieder. */
+	private static Einzel einzel(ServerPlayer p) {
+		Einzel e = sperre.einzeln.get(p.getUUID().toString());
+		return e != null && e.bis > System.currentTimeMillis() ? e : null;
+	}
+
+	/** Ist dieser Spieler gerade gesperrt (fuer alle oder einzeln)? */
+	public static boolean gesperrt(ServerPlayer p) {
+		return (gesperrt() && !vonSperreAusgenommen(p)) || einzel(p) != null;
 	}
 
 	private static String dauerEn(long minuten) {
@@ -107,6 +132,15 @@ public final class Teleport {
 	}
 
 	private static void sperrMeldung(ServerPlayer p) {
+		Einzel ein = einzel(p);
+		if (ein != null && !(gesperrt() && !vonSperreAusgenommen(p) && sperre.bis >= ein.bis)) {
+			long r = minutenBis(ein.bis);
+			p.sendSystemMessage(Component.literal(Sprache.t(p,
+					"Teleportieren ist für dich gesperrt – noch " + dauerDe(r) + ". Enderperlen gehen.",
+					"Teleporting is blocked for you – " + dauerEn(r) + " left. Ender pearls still work."))
+					.withStyle(ChatFormatting.RED));
+			return;
+		}
 		long rest = restMinuten();
 		p.sendSystemMessage(Component.literal(Sprache.t(p,
 				"Teleportieren ist gerade gesperrt (Event) – noch " + dauerDe(rest) + ". Enderperlen gehen.",
@@ -123,7 +157,7 @@ public final class Teleport {
 		long jetzt = System.currentTimeMillis();
 		String erstes = rest.isBlank() ? "" : rest.trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
 
-		if (gesperrt() && !vonSperreAusgenommen(p) && e.tpSperreBefehle.contains(name)
+		if (gesperrt(p) && e.tpSperreBefehle.contains(name)
 				&& !e.tpOhneTeleport.contains(erstes)) {
 			sperrMeldung(p);
 			return false;
@@ -169,7 +203,7 @@ public final class Teleport {
 		if (Selbsttest.an()) Schutz.LOG.info("[Selbsttest] Teleport von {} (Essential Commands, letzter Befehl /{})",
 				p.getName().getString(), k.letzterBefehl);
 
-		if (gesperrt() && !vonSperreAusgenommen(p)) {
+		if (gesperrt(p)) {
 			if (jetzt - k.zuletztGemeldet > DOPPELT_MS) sperrMeldung(p);
 			k.zuletztGemeldet = jetzt;
 			return false;
@@ -213,17 +247,80 @@ public final class Teleport {
 					.executes(ctx -> gesperrt() ? aus(ctx.getSource()) : setzen(ctx.getSource(), Waechter.einstellungen.tpSchalterMinuten))
 					.then(Commands.argument(de ? "minuten" : "minutes", IntegerArgumentType.integer(1, 1440))
 							.executes(ctx -> setzen(ctx.getSource(), IntegerArgumentType.getInteger(ctx, de ? "minuten" : "minutes"))))
-					.then(Commands.literal(de ? "aus" : "off").executes(ctx -> aus(ctx.getSource())))
-					.then(Commands.literal(de ? "stand" : "status").executes(ctx -> {
-						CommandSourceStack q = ctx.getSource();
-						String text = gesperrt()
-								? Sprache.t(q, "TP-Sperre an – noch " + dauerDe(restMinuten()) + " (gesetzt von " + sperre.von + ").",
-										"TP block on – " + dauerEn(restMinuten()) + " left (set by " + sperre.von + ").")
-								: Sprache.t(q, "TP-Sperre aus.", "TP block off.");
-						q.sendSuccess(() -> Component.literal(text), false);
-						return 1;
-					})));
+											.then(Commands.literal(de ? "aus" : "off").executes(ctx -> aus(ctx.getSource())))
+						.then(Commands.literal(de ? "stand" : "status").executes(ctx -> stand(ctx.getSource())))
+						// Einzelne Spieler: /tpsperre <Spieler> [Minuten | aus]; ohne Zahl = Schalter (1 Std. bzw. aus)
+						.then(Commands.argument(de ? "spieler" : "player", EntityArgument.players())
+								.executes(ctx -> einzelSchalter(ctx.getSource(), EntityArgument.getPlayers(ctx, de ? "spieler" : "player")))
+								.then(Commands.argument(de ? "minuten" : "minutes", IntegerArgumentType.integer(1, 1440))
+										.executes(ctx -> einzelSetzen(ctx.getSource(), EntityArgument.getPlayers(ctx, de ? "spieler" : "player"),
+												IntegerArgumentType.getInteger(ctx, de ? "minuten" : "minutes"))))
+								.then(Commands.literal(de ? "aus" : "off")
+										.executes(ctx -> einzelAus(ctx.getSource(), EntityArgument.getPlayers(ctx, de ? "spieler" : "player"))))));
 		}
+	}
+
+	private static int stand(CommandSourceStack q) {
+		String text = gesperrt()
+				? Sprache.t(q, "TP-Sperre an – noch " + dauerDe(restMinuten()) + " (gesetzt von " + sperre.von + ").",
+						"TP block on – " + dauerEn(restMinuten()) + " left (set by " + sperre.von + ").")
+				: Sprache.t(q, "TP-Sperre aus.", "TP block off.");
+		q.sendSuccess(() -> Component.literal(text), false);
+		long jetzt = System.currentTimeMillis();
+		for (Einzel e : sperre.einzeln.values()) {
+			if (e.bis <= jetzt) continue;
+			long r = minutenBis(e.bis);
+			q.sendSuccess(() -> Component.literal(Sprache.t(q, " · " + e.name + " gesperrt – noch " + dauerDe(r) + " (von " + e.von + ")",
+					" · " + e.name + " blocked – " + dauerEn(r) + " left (by " + e.von + ")")), false);
+		}
+		return 1;
+	}
+
+	private static int einzelSchalter(CommandSourceStack q, java.util.Collection<ServerPlayer> ziele) {
+		boolean alleGesperrt = true;
+		for (ServerPlayer p : ziele) if (einzel(p) == null) alleGesperrt = false;
+		return alleGesperrt ? einzelAus(q, ziele) : einzelSetzen(q, ziele, Waechter.einstellungen.tpSchalterMinuten);
+	}
+
+	private static int einzelSetzen(CommandSourceStack q, java.util.Collection<ServerPlayer> ziele, int minuten) {
+		int m = Math.max(1, Math.min(1440, minuten));
+		List<String> namen = new java.util.ArrayList<>();
+		for (ServerPlayer p : ziele) {
+			Einzel e = new Einzel();
+			e.name = p.getName().getString();
+			e.bis = System.currentTimeMillis() + m * 60000L;
+			e.von = q.getTextName();
+			sperre.einzeln.put(p.getUUID().toString(), e);
+			namen.add(e.name);
+			p.sendSystemMessage(Component.literal(Sprache.t(p, "⚠ Teleportieren ist für dich " + dauerDe(m) + " gesperrt. Enderperlen gehen weiter.",
+					"⚠ Teleporting is blocked for you for " + dauerEn(m) + ". Ender pearls still work.")).withStyle(ChatFormatting.GOLD));
+		}
+		speichern();
+		String liste = String.join(", ", namen);
+		Schutz.LOG.info("TP-Sperre fuer {} ({} Minuten) von {}", liste, m, q.getTextName());
+		q.sendSuccess(() -> Component.literal(Sprache.t(q, "TP-Sperre für " + liste + ": " + dauerDe(m) + ".",
+				"TP block for " + liste + ": " + dauerEn(m) + ".")), true);
+		marken();
+		return namen.size();
+	}
+
+	private static int einzelAus(CommandSourceStack q, java.util.Collection<ServerPlayer> ziele) {
+		List<String> namen = new java.util.ArrayList<>();
+		for (ServerPlayer p : ziele) {
+			Einzel e = sperre.einzeln.remove(p.getUUID().toString());
+			if (e == null || e.bis <= System.currentTimeMillis()) continue;
+			namen.add(p.getName().getString());
+			p.sendSystemMessage(Component.literal(Sprache.t(p, "✔ Du darfst wieder teleportieren.", "✔ You may teleport again."))
+					.withStyle(ChatFormatting.GREEN));
+		}
+		speichern();
+		String liste = String.join(", ", namen);
+		if (!namen.isEmpty()) Schutz.LOG.info("TP-Sperre fuer {} aufgehoben von {}", liste, q.getTextName());
+		q.sendSuccess(() -> Component.literal(namen.isEmpty()
+				? Sprache.t(q, "Da war keine TP-Sperre für einzelne Spieler.", "There was no TP block for those players.")
+				: Sprache.t(q, "TP-Sperre aufgehoben für " + liste + ".", "TP block lifted for " + liste + ".")), true);
+		marken();
+		return namen.size();
 	}
 
 	private static int setzen(CommandSourceStack q, int minuten) {
@@ -267,10 +364,18 @@ public final class Teleport {
 		Scoreboard sb = server.getScoreboard();
 		Objective o = sb.getObjective("ft_tpsperre");
 		if (o == null) return;
+		Objective rest = sb.getObjective("ft_tprest");
 		boolean an = gesperrt();
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-			int wert = an && !vonSperreAusgenommen(p) ? 1 : 0;
-			sb.getOrCreatePlayerScore(p, o).set(wert);
+			// 1 = Sperre fuer alle (Event), 2 = nur dieser Spieler; ft_tprest = seine Restminuten
+			Einzel ein = einzel(p);
+			boolean alle = an && !vonSperreAusgenommen(p);
+			int wert = alle && (ein == null || sperre.bis >= ein.bis) ? 1 : ein != null ? 2 : 0;
+			if (sb.getOrCreatePlayerScore(p, o).get() != wert) sb.getOrCreatePlayerScore(p, o).set(wert);
+			if (rest != null) {
+				int r = wert == 1 ? (int) restMinuten() : wert == 2 ? (int) minutenBis(ein.bis) : 0;
+				if (sb.getOrCreatePlayerScore(p, rest).get() != r) sb.getOrCreatePlayerScore(p, rest).set(r);
+			}
 		}
 		sb.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#rest"), o).set(an ? (int) restMinuten() : 0);
 	}
@@ -290,15 +395,28 @@ public final class Teleport {
 				sperre.bis = 0;
 				speichern();
 				Schutz.LOG.info("TP-Sperre abgelaufen");
-				an_alle(p -> Sprache.t(p, "✔ Die TP-Sperre ist abgelaufen – Teleportieren ist wieder erlaubt.",
+									an_alle(p -> Sprache.t(p, "✔ Die TP-Sperre ist abgelaufen – Teleportieren ist wieder erlaubt.",
 						"✔ The TP block has ended – teleporting is allowed again."), ChatFormatting.GREEN);
 			}
+			long jetzt = System.currentTimeMillis();
+			boolean geaendert = false;
+			for (var it = sperre.einzeln.entrySet().iterator(); it.hasNext(); ) {
+				var e = it.next();
+				if (e.getValue().bis > jetzt) continue;
+				it.remove();
+				geaendert = true;
+				Schutz.LOG.info("TP-Sperre fuer {} abgelaufen", e.getValue().name);
+				ServerPlayer p = s.getPlayerList().getPlayer(UUID.fromString(e.getKey()));
+				if (p != null) p.sendSystemMessage(Component.literal(Sprache.t(p, "✔ Deine TP-Sperre ist abgelaufen – du darfst wieder teleportieren.",
+						"✔ Your TP block has ended – you may teleport again.")).withStyle(ChatFormatting.GREEN));
+			}
+			if (geaendert) speichern();
 			marken();
 		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, s) -> s.execute(() -> {
 			ServerPlayer p = handler.getPlayer();
 			marken();
-			if (gesperrt() && !vonSperreAusgenommen(p)) sperrMeldung(p);
+			if (gesperrt(p)) sperrMeldung(p);
 		}));
 	}
 
@@ -316,6 +434,7 @@ public final class Teleport {
 			Schutz.LOG.error("TP-Sperre konnte nicht gelesen werden: {}", e.toString());
 		}
 		if (sperre.von == null) sperre.von = "";
+		if (sperre.einzeln == null) sperre.einzeln = new LinkedHashMap<>();
 		if (gesperrt()) Schutz.LOG.info("TP-Sperre aktiv, noch {} Minuten", restMinuten());
 	}
 

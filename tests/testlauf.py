@@ -59,6 +59,11 @@ def vorbereiten(mit_lp=False):
     welt = os.path.join(SERVER, "testwelt")
     if os.path.exists(welt):
         shutil.rmtree(welt)
+    if os.path.exists(FLAN):
+        shutil.copy(FLAN, FLAN_SICHER)
+    behalten = os.path.join(SERVER, "fischteich-behalten")  # Chat, Notizbuch, Glaubenskrieg (ausserhalb der Welt)
+    if os.path.exists(behalten):
+        shutil.rmtree(behalten)
     os.makedirs(os.path.join(welt, "datapacks"))
     shutil.copy(os.path.join(REPO, "build", "Fischteich.zip"), os.path.join(welt, "datapacks"))
     with open(os.path.join(SERVER, "eula.txt"), "w") as f:
@@ -68,7 +73,15 @@ def vorbereiten(mit_lp=False):
                 "spawn-protection=0\nmax-players=5\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\n")
 
 
+FLAN = os.path.join(SERVER, "config", "flan", "flan_config.json")
+FLAN_SICHER = FLAN + ".testlauf"
+
+
 def aufraeumen():
+    # Glaubenskrieg-Tests aendern die Flan-Config; bricht ein Test mitten im Krieg ab, kommt sie hier zurueck
+    if os.path.exists(FLAN_SICHER):
+        shutil.copy(FLAN_SICHER, FLAN)
+        os.remove(FLAN_SICHER)
     mods = os.path.join(SERVER, "mods")
     beiseite = os.path.join(SERVER, "mods-weg")
     for jar in WEG:

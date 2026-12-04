@@ -139,3 +139,44 @@ FAELLE = [
              an("Testi", "zusammen höchstens 2× in 10 Minuten"), an("FtTestEn", "together at most 2× in 10 minutes"),
              an("Testi", "Bei Events kann der Owner Teleports"), an("FtTestEn", "During events the owner can block")]),
 ]
+
+# ---------------- TP-Sperre fuer einzelne Spieler (gilt auch fuer Team/Operator; die Sperre fuer alle bleibt davon unberuehrt)
+FAELLE += [
+    Fall("tpsperre_einzeln_deutsch", FREI + [
+        "schutztest tpreset Spammi", sp("Spammi", "home set e"), "SLEEP0.5",
+        "execute as Testi run tpsperre Spammi 5", "SLEEP1.5",
+        sp("Spammi", "home tp e"), "SLEEP1", "execute as Spammi run trigger spawn", "SLEEP0.5",
+        "scoreboard players get Spammi ft_tpsperre", "scoreboard players get Spammi ft_tprest",
+        "scoreboard players get FtTestEn ft_tpsperre", "execute as Testi run tpsperre stand",
+        "execute as Testi run tpsperre Spammi aus", "SLEEP1.5", "scoreboard players get Spammi ft_tpsperre"],
+        ja=[an("Spammi", "⚠ Teleportieren ist für dich 5 Min\. gesperrt\. Enderperlen gehen weiter\."),
+            an("Spammi", "Teleportieren ist für dich gesperrt – noch 5 Min\. Enderperlen gehen\."),
+            r"Spammi has 2 \[ft_tpsperre\]", r"Spammi has 5 \[ft_tprest\]", r"FtTestEn( \[AFK\])? has 0 \[ft_tpsperre\]",
+            r"TP-Sperre aus\.", r" · Spammi gesperrt – noch 5 Min\. \(von Testi\)",
+            an("Spammi", "✔ Du darfst wieder teleportieren\."), r"Spammi has 0 \[ft_tpsperre\]",
+            r"TP-Sperre fuer Spammi \(5 Minuten\) von Testi", r"TP-Sperre fuer Spammi aufgehoben von Testi"],
+        nein=[an("FtTestEn", "(für dich|for you)"), an("Spammi", "Teleport 1 von")]),
+
+    Fall("tpsperre_einzeln_englisch_auch_team", FREI + [
+        "schutztest tpreset FtTestEn", sp("FtTestEn", "home set f"), "SLEEP0.5",
+        "execute as Testi run tpsperre FtTestEn 3", "SLEEP1.5", sp("FtTestEn", "home tp f"), "SLEEP1",
+        "execute as FtTestEn run trigger spawn", "SLEEP0.5",
+        "execute as Testi run tpsperre FtTestEn", "SLEEP1.5", "scoreboard players get FtTestEn ft_tpsperre"],
+        ja=[an("FtTestEn", "⚠ Teleporting is blocked for you for 3 min\. Ender pearls still work\."),
+            an("FtTestEn", "Teleporting is blocked for you – 3 min left\. Ender pearls still work\."),
+            an("FtTestEn", "✔ You may teleport again\."), r"FtTestEn( \[AFK\])? has 0 \[ft_tpsperre\]"]),
+
+    Fall("tpsperre_einzeln_mehrere_schalter_rechte", FREI + [
+        "execute as Testi run tpsperre @a[name=!Testi]", "SLEEP1", "execute as Testi run tpblock status",
+        sp("Spammi", "tpsperre FtTestEn 5"), "SLEEP0.5",
+        "execute as Testi run tpsperre @a[name=!Testi] aus", "SLEEP1", "execute as Testi run tpsperre Spammi aus"],
+        ja=[r"TP-Sperre fuer (Spammi, FtTestEn|FtTestEn, Spammi) \(60 Minuten\)", r"Spammi blocked – 1 h left|Spammi gesperrt – noch 1 Std\.",
+            r"FtTestEn (blocked – 1 h left|gesperrt – noch 1 Std\.)", an("Spammi", "⚠ Teleportieren ist für dich 1 Std\. gesperrt"),
+            r"TP-Sperre aufgehoben für (Spammi, FtTestEn|FtTestEn, Spammi)\.", r"Da war keine TP-Sperre für einzelne Spieler\."],
+        nein=[r"TP-Sperre fuer FtTestEn \(5 Minuten\)"]),
+
+    Fall("tpsperre_einzeln_laeuft_ab", FREI + [
+        "execute as Testi run tpsperre Spammi 1", "SLEEP63", "scoreboard players get Spammi ft_tpsperre"],
+        ja=[an("Spammi", "✔ Deine TP-Sperre ist abgelaufen – du darfst wieder teleportieren\."), r"Spammi has 0 \[ft_tpsperre\]",
+            r"TP-Sperre fuer Spammi abgelaufen"], warten=2),
+]
